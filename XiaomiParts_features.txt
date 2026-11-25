@@ -1,0 +1,124 @@
+========================================================================
+                       XIAOMIPARTS - FEATURES
+          Material 3 Expressive UI | Traduzido em 34 idiomas
+========================================================================
+
+------------------------------------------------------------------------
+1. CONFIGURAÇÕES -> BATERIA
+------------------------------------------------------------------------
+
+[Powertools]
+- Monitor ao vivo (no topo):
+  * Exibe em tempo real os clocks da CPU (Little / Big / Prime em MHz),
+    clock da GPU (MHz) e temperatura da bateria (°C), atualizando a
+    cada 1,5s.
+- Geral:
+  * Predefinição de energia (Power Preset): Padrão (stock), Bateria,
+    Jogos e Personalizado.
+  * Aplicar ao iniciar (Apply on boot): reaplica ajustes de CPU/GPU/ZRAM
+    após reiniciar apenas quando ativado (via propriedades não-persistentes).
+  * Perfis térmicos automáticos: classifica automaticamente apps no perfil
+    térmico ideal por tipo (jogos, câmera, navegador, discador, mapas, etc.).
+  * Restaurar padrões: volta todas as configs de CPU, GPU e ZRAM/VM para
+    os valores stock.
+- GPU:
+  * Frequência mínima e máxima (lidas dinamicamente do sysfs).
+  * Governador da GPU (lido dinamicamente de available_governors).
+  * Adreno Idler (ocultado automaticamente se o kernel não tiver suporte).
+  * GPU Idle Timer (20 / 40 / 64 / 80 / 100 ms).
+- CPU:
+  * CPU Input Boost (Desligado / Baixo / Padrão / Alto).
+  * Perfil WALT (Bateria / Padrão / Responsivo).
+  * Limitar núcleo Prime (limita dinamicamente o Cortex-X2 para menor calor).
+  * Top-App Uclamp (Bateria / Padrão / Desempenho).
+  * Controle individual por cluster (Little, Big e Prime): frequência
+    mínima, máxima e governador lidos dinamicamente do sysfs.
+- ZRAM e Memória:
+  * Tamanho da ZRAM (Desativado, 1 GB a 8 GB) aplicado em tempo real via
+    /vendor/bin/init.parts.zram.sh.
+  * Algoritmo de compressão lido dinamicamente do kernel (lzo-rle, lzo,
+    lz4, lz4hc, zstd, deflate).
+  * Swappiness, Pressão de cache VFS, Page Cluster e Perfil de Dirty
+    Writeback.
+  * Salva os valores originais de fábrica antes da primeira alteração
+    para restaurar corretamente ao desativar.
+
+[Perfis térmicos]
+- Detecção dinâmica via thermal-map.conf: lê os códigos sconfig reais do
+  aparelho automaticamente (compatível com múltiplos dispositivos Xiaomi).
+- Até 15 perfis térmicos (exibindo apenas os suportados pelo aparelho):
+  Padrão, Benchmark, Navegador, Câmera, Discador, Jogos, Streaming,
+  Jogos pesados, Jogos extremos, Navegação, Chamada de vídeo, Reprodução
+  de vídeo, Gravação em 4K, AR/VR e Frio / Economia de bateria.
+- Seção Global no topo com Perfil térmico global + switch de Perfis
+  térmicos automáticos agrupados.
+- Ordem de prioridade: Perfil manual por app > Automático > Global.
+- Lista de aplicativos em cards Material 3 Expressive com busca na barra
+  superior e indicação "Auto: <Perfil>".
+
+[Saúde da bateria e estatísticas]
+- Visão geral: saúde estimada (%), capacidade atual vs. original (mAh),
+  ciclos de carga, status + nível e tecnologia.
+- Medições ao vivo (atualiza a cada 2s): corrente (mA), potência (W),
+  voltagem (V) e temperatura (°C).
+
+[Editor Térmico Xiaomi]
+- Descriptografia e recriptografia nativas em AES-128-CBC (compatível
+  com mi-thermal-crypt).
+- Lista curada com nomes amigáveis dos perfis (ocultando arquivos
+  internos como iec, unfold, map, abnormal, etc.).
+- Salvamento seguro como override em /data/vendor/thermal/config/ (sem
+  alterar /vendor/etc/), reiniciando o mi_thermald automaticamente.
+- Restauração individual por arquivo ou restauração completa.
+- Guia de ajuda integrado explicando estrutura do arquivo, temperaturas
+  (trig/clr em m°C), clocks (target) e dicas de segurança.
+
+------------------------------------------------------------------------
+2. CONFIGURAÇÕES -> TELA
+------------------------------------------------------------------------
+
+[Saturação da tela]
+- Ajuste fino de saturação com pré-visualização de imagens em carrossel
+  e botão de restauração.
+
+[Taxa de atualização por app]
+- Detecta dinamicamente as taxas suportadas pela tela (60 / 90 / 120 Hz)
+  e alterna automaticamente conforme o app em primeiro plano, restaurando
+  a taxa padrão do sistema ao sair do app ou desligar a tela.
+
+------------------------------------------------------------------------
+3. CONFIGURAÇÕES -> SOM
+------------------------------------------------------------------------
+
+[Limpar alto-falante]
+- Reproduz som de alta frequência para ajudar a expelir água/poeira dos
+  alto-falantes.
+
+------------------------------------------------------------------------
+4. CONFIGURAÇÕES -> APLICATIVOS
+------------------------------------------------------------------------
+
+[Restringir câmeras auxiliares]
+- Oculta lentes auxiliares de aplicativos selecionados
+  (vendor.camera.aux.packageexcludelist), restaurado automaticamente no
+  boot.
+
+------------------------------------------------------------------------
+5. QUICK SETTINGS TILES (CONFIGURAÇÕES RÁPIDAS)
+------------------------------------------------------------------------
+
+- Perfil térmico: toque simples alterna em ordem por todos os perfis
+  globais disponíveis (com feedback em Toast); segurar abre o menu
+  completo de seleção de perfil global.
+- Power Profile: alterna perfis rápidos de energia/desempenho.
+- Saturação: ativa/desativa rapidamente a saturação personalizada.
+
+------------------------------------------------------------------------
+6. EXTRAS DE SISTEMA (BOOT)
+------------------------------------------------------------------------
+
+- HDR Override: habilita Dolby Vision, HDR10, HLG e HDR10+ no display
+  padrão ao iniciar.
+- Restore automático: inicia ThermalService e RefreshService, restaura
+  restrições de AuxCamera e reaplica ajustes do Powertools apenas quando
+  "Aplicar ao iniciar" está ativado.
