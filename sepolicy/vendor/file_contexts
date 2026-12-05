@@ -84,6 +84,3 @@
 
 # Powertools ZRAM
 /(vendor|system/vendor)/bin/init\.parts\.zram\.sh u:object_r:vendor_qti_init_shell_exec:s0
-
-# Duck RKP
-/vendor/bin/duck_rkp u:object_r:duck_rkp_exec:s0
