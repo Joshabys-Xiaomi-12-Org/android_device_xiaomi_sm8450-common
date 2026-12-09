@@ -515,5 +515,8 @@ subsystem mem_buf_vm
 # Battery
 /sys/class/qcom-battery                                 charge_thermal_limit            0660    system  system
 /sys/class/qcom-battery                                 charging_enabled                0660    system  system
+/sys/class/qcom-battery                                 fastchg_mode                    0444    system  system
 /sys/class/qcom-battery                                 input_suspend                   0660    system  system
+/sys/class/qcom-battery                                 pd_verifed                      0660    system  system
 /sys/class/qcom-battery                                 reverse_chg_mode                0644    system  system
+/sys/class/qcom-battery                                 sport_mode                      0660    system  system

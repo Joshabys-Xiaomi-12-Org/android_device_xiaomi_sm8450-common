@@ -237,4 +237,13 @@
     <string name="powertools_help_zram">ZRAM compresses inactive RAM to keep more apps in memory (0 disables it). lz4 and lzo-rle are fastest with lowest CPU use; zstd compresses more tightly using extra CPU. Higher Swappiness moves idle pages to ZRAM sooner. Lower VFS Cache Pressure keeps file cache longer. Page Cluster 0 is recommended for ZRAM. Dirty Writeback balances latency (10/5) vs bulk write speed (40/20).</string>
     <string name="powertools_help_io">Storage I/O Scheduler orders disk requests: mq-deadline and none give lowest latency on UFS flash, kyber balances latency, and bfq favors smooth multitasking. Read-Ahead (read_ahead_kb) controls how much extra data is prefetched: 128–256 KB is snappier for random reads and app launches, while 512–2048 KB improves large sequential reads and media playback.</string>
     <string name="powertools_help_net">TCP Congestion Control manages how network packets scale with bandwidth and loss. bbr typically lowers latency and improves throughput on mobile or unstable networks; cubic is the balanced Linux default; reno is more conservative.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">चार्ज बूस्ट</string>
+    <string name="charge_boost_summary">तेज़ वायर्ड चार्जिंग</string>
+    <string name="charge_boost_switch_summary">HyperOS जैसा ही वायर्ड फ़ास्ट चार्ज बूस्ट उपयोग करें</string>
+    <string name="charge_boost_unsupported">इस डिवाइस पर समर्थित नहीं है</string>
+    <string name="charge_boost_force_auth_title">चार्जर प्रमाणीकरण बाध्य करें</string>
+    <string name="charge_boost_force_auth_summary">प्रयोगात्मक। जब असली Xiaomi चार्जर तेज़ मोड तक नहीं पहुँचता है तो उसे सत्यापित चिह्नित करता है। जब तक चार्जिंग धीमी न रहे, इसे बंद रखें।</string>
+    <string name="charge_boost_footer">चार्जिंग के दौरान फ़ोन अधिक गर्म हो सकता है, इसलिए बूस्ट 42°C से ऊपर रुक जाता है और 40°C से नीचे फिर शुरू हो जाता है। चार्जर को Xiaomi फ़ास्ट चार्जिंग का समर्थन करना चाहिए और गति फ़ोन के हार्डवेयर तक सीमित है।</string>
 </resources>

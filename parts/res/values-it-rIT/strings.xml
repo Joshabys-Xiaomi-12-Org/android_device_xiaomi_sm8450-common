@@ -237,4 +237,13 @@
     <string name="powertools_help_zram">ZRAM comprime la RAM inattiva per tenere più app aperte (0 la disattiva). lz4 e lzo-rle sono i più veloci; zstd comprime di più usando più CPU. Swappiness più alto sposta prima le pagine in ZRAM. Pressione VFS più bassa mantiene la cache più a lungo. Page Cluster 0 è consigliato per ZRAM.</string>
     <string name="powertools_help_io">Lo Scheduler I/O gestisce le richieste al disco: mq-deadline e none offrono la latenza più bassa su UFS, kyber bilancia la latenza e bfq favorisce il multitasking. Read-Ahead (read_ahead_kb) controlla il precaricamento: 128–256 KB velocizza letture casuali e avvio app; 512–2048 KB migliora letture sequenziali grandi.</string>
     <string name="powertools_help_net">Il Controllo congestione TCP gestisce l\'adattamento dei pacchetti a banda e perdite. bbr riduce spesso la latenza e migliora la velocità su reti mobili o instabili; cubic è lo standard Linux bilanciato; reno è più conservativo.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">Boost di ricarica</string>
+    <string name="charge_boost_summary">Ricarica cablata più veloce</string>
+    <string name="charge_boost_switch_summary">Usa lo stesso boost di ricarica rapida cablata di HyperOS</string>
+    <string name="charge_boost_unsupported">Non supportato su questo dispositivo</string>
+    <string name="charge_boost_force_auth_title">Forza autenticazione caricatore</string>
+    <string name="charge_boost_force_auth_summary">Sperimentale. Contrassegna il caricatore come verificato quando un caricatore originale Xiaomi non raggiunge la modalità rapida. Lascia disattivo a meno che la ricarica resti lenta.</string>
+    <string name="charge_boost_footer">Il telefono può scaldarsi di più durante la ricarica, quindi il boost si interrompe sopra i 42 °C e riprende sotto i 40 °C. Il caricatore deve supportare la ricarica rapida Xiaomi e la velocità è limitata dall\'hardware del telefono.</string>
 </resources>

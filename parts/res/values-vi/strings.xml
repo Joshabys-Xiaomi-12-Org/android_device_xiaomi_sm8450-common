@@ -237,4 +237,13 @@
     <string name="powertools_help_zram">ZRAM compresses inactive RAM to keep more apps in memory (0 disables it). lz4 and lzo-rle are fastest with lowest CPU use; zstd compresses more tightly using extra CPU. Higher Swappiness moves idle pages to ZRAM sooner. Lower VFS Cache Pressure keeps file cache longer. Page Cluster 0 is recommended for ZRAM. Dirty Writeback balances latency (10/5) vs bulk write speed (40/20).</string>
     <string name="powertools_help_io">Storage I/O Scheduler orders disk requests: mq-deadline and none give lowest latency on UFS flash, kyber balances latency, and bfq favors smooth multitasking. Read-Ahead (read_ahead_kb) controls how much extra data is prefetched: 128–256 KB is snappier for random reads and app launches, while 512–2048 KB improves large sequential reads and media playback.</string>
     <string name="powertools_help_net">TCP Congestion Control manages how network packets scale with bandwidth and loss. bbr typically lowers latency and improves throughput on mobile or unstable networks; cubic is the balanced Linux default; reno is more conservative.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">Tăng tốc sạc</string>
+    <string name="charge_boost_summary">Sạc có dây nhanh hơn</string>
+    <string name="charge_boost_switch_summary">Sử dụng cùng chế độ tăng tốc sạc nhanh có dây như HyperOS</string>
+    <string name="charge_boost_unsupported">Không được hỗ trợ trên thiết bị này</string>
+    <string name="charge_boost_force_auth_title">Buộc xác thực bộ sạc</string>
+    <string name="charge_boost_force_auth_summary">Thử nghiệm. Đánh dấu bộ sạc là đã xác minh khi bộ sạc Xiaomi chính hãng không đạt chế độ nhanh. Hãy tắt trừ khi sạc vẫn chậm.</string>
+    <string name="charge_boost_footer">Điện thoại có thể ấm hơn khi sạc, vì vậy chế độ tăng tốc sẽ tạm dừng trên 42°C và tiếp tục dưới 40°C. Bộ sạc phải hỗ trợ sạc nhanh Xiaomi và tốc độ bị giới hạn bởi phần cứng của điện thoại.</string>
 </resources>

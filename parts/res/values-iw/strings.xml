@@ -224,4 +224,13 @@
     <string name="powertools_help_zram">ZRAM compresses inactive RAM to keep more apps in memory (0 disables it). lz4 and lzo-rle are fastest with lowest CPU use; zstd compresses more tightly using extra CPU. Higher Swappiness moves idle pages to ZRAM sooner. Lower VFS Cache Pressure keeps file cache longer. Page Cluster 0 is recommended for ZRAM. Dirty Writeback balances latency (10/5) vs bulk write speed (40/20).</string>
     <string name="powertools_help_io">Storage I/O Scheduler orders disk requests: mq-deadline and none give lowest latency on UFS flash, kyber balances latency, and bfq favors smooth multitasking. Read-Ahead (read_ahead_kb) controls how much extra data is prefetched: 128–256 KB is snappier for random reads and app launches, while 512–2048 KB improves large sequential reads and media playback.</string>
     <string name="powertools_help_net">TCP Congestion Control manages how network packets scale with bandwidth and loss. bbr typically lowers latency and improves throughput on mobile or unstable networks; cubic is the balanced Linux default; reno is more conservative.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">האצת טעינה</string>
+    <string name="charge_boost_summary">טעינה חוטית מהירה יותר</string>
+    <string name="charge_boost_switch_summary">שימוש באותה האצת טעינה חוטית מהירה כמו ב-HyperOS</string>
+    <string name="charge_boost_unsupported">לא נתמך במכשיר זה</string>
+    <string name="charge_boost_force_auth_title">כפיית אימות מטען</string>
+    <string name="charge_boost_force_auth_summary">ניסיוני. מסמן את המטען כמאומת כאשר מטען Xiaomi מקורי אינו מגיע למצב מהיר. השאר כבוי אלא אם הטעינה נשארת איטית.</string>
+    <string name="charge_boost_footer">הטלפון עשוי להתחמם יותר בזמן הטעינה, ולכן ההאצה נעצרת מעל 42°C ומתחדשת מתחת ל-40°C. המטען חייב לתמוך בטעינה מהירה של Xiaomi, והמהירות מוגבלת לחומרת המכשיר.</string>
 </resources>

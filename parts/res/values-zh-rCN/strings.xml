@@ -237,4 +237,13 @@
     <string name="powertools_help_zram">ZRAM 通过压缩非活跃内存来保留更多后台应用（0 为禁用）。lz4 和 lzo-rle 速度最快、CPU 占用最低；zstd 压缩率更高但更耗 CPU。较高的 Swappiness 会更早换入 ZRAM。较低的 VFS 缓存压力会更久保留文件缓存。ZRAM 推荐 Page Cluster 设为 0。</string>
     <string name="powertools_help_io">存储 I/O 调度器决定闪存读写顺序：mq-deadline 和 none 在 UFS 闪存上延迟最低，kyber 兼顾延迟，bfq 更利于多任务流畅度。存储预读 (read_ahead_kb) 控制预读大小：128–256 KB 对随机读取和应用启动更利落，512–2048 KB 更适合大文件顺序读取和视频播放。</string>
     <string name="powertools_help_net">TCP 拥塞控制决定网络数据包在带宽变化和丢包时的调节策略。bbr 通常能降低延迟并提升移动或不稳定网络下的吞吐量；cubic 是 Linux 均衡默认值；reno 较为保守。</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">快充加速</string>
+    <string name="charge_boost_summary">更快的有线充电</string>
+    <string name="charge_boost_switch_summary">使用与 HyperOS 相同的有线快充加速</string>
+    <string name="charge_boost_unsupported">此设备不支持</string>
+    <string name="charge_boost_force_auth_title">强制充电器认证</string>
+    <string name="charge_boost_force_auth_summary">实验性功能。当原装小米充电器无法进入快充模式时，将其标记为已认证。除非充电一直很慢，否则请保持关闭。</string>
+    <string name="charge_boost_footer">充电时手机可能会更热，因此超过 42°C 时会暂停加速，低于 40°C 时恢复。充电器需支持小米快充，充电速度受手机硬件上限限制。</string>
 </resources>

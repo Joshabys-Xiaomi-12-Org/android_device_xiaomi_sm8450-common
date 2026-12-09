@@ -237,4 +237,13 @@
     <string name="powertools_help_zram">ZRAM compresses inactive RAM to keep more apps in memory (0 disables it). lz4 and lzo-rle are fastest with lowest CPU use; zstd compresses more tightly using extra CPU. Higher Swappiness moves idle pages to ZRAM sooner. Lower VFS Cache Pressure keeps file cache longer. Page Cluster 0 is recommended for ZRAM. Dirty Writeback balances latency (10/5) vs bulk write speed (40/20).</string>
     <string name="powertools_help_io">Storage I/O Scheduler orders disk requests: mq-deadline and none give lowest latency on UFS flash, kyber balances latency, and bfq favors smooth multitasking. Read-Ahead (read_ahead_kb) controls how much extra data is prefetched: 128–256 KB is snappier for random reads and app launches, while 512–2048 KB improves large sequential reads and media playback.</string>
     <string name="powertools_help_net">TCP Congestion Control manages how network packets scale with bandwidth and loss. bbr typically lowers latency and improves throughput on mobile or unstable networks; cubic is the balanced Linux default; reno is more conservative.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">充電ブースト</string>
+    <string name="charge_boost_summary">有線充電を高速化</string>
+    <string name="charge_boost_switch_summary">HyperOS と同じ有線急速充電ブーストを使用する</string>
+    <string name="charge_boost_unsupported">このデバイスではサポートされていません</string>
+    <string name="charge_boost_force_auth_title">充電器の認証を強制</string>
+    <string name="charge_boost_force_auth_summary">実験的機能。純正の Xiaomi 充電器が急速モードにならない場合に認証済みとしてマークします。充電が遅いままの場合以外はオフにしてください。</string>
+    <string name="charge_boost_footer">充電中に端末が温かくなることがあるため、42°C を超えると一時停止し、40°C 未満で再開します。充電器は Xiaomi 急速充電に対応している必要があり、速度は端末のハードウェア上限に制限されます。</string>
 </resources>

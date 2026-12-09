@@ -224,4 +224,13 @@
     <string name="powertools_help_zram">ZRAM compresses inactive RAM to keep more apps in memory (0 disables it). lz4 and lzo-rle are fastest with lowest CPU use; zstd compresses more tightly using extra CPU. Higher Swappiness moves idle pages to ZRAM sooner. Lower VFS Cache Pressure keeps file cache longer. Page Cluster 0 is recommended for ZRAM. Dirty Writeback balances latency (10/5) vs bulk write speed (40/20).</string>
     <string name="powertools_help_io">Storage I/O Scheduler orders disk requests: mq-deadline and none give lowest latency on UFS flash, kyber balances latency, and bfq favors smooth multitasking. Read-Ahead (read_ahead_kb) controls how much extra data is prefetched: 128–256 KB is snappier for random reads and app launches, while 512–2048 KB improves large sequential reads and media playback.</string>
     <string name="powertools_help_net">TCP Congestion Control manages how network packets scale with bandwidth and loss. bbr typically lowers latency and improves throughput on mobile or unstable networks; cubic is the balanced Linux default; reno is more conservative.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">تقویت شارژ</string>
+    <string name="charge_boost_summary">شارژ سیمی سریع‌تر</string>
+    <string name="charge_boost_switch_summary">استفاده از همان تقویت شارژ سریع سیمی HyperOS</string>
+    <string name="charge_boost_unsupported">در این دستگاه پشتیبانی نمی‌شود</string>
+    <string name="charge_boost_force_auth_title">اجبار احراز هویت شارژر</string>
+    <string name="charge_boost_force_auth_summary">آزمایشی. وقتی شارژر اصلی شیائومی به حالت سریع نمی‌رسد، آن را به‌عنوان تأییدشده علامت‌گذاری می‌کند. خاموش بگذارید مگر اینکه شارژ همچنان کند باشد.</string>
+    <string name="charge_boost_footer">گوشی ممکن است هنگام شارژ گرم‌تر شود، بنابراین تقویت بالای 42°C متوقف و زیر 40°C از سر گرفته می‌شود. شارژر باید از شارژ سریع شیائومی پشتیبانی کند و سرعت به محدودیت سخت‌افزاری گوشی محدود است.</string>
 </resources>

@@ -237,4 +237,13 @@
     <string name="powertools_help_zram">ZRAM komprimiert inaktiven RAM für mehr Apps im Speicher (0 deaktiviert). lz4 und lzo-rle sind am schnellsten; zstd komprimiert stärker mit mehr CPU-Last. Höheres Swappiness lagert früher in ZRAM aus. Niedrigerer VFS-Cache-Druck hält Dateicache länger. Page Cluster 0 wird für ZRAM empfohlen.</string>
     <string name="powertools_help_io">Der Speicher-I/O-Scheduler steuert Zugriffe: mq-deadline und none bieten die geringste Latenz auf UFS-Flash, kyber balanciert Latenz, bfq begünstigt Multitasking. Read-Ahead (read_ahead_kb) steuert das Vorablesen: 128–256 KB ist schneller für zufällige Zugriffe und App-Starts, 512–2048 KB für große sequenzielle Dateien.</string>
     <string name="powertools_help_net">TCP-Überlastungskontrolle regelt die Paketrate bei Bandbreite und Verlusten. bbr senkt oft die Latenz und steigert den Durchsatz in Mobilfunk- oder instabilen Netzen; cubic ist der ausgewogene Linux-Standard; reno ist konservativer.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">Lade-Boost</string>
+    <string name="charge_boost_summary">Schnelleres kabelgebundenes Laden</string>
+    <string name="charge_boost_switch_summary">Denselben kabelgebundenen Schnelllade-Boost wie unter HyperOS verwenden</string>
+    <string name="charge_boost_unsupported">Auf diesem Gerät nicht unterstützt</string>
+    <string name="charge_boost_force_auth_title">Ladegerät-Authentifizierung erzwingen</string>
+    <string name="charge_boost_force_auth_summary">Experimentell. Markiert das Ladegerät als verifiziert, wenn ein originales Xiaomi-Ladegerät den Schnelllademodus nicht erreicht. Ausgeschaltet lassen, sofern das Laden nicht langsam bleibt.</string>
+    <string name="charge_boost_footer">Das Gerät kann beim Laden wärmer werden, daher pausiert der Boost über 42 °C und wird unter 40 °C fortgesetzt. Das Ladegerät muss Xiaomi-Schnellladen unterstützen, und die Geschwindigkeit ist durch die Hardware des Geräts begrenzt.</string>
 </resources>

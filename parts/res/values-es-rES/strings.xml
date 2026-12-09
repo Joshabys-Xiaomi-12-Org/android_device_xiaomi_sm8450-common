@@ -237,4 +237,13 @@
     <string name="powertools_help_zram">ZRAM comprime RAM inactiva para mantener más apps abiertas (0 la desactiva). lz4 y lzo-rle son más rápidos y ligeros; zstd comprime más usando más CPU. Mayor Swappiness mueve páginas a ZRAM antes. Menor presión VFS conserva la caché de archivos más tiempo. Page Cluster 0 es ideal para ZRAM. Dirty Writeback equilibra latencia (10/5) y escritura masiva (40/20).</string>
     <string name="powertools_help_io">El Planificador de I/O ordena las operaciones de disco: mq-deadline y none ofrecen menor latencia en UFS, kyber equilibra latencia y bfq prioriza la multitarea. Read-Ahead (read_ahead_kb) controla la lectura anticipada: 128–256 KB agiliza lecturas aleatorias y apertura de apps; 512–2048 KB mejora lecturas secuenciales grandes y multimedia.</string>
     <string name="powertools_help_net">El Control de congestión TCP gestiona cómo se adaptan los paquetes al ancho de banda y pérdidas. bbr suele reducir la latencia y mejorar la velocidad en redes móviles o inestables; cubic es el estándar equilibrado de Linux; reno es más conservador.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">Impulso de carga</string>
+    <string name="charge_boost_summary">Carga por cable más rápida</string>
+    <string name="charge_boost_switch_summary">Usa el mismo modo de carga rápida por cable que HyperOS</string>
+    <string name="charge_boost_unsupported">No compatible con este dispositivo</string>
+    <string name="charge_boost_force_auth_title">Forzar autenticación del cargador</string>
+    <string name="charge_boost_force_auth_summary">Experimental. Marca el cargador como verificado cuando un cargador original de Xiaomi no alcanza el modo rápido. Déjalo desactivado salvo que la carga siga siendo lenta.</string>
+    <string name="charge_boost_footer">El teléfono puede calentarse más al cargar, por lo que el impulso se pausa por encima de 42 °C y se reanuda por debajo de 40 °C. El cargador debe admitir carga rápida de Xiaomi y la velocidad queda limitada por el hardware del teléfono.</string>
 </resources>

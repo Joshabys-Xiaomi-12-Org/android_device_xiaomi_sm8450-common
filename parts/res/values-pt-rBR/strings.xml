@@ -238,4 +238,13 @@
     <string name="powertools_help_zram">ZRAM comprime dados inativos da RAM para manter mais apps abertos (0 desativa). lz4 e lzo-rle são os mais rápidos e leves na CPU; zstd comprime mais usando um pouco mais de CPU. Swappiness maior move páginas ociosas para a ZRAM mais cedo. Pressão VFS menor mantém o cache de arquivos por mais tempo. Page Cluster 0 é o ideal para ZRAM. Dirty Writeback equilibra latência (10/5) e escrita em massa (40/20).</string>
     <string name="powertools_help_io">O Escalonador de I/O organiza leituras e escritas do armazenamento: mq-deadline e none oferecem menor latência em flash UFS, kyber equilibra latência e bfq prioriza multitarefa suave. Read-Ahead (read_ahead_kb) define quanto dado extra é pré-carregado: 128–256 KB é mais ágil para leituras aleatórias e abertura de apps; 512–2048 KB melhora leituras sequenciais grandes e reprodução de mídia.</string>
     <string name="powertools_help_net">O Controle de congestionamento TCP gerencia como os pacotes se adaptam à banda e perda de sinal. bbr costuma reduzir latência e melhorar velocidade em redes móveis ou instáveis; cubic é o padrão equilibrado do Linux; reno é mais conservador.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">Acelerador de carregamento</string>
+    <string name="charge_boost_summary">Carregamento com fio mais rápido</string>
+    <string name="charge_boost_switch_summary">Usa o mesmo modo de carregamento rápido com fio do HyperOS</string>
+    <string name="charge_boost_unsupported">Não suportado neste dispositivo</string>
+    <string name="charge_boost_force_auth_title">Forçar autenticação do carregador</string>
+    <string name="charge_boost_force_auth_summary">Experimental. Marca o carregador como verificado quando um carregador original Xiaomi não atinge o modo rápido. Deixe desativado, a menos que o carregamento continue lento.</string>
+    <string name="charge_boost_footer">O aparelho pode aquecer mais durante o carregamento, por isso o boost pausa acima de 42 °C e retoma abaixo de 40 °C. O carregador precisa suportar o carregamento rápido da Xiaomi e a velocidade continua limitada pelo hardware do aparelho.</string>
 </resources>

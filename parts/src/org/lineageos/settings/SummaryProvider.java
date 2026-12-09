@@ -13,6 +13,7 @@ import android.net.Uri;
 import android.os.Bundle;
 
 import org.lineageos.settings.auxcamera.AuxCameraUtils;
+import org.lineageos.settings.charge.ChargeBoostUtils;
 import org.lineageos.settings.saturation.SaturationUtils;
 
 public class SummaryProvider extends ContentProvider {
@@ -21,6 +22,7 @@ public class SummaryProvider extends ContentProvider {
     private static final String METHOD_THERMAL = "thermalSummary";
     private static final String METHOD_AUX_CAMERA = "auxCameraSummary";
     private static final String METHOD_SATURATION = "saturationSummary";
+    private static final String METHOD_CHARGE_BOOST = "chargeBoostSummary";
 
     @Override
     public boolean onCreate() {
@@ -44,6 +46,10 @@ public class SummaryProvider extends ContentProvider {
                 break;
             case METHOD_SATURATION:
                 summary = SaturationUtils.get(context) + "%";
+                break;
+            case METHOD_CHARGE_BOOST:
+                summary = context.getString(
+                        ChargeBoostUtils.isEnabled(context) ? R.string.tile_on : R.string.tile_off);
                 break;
             default:
                 return null;

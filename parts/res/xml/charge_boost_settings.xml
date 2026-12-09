@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Evolution X Project
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/charge_boost_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="charge_boost_enabled"
+        android:title="@string/charge_boost_title"
+        android:summary="@string/charge_boost_switch_summary"
+        android:defaultValue="true" />
+
+    <SwitchPreferenceCompat
+        android:key="charge_boost_force_auth"
+        android:title="@string/charge_boost_force_auth_title"
+        android:summary="@string/charge_boost_force_auth_summary"
+        android:defaultValue="false" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="charge_boost_footer"
+        android:title="@string/charge_boost_footer"
+        android:selectable="false" />
+
+</PreferenceScreen>

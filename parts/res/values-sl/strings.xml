@@ -218,4 +218,13 @@
     <string name="powertools_help_zram">ZRAM compresses inactive RAM to keep more apps in memory (0 disables it). lz4 and lzo-rle are fastest with lowest CPU use; zstd compresses more tightly using extra CPU. Higher Swappiness moves idle pages to ZRAM sooner. Lower VFS Cache Pressure keeps file cache longer. Page Cluster 0 is recommended for ZRAM. Dirty Writeback balances latency (10/5) vs bulk write speed (40/20).</string>
     <string name="powertools_help_io">Storage I/O Scheduler orders disk requests: mq-deadline and none give lowest latency on UFS flash, kyber balances latency, and bfq favors smooth multitasking. Read-Ahead (read_ahead_kb) controls how much extra data is prefetched: 128–256 KB is snappier for random reads and app launches, while 512–2048 KB improves large sequential reads and media playback.</string>
     <string name="powertools_help_net">TCP Congestion Control manages how network packets scale with bandwidth and loss. bbr typically lowers latency and improves throughput on mobile or unstable networks; cubic is the balanced Linux default; reno is more conservative.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">Pospešitev polnjenja</string>
+    <string name="charge_boost_summary">Hitrejše žično polnjenje</string>
+    <string name="charge_boost_switch_summary">Uporabi enako pospešitev hitrega žičnega polnjenja kot HyperOS</string>
+    <string name="charge_boost_unsupported">Ni podprto v tej napravi</string>
+    <string name="charge_boost_force_auth_title">Vsili preverjanje polnilnika</string>
+    <string name="charge_boost_force_auth_summary">Eksperimentalno. Označi polnilnik kot preverjen, kadar pristen polnilnik Xiaomi ne doseže hitrega načina. Pustite izklopljeno, razen če polnjenje ostane počasno.</string>
+    <string name="charge_boost_footer">Telefon se lahko med polnjenjem bolj segreje, zato se pospešitev ustavi nad 42 °C in nadaljuje pod 40 °C. Polnilnik mora podpirati hitro polnjenje Xiaomi, hitrost pa je omejena s strojno opremo telefona.</string>
 </resources>

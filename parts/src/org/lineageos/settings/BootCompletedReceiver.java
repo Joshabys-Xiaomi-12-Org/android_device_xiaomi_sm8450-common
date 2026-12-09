@@ -33,6 +33,7 @@ import android.view.Display;
 import android.view.Display.HdrCapabilities;
 
 import org.lineageos.settings.auxcamera.AuxCameraUtils;
+import org.lineageos.settings.charge.ChargeBoostUtils;
 import org.lineageos.settings.powertools.PowerProfileTileService;
 import org.lineageos.settings.powertools.PowertoolsBootHelper;
 import org.lineageos.settings.refreshrate.RefreshUtils;
@@ -88,6 +89,9 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
         // Restore aux camera restrictions
         AuxCameraUtils.restore(context);
+
+        // Start Charge Boost Service
+        ChargeBoostUtils.startService(context);
     }
 
     private void overrideHdrTypes(Context context) {

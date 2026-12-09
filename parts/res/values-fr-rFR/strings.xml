@@ -237,4 +237,13 @@
     <string name="powertools_help_zram">ZRAM compresse la RAM inactive pour garder plus d\'apps en mémoire (0 désactive). lz4 et lzo-rle sont les plus rapides ; zstd compresse davantage en utilisant plus de CPU. Un Swappiness élevé déplace plus tôt les pages vers ZRAM. Une pression VFS basse conserve le cache plus longtemps. Page Cluster 0 est recommandé pour ZRAM.</string>
     <string name="powertools_help_io">L\'Ordonnanceur I/O gère les accès stockage : mq-deadline et none offrent la plus faible latence sur UFS, kyber équilibre la latence et bfq favorise le multitâche. Read-Ahead (read_ahead_kb) règle la prélecture : 128–256 Ko est plus réactif pour les lectures aléatoires et le lancement d\'apps ; 512–2048 Ko améliore les gros transferts séquentiels.</string>
     <string name="powertools_help_net">Le Contrôle de congestion TCP adapte l\'envoi des paquets à la bande passante et aux pertes. bbr réduit généralement la latence et améliore le débit sur réseau mobile ou instable ; cubic est la valeur équilibrée par défaut ; reno est plus conservateur.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">Boost de charge</string>
+    <string name="charge_boost_summary">Charge filaire plus rapide</string>
+    <string name="charge_boost_switch_summary">Utiliser le même mode de charge rapide filaire que HyperOS</string>
+    <string name="charge_boost_unsupported">Non pris en charge sur cet appareil</string>
+    <string name="charge_boost_force_auth_title">Forcer l\'authentification du chargeur</string>
+    <string name="charge_boost_force_auth_summary">Expérimental. Marque le chargeur comme vérifié lorsqu\'un chargeur Xiaomi d\'origine n\'atteint pas le mode rapide. Laisser désactivé sauf si la charge reste lente.</string>
+    <string name="charge_boost_footer">Le téléphone peut chauffer davantage pendant la charge ; le boost se met en pause au-dessus de 42 °C et reprend en dessous de 40 °C. Le chargeur doit prendre en charge la charge rapide Xiaomi et la vitesse reste limitée par le matériel du téléphone.</string>
 </resources>

@@ -216,4 +216,13 @@
     <string name="powertools_help_zram">ZRAM compresses inactive RAM to keep more apps in memory (0 disables it). lz4 and lzo-rle are fastest with lowest CPU use; zstd compresses more tightly using extra CPU. Higher Swappiness moves idle pages to ZRAM sooner. Lower VFS Cache Pressure keeps file cache longer. Page Cluster 0 is recommended for ZRAM. Dirty Writeback balances latency (10/5) vs bulk write speed (40/20).</string>
     <string name="powertools_help_io">Storage I/O Scheduler orders disk requests: mq-deadline and none give lowest latency on UFS flash, kyber balances latency, and bfq favors smooth multitasking. Read-Ahead (read_ahead_kb) controls how much extra data is prefetched: 128–256 KB is snappier for random reads and app launches, while 512–2048 KB improves large sequential reads and media playback.</string>
     <string name="powertools_help_net">TCP Congestion Control manages how network packets scale with bandwidth and loss. bbr typically lowers latency and improves throughput on mobile or unstable networks; cubic is the balanced Linux default; reno is more conservative.</string>
+
+    <!-- Charge Boost -->
+    <string name="charge_boost_title">சார்ஜ் பூஸ்ட்</string>
+    <string name="charge_boost_summary">வேகமான கம்பி சார்ஜிங்</string>
+    <string name="charge_boost_switch_summary">HyperOS போன்ற அதே கம்பி வேக சார்ஜ் பூஸ்டைப் பயன்படுத்துக</string>
+    <string name="charge_boost_unsupported">இந்த சாதனத்தில் ஆதரிக்கப்படவில்லை</string>
+    <string name="charge_boost_force_auth_title">சார்ஜர் அங்கீகாரத்தை கட்டாயப்படுத்து</string>
+    <string name="charge_boost_force_auth_summary">சோதனை அம்சம். அசல் Xiaomi சார்ஜர் வேக முறைக்குச் செல்லாதபோது அதை சரிபார்க்கப்பட்டதாகக் குறிக்கும். சார்ஜிங் மெதுவாகவே இருந்தால் தவிர அணைத்து வைக்கவும்.</string>
+    <string name="charge_boost_footer">சார்ஜ் ஆகும்போது தொலைபேசி சற்று வெப்பமாகலாம், எனவே 42°C-க்கு மேல் பூஸ்ட் இடைநிறுத்தப்பட்டு 40°C-க்கு கீழ் மீண்டும் தொடங்கும். சார்ஜர் Xiaomi வேக சார்ஜிங்கை ஆதரிக்க வேண்டும்; வேகம் தொலைபேசியின் வன்பொருள் வரம்பிற்கு உட்பட்டது.</string>
 </resources>
