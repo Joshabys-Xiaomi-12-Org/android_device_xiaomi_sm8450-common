@@ -68,8 +68,8 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'vendor/etc/perf/perfboostsconfig.xml': blob_fixup()
         .regex_replace(
-            r'(Id="0x00001081" Type="1" Enable="true" Timeout="2000" Target="taro,cape,ukee"\n\s+Resources="[^"]*?0x4281C000, 2000, 0x5FC00000, 0)"',
-            r'\1, 0x4280C000, 364"',
+            r'(Id="0x00001081" Type="1" Enable="true" )Timeout="2000"( Target="taro,cape,ukee"\n\s+Resources="[^"]*?0x4281C000, 2000, 0x5FC00000, 0)"',
+            r'\1Timeout="1400"\2, 0x4280C000, 364"',
         )
         .regex_replace(
             r'(Id="0x00001082" Type="1" Enable="true" Timeout="400" Target="taro,cape,ukee"\n\s+Resources="[^"]*?0x4281C000, 2000, 0x5FC00000, 0)"',
@@ -80,8 +80,24 @@ blob_fixups: blob_fixups_user_type = {
             r'\1, 0x4280C000, 364"',
         )
         .regex_replace(
+            r'(Id="0x00001083" Enable="true" Timeout="400"\n\s+Resources="[^"]*?0x40800200, )0xFFF"',
+            r'\g<1>0x6A4"',
+        )
+        .regex_replace(
             r'(Id="0x00001080" Type="2" Enable="true" )Target="cape"( Fps="(?:60|90|120|144)")',
             r'\1Target="taro,cape,ukee"\2',
+        )
+        .regex_replace(
+            r'(Id="0x0000108(?:0|7)" Type="(?:1|2|4)" Enable="true"(?: Timeout="(?:0|80)")? Target="taro,cape,ukee" Fps="60"\n\s+Resources="[^"]*?0x40800100, 1000), 0x40800200, 1000',
+            r'\1',
+        )
+        .regex_replace(
+            r'(Id="0x00001087" Type="1" Enable="true" Timeout="0" Target="taro,cape,ukee" Fps="120"\n\s+Resources=")0x40800000, 1000, 0x40800100, 1000, 0x40800200, 1000,([^"]*?0x40CE0200, 0x0023000A)"',
+            r'\10x40800000, 1440, 0x40800100, 1132, 0x40800200, 1440,\2, 0x4280C000, 324"',
+        )
+        .regex_replace(
+            r'(Id="0x00001089" Enable="true" )Timeout="1500"(\n\s+Resources="[^"]*?0x40800200,)0xFFF"',
+            r'\1Timeout="1000"\g<2>0x6A4"',
         )
         .regex_replace(
             r'(Id="0x000010B0" Type="0" Enable="true" Timeout="0" )Target="taro,cape"',
