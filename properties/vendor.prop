@@ -221,7 +221,15 @@ debug.stagefright.c2inputsurface=-1
 media.c2.hal.selection=aidl
 
 # Perf
+log.tag.vendor.qti.hardware.servicetrackeraidl-service=E
+ro.vendor.beluga.c=0x4800
+ro.vendor.beluga.p=0x3
+ro.vendor.beluga.s=0x900
+ro.vendor.beluga.t=0x240
 ro.vendor.extension_library=libqti-perfd-client.so
+ro.vendor.perf-hal.ver=3.0
+ro.vendor.perf.scroll_opt=true
+ro.vendor.qspm.enable=true
 vendor.perf.framepacing.enable=1
 
 # Radio
