@@ -1,2 +1,2 @@
-# Allow qcc-trd to register vendor_qtrsdkservice
-allow vendor_qcc_trd_2 vendor_qtrsdkservice_service:service_manager add;
+# Silence qcc-trd telemetry service_manager add (neverallowed by qcc_vendor.te)
+dontaudit vendor_qcc_trd_2 vendor_qtrsdkservice_service:service_manager add;
