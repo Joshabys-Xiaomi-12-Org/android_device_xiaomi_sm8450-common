@@ -1,2 +1,3 @@
 # Allow poweroptservice AIDL HAL registration
 hal_attribute_service(vendor_hal_poweroptservice, vendor_hal_poweroptservice_service)
+binder_call(servicemanager, vendor_hal_poweroptservice_qti)
