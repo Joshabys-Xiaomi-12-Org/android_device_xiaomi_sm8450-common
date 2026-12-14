@@ -240,4 +240,42 @@
     <string name="thermal_brightness_switch_summary">حفظ حداکثر روشنایی صفحه حتی در دمای بالا</string>
     <string name="thermal_brightness_unsupported">در این کرنل پشتیبانی نمی‌شود</string>
     <string name="thermal_brightness_footer">در صورت فعال بودن، روشنایی صفحه به‌دلیل محدودیت حرارتی به‌طور خودکار کاهش نمی‌یابد. حفظ روشنایی بالا هنگام داغی دستگاه می‌تواند گرما، مصرف باتری و استهلاک نمایشگر OLED را افزایش دهد.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">جزئیات %1$s</string>
+    <string name="thermal_details_intro">محدودیت‌های زیر مستقیماً از فایل پیکربندی حرارتی فعال خوانده می‌شوند. دماها مربوط به حسگر داخلی برد است و برای کنترل گرما، فرکانس، روشنایی و شارژ را به‌تدریج محدود می‌کند.</string>
+    <string name="thermal_details_config_file_title">فایل پیکربندی</string>
+    <string name="thermal_details_unavailable">فایل پیکربندی حرارتی در دسترس نیست</string>
+    <string name="thermal_details_section_overview">نمای کلی</string>
+    <string name="thermal_details_behavior_title">رفتار نمایه</string>
+    <string name="thermal_details_subtitle_format">%1$s · حسگر: %2$s</string>
+    <string name="thermal_details_section_cpu">محدودیت‌های CPU</string>
+    <string name="thermal_details_section_protections">GPU، نمایشگر و محافظت‌ها</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">خوشه</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · حداکثر %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">در این نمایه محدودیت حرارتی فرکانس وجود ندارد. این خوشه تا حداکثر سخت‌افزاری (%1$d MHz) آزادانه کار می‌کند.</string>
+    <string name="thermal_details_cpu_unlimited">در این نمایه محدودیت حرارتی فرکانس برای این خوشه اعمال نمی‌شود.</string>
+    <string name="thermal_details_cpu_body">با گرم شدن برد، حداکثر فرکانس این خوشه به‌صورت مرحله‌ای محدود می‌شود:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (حداکثر %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">در این نمایه محدودیت حرارتی برای فرکانس GPU وجود ندارد.</string>
+    <string name="thermal_details_gpu_body">حداکثر فرکانس GPU بر اساس دمای برد محدود می‌شود:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">از %1$s: سقف %2$d MHz (سطح %3$d از %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">از %1$s: سقف %2$d MHz (سطح %3$d)</string>
+    <string name="thermal_details_gpu_step_level">از %1$s: سطح کاهش %2$d</string>
+    <string name="thermal_details_hotplug_title">خاموش کردن هسته‌های CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">در این نمایه هیچ هسته CPU به‌دلیل گرما خاموش نمی‌شود.</string>
+    <string name="thermal_details_hotplug_body">در گرمای شدید، از %1$s سیستم به‌طور موقت %2$s را متوقف می‌کند تا دما کاهش یابد.</string>
+    <string name="thermal_details_display_title">روشنایی صفحه و حالت نور خورشید (HBM)</string>
+    <string name="thermal_details_brightness_single">برای جلوگیری از داغ شدن پنل، با رسیدن برد به %1$s حداکثر روشنایی صفحه به %2$d%% محدود می‌شود.</string>
+    <string name="thermal_details_brightness_range">برای جلوگیری از داغ شدن پنل، حداکثر روشنایی صفحه در %1$s به %2$d%% محدود شده و تا %3$s به‌تدریج به %4$d%% کاهش می‌یابد.</string>
+    <string name="thermal_details_hbm_body">حالت روشنایی بالا زیر نور مستقیم خورشید (HBM) از %1$s به‌طور خودکار غیرفعال می‌شود.</string>
+    <string name="thermal_details_power_modem_title">شارژ و مودم 5G</string>
+    <string name="thermal_details_wired_charge">توان شارژ سیمی بین %1$s تا %2$s به‌تدریج کاهش می‌یابد تا از باتری محافظت شود.</string>
+    <string name="thermal_details_wireless_charge">توان شارژ بی‌سیم بین %1$s تا %2$s به‌تدریج کاهش می‌یابد تا از باتری محافظت شود.</string>
+    <string name="thermal_details_modem_5g">داده همراه 5G ممکن است از %1$s به‌طور موقت به 4G برگردد تا گرمای مودم کاهش یابد.</string>
 </resources>

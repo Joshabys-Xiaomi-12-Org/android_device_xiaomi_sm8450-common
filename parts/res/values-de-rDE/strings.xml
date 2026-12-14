@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">Volle Bildschirmhelligkeit auch bei hohen Temperaturen beibehalten</string>
     <string name="thermal_brightness_unsupported">Von diesem Kernel nicht unterstützt</string>
     <string name="thermal_brightness_footer">Wenn aktiviert, wird die Bildschirmhelligkeit bei thermischer Drosselung nicht automatisch reduziert. Hohe Helligkeit bei warmem Gerät kann Wärmeentwicklung, Akkuverbrauch und OLED-Verschleiß erhöhen.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Details zu %1$s</string>
+    <string name="thermal_details_intro">Die folgenden Grenzwerte werden direkt aus der aktiven Thermalkonfiguration gelesen. Die Temperaturen stammen vom internen Platinensensor und begrenzen schrittweise Taktraten, Helligkeit und Ladeleistung gegen Überhitzung.</string>
+    <string name="thermal_details_config_file_title">Konfigurationsdatei</string>
+    <string name="thermal_details_unavailable">Thermalkonfigurationsdatei nicht verfügbar</string>
+    <string name="thermal_details_section_overview">Übersicht</string>
+    <string name="thermal_details_behavior_title">Profilverhalten</string>
+    <string name="thermal_details_subtitle_format">%1$s · Sensor: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU-Grenzwerte</string>
+    <string name="thermal_details_section_protections">GPU, Display &amp; Schutzfunktionen</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Cluster</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · max. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Kein thermisches Taktlimit in diesem Profil. Dieser Cluster läuft frei bis zum Hardware-Maximum (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Für diesen Cluster gilt in diesem Profil kein thermisches Taktlimit.</string>
+    <string name="thermal_details_cpu_body">Mit steigender Platinentemperatur wird der Maximaltakt dieses Clusters stufenweise begrenzt:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (max. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Kein thermisches GPU-Taktlimit in diesem Profil.</string>
+    <string name="thermal_details_gpu_body">Der maximale GPU-Takt wird anhand der Platinentemperatur begrenzt:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Ab %1$s: begrenzt auf %2$d MHz (Stufe %3$d von %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Ab %1$s: begrenzt auf %2$d MHz (Stufe %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Ab %1$s: Drosselungsstufe %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU-Kern-Abschaltung (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">In diesem Profil werden keine CPU-Kerne wegen Hitze abgeschaltet.</string>
+    <string name="thermal_details_hotplug_body">Bei starker Hitze pausiert das System ab %1$s vorübergehend %2$s, um die Temperatur zu senken.</string>
+    <string name="thermal_details_display_title">Displayhelligkeit &amp; Sonnenlichtmodus (HBM)</string>
+    <string name="thermal_details_brightness_single">Um eine Überhitzung des Panels zu vermeiden, wird die maximale Bildschirmhelligkeit ab %1$s auf %2$d%% begrenzt.</string>
+    <string name="thermal_details_brightness_range">Um eine Überhitzung des Panels zu vermeiden, wird die maximale Bildschirmhelligkeit bei %1$s auf %2$d%% begrenzt und sinkt schrittweise auf %4$d%% bei %3$s.</string>
+    <string name="thermal_details_hbm_body">Der Modus für hohe Helligkeit im Sonnenlicht (HBM) wird ab %1$s automatisch deaktiviert.</string>
+    <string name="thermal_details_power_modem_title">Laden &amp; 5G-Modem</string>
+    <string name="thermal_details_wired_charge">Die kabelgebundene Ladeleistung wird zwischen %1$s und %2$s schrittweise reduziert, um den Akku zu schützen.</string>
+    <string name="thermal_details_wireless_charge">Die kabellose Ladeleistung wird zwischen %1$s und %2$s schrittweise reduziert, um den Akku zu schützen.</string>
+    <string name="thermal_details_modem_5g">Mobile 5G-Daten können ab %1$s vorübergehend auf 4G zurückfallen, um die Modemwärme zu reduzieren.</string>
 </resources>

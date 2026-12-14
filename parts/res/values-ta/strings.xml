@@ -232,4 +232,42 @@
     <string name="thermal_brightness_switch_summary">அதிக வெப்பநிலையிலும் முழு திரை பிரகாசத்தைத் தக்கவை</string>
     <string name="thermal_brightness_unsupported">இந்த கெர்னலில் ஆதரிக்கப்படவில்லை</string>
     <string name="thermal_brightness_footer">இயக்கப்படும்போது, வெப்பக் கட்டுப்பாட்டால் திரை தானாக மங்காது. சாதனம் சூடாக இருக்கும்போது அதிக பிரகாசத்தை வைத்திருப்பது வெப்பம், பேட்டரி பயன்பாடு மற்றும் OLED தேய்மானத்தை அதிகரிக்கலாம்.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">%1$s விவரங்கள்</string>
+    <string name="thermal_details_intro">கீழே உள்ள வரம்புகள் செயலில் உள்ள வெப்பக் கோப்பிலிருந்து நேரடியாகப் படிக்கப்படுகின்றன. வெப்பநிலை உள் போர்டு சென்சாரைக் குறிக்கிறது; வெப்பத்தைக் கட்டுப்படுத்த கடிகார வேகம், பிரகாசம் மற்றும் சார்ஜிங்கைப் படிப்படியாகக் கட்டுப்படுத்தும்.</string>
+    <string name="thermal_details_config_file_title">அமைப்பு கோப்பு</string>
+    <string name="thermal_details_unavailable">வெப்ப அமைப்பு கோப்பு கிடைக்கவில்லை</string>
+    <string name="thermal_details_section_overview">கண்ணோட்டம்</string>
+    <string name="thermal_details_behavior_title">சுயவிவர செயல்பாடு</string>
+    <string name="thermal_details_subtitle_format">%1$s · சென்சார்: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU வரம்புகள்</string>
+    <string name="thermal_details_section_protections">GPU, திரை மற்றும் பாதுகாப்புகள்</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">தொகுப்பு</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · அதிக. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">இந்த சுயவிவரத்தில் வெப்ப வேக வரம்பு இல்லை. இது வன்பொருள் அதிகபட்சம் (%1$d MHz) வரை இயங்கும்.</string>
+    <string name="thermal_details_cpu_unlimited">இந்த சுயவிவரத்தில் இந்த தொகுப்புக்கு வெப்ப வேக வரம்பு இல்லை.</string>
+    <string name="thermal_details_cpu_body">போர்டு சூடாகும்போது இந்த தொகுப்பின் அதிகபட்ச வேகம் படிப்படியாகக் கட்டுப்படுத்தப்படும்:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (அதிக. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">இந்த சுயவிவரத்தில் GPU வெப்ப வேக வரம்பு இல்லை.</string>
+    <string name="thermal_details_gpu_body">போர்டு வெப்பநிலைக்கு ஏற்ப GPU அதிகபட்ச வேகம் கட்டுப்படுத்தப்படும்:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">%1$s முதல்: %2$d MHz வரம்பு (நிலை %3$d / %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">%1$s முதல்: %2$d MHz வரம்பு (நிலை %3$d)</string>
+    <string name="thermal_details_gpu_step_level">%1$s முதல்: கட்டுப்பாட்டு நிலை %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU கோர் நிறுத்தம் (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">இந்த சுயவிவரத்தில் வெப்பத்தால் எந்த CPU கோரும் நிறுத்தப்படாது.</string>
+    <string name="thermal_details_hotplug_body">அதிக வெப்பத்தில் %1$s முதல் வெப்பத்தைக் குறைக்க %2$s தற்காலிகமாக நிறுத்தப்படும்.</string>
+    <string name="thermal_details_display_title">திரை பிரகாசம் மற்றும் HBM</string>
+    <string name="thermal_details_brightness_single">திரை அதிகம் சூடாவதைத் தடுக்க, போர்டு %1$s எட்டும்போது அதிகபட்ச பிரகாசம் %2$d%% ஆகக் கட்டுப்படுத்தப்படும்.</string>
+    <string name="thermal_details_brightness_range">திரை அதிகம் சூடாவதைத் தடுக்க, அதிகபட்ச பிரகாசம் %1$s இல் %2$d%% ஆகக் கட்டுப்படுத்தப்பட்டு %3$s இல் %4$d%% வரை படிப்படியாகக் குறையும்.</string>
+    <string name="thermal_details_hbm_body">வெயிலில் அதிக பிரகாச பயன்முறை (HBM) %1$s முதல் தானாகவே முடக்கப்படும்.</string>
+    <string name="thermal_details_power_modem_title">சார்ஜிங் மற்றும் 5G மோடம்</string>
+    <string name="thermal_details_wired_charge">பேட்டரியைப் பாதுகாக்க %1$s முதல் %2$s வரை கம்பி சார்ஜிங் சக்தி படிப்படியாகக் குறைக்கப்படும்.</string>
+    <string name="thermal_details_wireless_charge">பேட்டரியைப் பாதுகாக்க %1$s முதல் %2$s வரை வயர்லெஸ் சார்ஜிங் சக்தி படிப்படியாகக் குறைக்கப்படும்.</string>
+    <string name="thermal_details_modem_5g">மோடம் வெப்பத்தைக் குறைக்க %1$s முதல் 5G தற்காலிகமாக 4G ஆக மாறக்கூடும்.</string>
 </resources>

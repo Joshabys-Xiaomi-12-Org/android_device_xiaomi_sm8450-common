@@ -240,4 +240,42 @@
     <string name="thermal_brightness_switch_summary">Mantén la brillantor completa de la pantalla fins i tot a altes temperatures</string>
     <string name="thermal_brightness_unsupported">No compatible amb aquest nucli</string>
     <string name="thermal_brightness_footer">Quan està activat, la pantalla no baixarà la brillantor automàticament per limitació tèrmica. Mantenir una brillantor alta amb el dispositiu calent pot augmentar la calor, el consum i el desgast OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Detalls de %1$s</string>
+    <string name="thermal_details_intro">Els límits següents es llegeixen directament del fitxer tèrmic actiu. Les temperatures corresponen al sensor intern de la placa i redueixen progressivament freqüències, brillantor i càrrega.</string>
+    <string name="thermal_details_config_file_title">Fitxer de configuració</string>
+    <string name="thermal_details_unavailable">Fitxer de configuració tèrmica no disponible</string>
+    <string name="thermal_details_section_overview">Resum</string>
+    <string name="thermal_details_behavior_title">Comportament del perfil</string>
+    <string name="thermal_details_subtitle_format">%1$s · Sensor: %2$s</string>
+    <string name="thermal_details_section_cpu">Límits de CPU</string>
+    <string name="thermal_details_section_protections">GPU, pantalla i proteccions</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Clúster</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · màx. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Sense límit tèrmic de freqüència en aquest perfil. Aquest clúster funciona lliurement fins al màxim de maquinari (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">No s\'aplica cap límit tèrmic de freqüència a aquest clúster.</string>
+    <string name="thermal_details_cpu_body">A mesura que la placa s\'escalfa, la freqüència màxima es limita per etapes:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (màx. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Sense límit tèrmic de freqüència de GPU en aquest perfil.</string>
+    <string name="thermal_details_gpu_body">La freqüència màxima de la GPU es limita segons la temperatura de la placa:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Des de %1$s: límit de %2$d MHz (nivell %3$d de %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Des de %1$s: límit de %2$d MHz (nivell %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Des de %1$s: nivell de limitació %2$d</string>
+    <string name="thermal_details_hotplug_title">Desactivació de nuclis (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">No es desactiva cap nucli de CPU per calor en aquest perfil.</string>
+    <string name="thermal_details_hotplug_body">Amb calor intensa, a partir de %1$s el sistema pausa temporalment %2$s per reduir la temperatura.</string>
+    <string name="thermal_details_display_title">Brillantor de pantalla i HBM</string>
+    <string name="thermal_details_brightness_single">Per evitar el sobreescalfament del panell, la brillantor màxima es limita al %2$d%% quan la placa arriba a %1$s.</string>
+    <string name="thermal_details_brightness_range">Per evitar el sobreescalfament del panell, la brillantor màxima es limita al %2$d%% a %1$s i baixa progressivament fins al %4$d%% a %3$s.</string>
+    <string name="thermal_details_hbm_body">El mode d\'alta brillantor sota el sol (HBM) es desactiva automàticament a partir de %1$s.</string>
+    <string name="thermal_details_power_modem_title">Càrrega i mòdem 5G</string>
+    <string name="thermal_details_wired_charge">La potència de càrrega per cable es redueix gradualment entre %1$s i %2$s per protegir la bateria.</string>
+    <string name="thermal_details_wireless_charge">La potència de càrrega sense fil es redueix gradualment entre %1$s i %2$s per protegir la bateria.</string>
+    <string name="thermal_details_modem_5g">Les dades mòbils 5G poden passar temporalment a 4G a partir de %1$s per reduir la calor del mòdem.</string>
 </resources>

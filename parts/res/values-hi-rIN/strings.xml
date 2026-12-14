@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">उच्च तापमान में भी स्क्रीन की पूरी ब्राइटनेस बनाए रखें</string>
     <string name="thermal_brightness_unsupported">इस कर्नेल पर समर्थित नहीं है</string>
     <string name="thermal_brightness_footer">सक्षम होने पर, थर्मल थ्रॉटलिंग के कारण स्क्रीन की ब्राइटनेस अपने आप कम नहीं होगी। गर्म डिवाइस पर उच्च ब्राइटनेस रखने से गर्मी, बैटरी की खपत और OLED घिसाव बढ़ सकता है।</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">%1$s का विवरण</string>
+    <string name="thermal_details_intro">नीचे दी गई सीमाएँ सीधे सक्रिय थर्मल कॉन्फ़िगरेशन फ़ाइल से पढ़ी जाती हैं। तापमान आंतरिक बोर्ड सेंसर का है और डिवाइस को ठंडा रखने के लिए क्लॉक, ब्राइटनेस और चार्जिंग को धीरे-धीरे सीमित करता है।</string>
+    <string name="thermal_details_config_file_title">कॉन्फ़िगरेशन फ़ाइल</string>
+    <string name="thermal_details_unavailable">थर्मल कॉन्फ़िगरेशन फ़ाइल उपलब्ध नहीं है</string>
+    <string name="thermal_details_section_overview">अवलोकन</string>
+    <string name="thermal_details_behavior_title">प्रोफ़ाइल व्यवहार</string>
+    <string name="thermal_details_subtitle_format">%1$s · सेंसर: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU सीमाएँ</string>
+    <string name="thermal_details_section_protections">GPU, डिस्प्ले और सुरक्षा</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">क्लस्टर</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · अधि. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">इस प्रोफ़ाइल में कोई थर्मल क्लॉक सीमा नहीं है। यह क्लस्टर अपनी हार्डवेयर अधिकतम सीमा (%1$d MHz) तक चल सकता है।</string>
+    <string name="thermal_details_cpu_unlimited">इस प्रोफ़ाइल में इस क्लस्टर पर कोई थर्मल क्लॉक सीमा लागू नहीं है।</string>
+    <string name="thermal_details_cpu_body">बोर्ड गर्म होने पर इस क्लस्टर की अधिकतम फ़्रीक्वेंसी चरणबद्ध रूप से सीमित की जाती है:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (अधि. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">इस प्रोफ़ाइल में कोई थर्मल GPU क्लॉक सीमा नहीं है।</string>
+    <string name="thermal_details_gpu_body">बोर्ड के तापमान के अनुसार अधिकतम GPU फ़्रीक्वेंसी सीमित की जाती है:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">%1$s से: %2$d MHz सीमा (स्तर %3$d / %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">%1$s से: %2$d MHz सीमा (स्तर %3$d)</string>
+    <string name="thermal_details_gpu_step_level">%1$s से: थ्रॉटलिंग स्तर %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU कोर हॉटप्लग</string>
+    <string name="thermal_details_hotplug_none">इस प्रोफ़ाइल में गर्मी के कारण कोई CPU कोर बंद नहीं किया जाता।</string>
+    <string name="thermal_details_hotplug_body">अत्यधिक गर्मी में %1$s से तापमान घटाने के लिए सिस्टम अस्थायी रूप से %2$s को रोक देता है।</string>
+    <string name="thermal_details_display_title">स्क्रीन ब्राइटनेस और HBM</string>
+    <string name="thermal_details_brightness_single">पैनल को ज़्यादा गर्म होने से बचाने के लिए, बोर्ड के %1$s तक पहुँचने पर अधिकतम ब्राइटनेस %2$d%% तक सीमित कर दी जाती है।</string>
+    <string name="thermal_details_brightness_range">पैनल को ज़्यादा गर्म होने से बचाने के लिए, बोर्ड के %1$s पर पहुँचने पर अधिकतम ब्राइटनेस %2$d%% तक सीमित हो जाती है और %3$s तक धीरे-धीरे %4$d%% रह जाती है।</string>
+    <string name="thermal_details_hbm_body">तेज़ धूप में उपयोग होने वाला हाई ब्राइटनेस मोड (HBM) %1$s से अपने आप बंद हो जाता है।</string>
+    <string name="thermal_details_power_modem_title">चार्जिंग और 5G मॉडेम</string>
+    <string name="thermal_details_wired_charge">बैटरी की सुरक्षा के लिए %1$s से %2$s के बीच वायर्ड चार्जिंग पावर धीरे-धीरे कम की जाती है।</string>
+    <string name="thermal_details_wireless_charge">बैटरी की सुरक्षा के लिए %1$s से %2$s के बीच वायरलेस चार्जिंग पावर धीरे-धीरे कम की जाती है।</string>
+    <string name="thermal_details_modem_5g">मॉडेम की गर्मी कम करने के लिए %1$s से 5G मोबाइल डेटा अस्थायी रूप से 4G पर जा सकता है।</string>
 </resources>

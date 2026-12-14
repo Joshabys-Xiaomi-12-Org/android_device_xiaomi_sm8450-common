@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">Giữ nguyên độ sáng màn hình tối đa ngay cả khi nhiệt độ cao</string>
     <string name="thermal_brightness_unsupported">Không được hỗ trợ trên nhân này</string>
     <string name="thermal_brightness_footer">Khi bật, màn hình sẽ không tự động giảm độ sáng do giới hạn nhiệt. Giữ độ sáng cao khi thiết bị nóng có thể làm tăng nhiệt độ, mức tiêu thụ pin và hao mòn tấm nền OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Chi tiết cho %1$s</string>
+    <string name="thermal_details_intro">Các giới hạn bên dưới được đọc trực tiếp từ tệp cấu hình nhiệt đang hoạt động. Nhiệt độ đo từ cảm biến bo mạch bên trong và giảm dần xung nhịp, độ sáng cũng như công suất sạc để kiểm soát nhiệt.</string>
+    <string name="thermal_details_config_file_title">Tệp cấu hình</string>
+    <string name="thermal_details_unavailable">Không có tệp cấu hình nhiệt</string>
+    <string name="thermal_details_section_overview">Tổng quan</string>
+    <string name="thermal_details_behavior_title">Hành vi cấu hình</string>
+    <string name="thermal_details_subtitle_format">%1$s · Cảm biến: %2$s</string>
+    <string name="thermal_details_section_cpu">Giới hạn CPU</string>
+    <string name="thermal_details_section_protections">GPU, màn hình &amp; bảo vệ</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Cụm</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · tối đa %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Không có giới hạn xung nhịp nhiệt trong cấu hình này. Cụm này có thể chạy tự do tới mức tối đa phần cứng (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Không áp dụng giới hạn xung nhịp nhiệt cho cụm này trong cấu hình này.</string>
+    <string name="thermal_details_cpu_body">Khi bo mạch nóng lên, tần số tối đa của cụm này sẽ bị giới hạn theo từng mức:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (tối đa %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Không có giới hạn xung nhịp nhiệt cho GPU trong cấu hình này.</string>
+    <string name="thermal_details_gpu_body">Tần số tối đa của GPU được giới hạn theo nhiệt độ bo mạch:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Từ %1$s: giới hạn %2$d MHz (mức %3$d / %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Từ %1$s: giới hạn %2$d MHz (mức %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Từ %1$s: mức giảm xung %2$d</string>
+    <string name="thermal_details_hotplug_title">Tắt nhân CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Không có nhân CPU nào bị tắt do nhiệt trong cấu hình này.</string>
+    <string name="thermal_details_hotplug_body">Khi quá nóng, từ %1$s hệ thống sẽ tạm dừng %2$s để hạ nhiệt.</string>
+    <string name="thermal_details_display_title">Độ sáng màn hình &amp; chế độ HBM</string>
+    <string name="thermal_details_brightness_single">Để tránh quá nhiệt tấm nền, độ sáng màn hình tối đa bị giới hạn ở %2$d%% khi bo mạch đạt %1$s.</string>
+    <string name="thermal_details_brightness_range">Để tránh quá nhiệt tấm nền, độ sáng màn hình tối đa bị giới hạn ở %2$d%% khi bo mạch đạt %1$s và giảm dần xuống %4$d%% ở %3$s.</string>
+    <string name="thermal_details_hbm_body">Chế độ độ sáng cao dưới ánh nắng gắt (HBM) sẽ tự động tắt từ %1$s.</string>
+    <string name="thermal_details_power_modem_title">Sạc &amp; modem 5G</string>
+    <string name="thermal_details_wired_charge">Công suất sạc có dây giảm dần từ %1$s đến %2$s để bảo vệ pin.</string>
+    <string name="thermal_details_wireless_charge">Công suất sạc không dây giảm dần từ %1$s đến %2$s để bảo vệ pin.</string>
+    <string name="thermal_details_modem_5g">Dữ liệu di động 5G có thể tạm thời chuyển về 4G từ %1$s để giảm nhiệt modem.</string>
 </resources>

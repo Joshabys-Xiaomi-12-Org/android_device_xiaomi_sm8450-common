@@ -234,4 +234,42 @@
     <string name="thermal_brightness_switch_summary">Mbaj ndriçimin e plotë të ekranit edhe në temperatura të larta</string>
     <string name="thermal_brightness_unsupported">Nuk mbështetet nga ky kernel</string>
     <string name="thermal_brightness_footer">Kur aktivizohet, ekrani nuk do ta ulë automatikisht ndriçimin për shkak të kufizimit termik. Mbajtja e ndriçimit të lartë kur pajisja është e nxehtë mund të rrisë nxehtësinë, konsumin dhe konsumimin e OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Detajet për %1$s</string>
+    <string name="thermal_details_intro">Kufijtë më poshtë lexohen drejtpërdrejt nga skedari aktiv termik. Temperaturat i referohen sensorit të brendshëm të pllakës dhe kufizojnë gradualisht frekuencat, ndriçimin dhe karikimin.</string>
+    <string name="thermal_details_config_file_title">Skedari i konfigurimit</string>
+    <string name="thermal_details_unavailable">Skedari i konfigurimit termik nuk është i disponueshëm</string>
+    <string name="thermal_details_section_overview">Përmbledhje</string>
+    <string name="thermal_details_behavior_title">Sjellja e profilit</string>
+    <string name="thermal_details_subtitle_format">%1$s · Sensori: %2$s</string>
+    <string name="thermal_details_section_cpu">Kufijtë e CPU</string>
+    <string name="thermal_details_section_protections">GPU, ekrani dhe mbrojtjet</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Grup</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · maks. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Nuk ka kufi termik frekuence në këtë profil. Ky grup punon lirisht deri në maksimumin e harduerit (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Nuk zbatohet asnjë kufi termik frekuence për këtë grup në këtë profil.</string>
+    <string name="thermal_details_cpu_body">Ndërsa pllaka nxehet, frekuenca maksimale e këtij grupi kufizohet në hapa:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (maks. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Nuk ka kufi termik frekuence për GPU në këtë profil.</string>
+    <string name="thermal_details_gpu_body">Frekuenca maksimale e GPU kufizohet sipas temperaturës së pllakës:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Nga %1$s: kufi %2$d MHz (niveli %3$d nga %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Nga %1$s: kufi %2$d MHz (niveli %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Nga %1$s: niveli i kufizimit %2$d</string>
+    <string name="thermal_details_hotplug_title">Fikja e bërthamave CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Asnjë bërthamë CPU nuk fiket nga nxehtësia në këtë profil.</string>
+    <string name="thermal_details_hotplug_body">Në nxehtësi të lartë, nga %1$s sistemi ndalon përkohësisht %2$s për të ulur temperaturën.</string>
+    <string name="thermal_details_display_title">Ndriçimi i ekranit dhe HBM</string>
+    <string name="thermal_details_brightness_single">Për të shmangur mbinxehjen e ekranit, ndriçimi maksimal kufizohet në %2$d%% kur pllaka arrin %1$s.</string>
+    <string name="thermal_details_brightness_range">Për të shmangur mbinxehjen e ekranit, ndriçimi maksimal kufizohet në %2$d%% në %1$s dhe ulet gradualisht në %4$d%% në %3$s.</string>
+    <string name="thermal_details_hbm_body">Modaliteti i ndriçimit të lartë në diell (HBM) çaktivizohet automatikisht nga %1$s.</string>
+    <string name="thermal_details_power_modem_title">Karikimi dhe modemi 5G</string>
+    <string name="thermal_details_wired_charge">Fuqia e karikimit me kabllo ulet gradualisht midis %1$s dhe %2$s për të mbrojtur baterinë.</string>
+    <string name="thermal_details_wireless_charge">Fuqia e karikimit pa tel ulet gradualisht midis %1$s dhe %2$s për të mbrojtur baterinë.</string>
+    <string name="thermal_details_modem_5g">Të dhënat celulare 5G mund të kalojnë përkohësisht në 4G nga %1$s për të ulur nxehtësinë e modemit.</string>
 </resources>

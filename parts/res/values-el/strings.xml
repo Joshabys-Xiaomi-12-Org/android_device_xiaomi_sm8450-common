@@ -240,4 +240,42 @@
     <string name="thermal_brightness_switch_summary">Διατήρηση πλήρους φωτεινότητας οθόνης ακόμα και σε υψηλές θερμοκρασίες</string>
     <string name="thermal_brightness_unsupported">Δεν υποστηρίζεται σε αυτόν τον πυρήνα</string>
     <string name="thermal_brightness_footer">Όταν είναι ενεργοποιημένο, η οθόνη δεν θα μειώνει αυτόματα τη φωτεινότητα λόγω θερμικού περιορισμού. Η υψηλή φωτεινότητα σε ζεστή συσκευή μπορεί να αυξήσει τη θερμότητα, την κατανάλωση και τη φθορά OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Λεπτομέρειες για %1$s</string>
+    <string name="thermal_details_intro">Τα παρακάτω όρια διαβάζονται απευθείας από το ενεργό θερμικό αρχείο ρυθμίσεων. Οι θερμοκρασίες αφορούν τον εσωτερικό αισθητήρα πλακέτας και περιορίζουν σταδιακά συχνότητες, φωτεινότητα και φόρτιση.</string>
+    <string name="thermal_details_config_file_title">Αρχείο ρυθμίσεων</string>
+    <string name="thermal_details_unavailable">Το αρχείο θερμικής ρύθμισης δεν είναι διαθέσιμο</string>
+    <string name="thermal_details_section_overview">Επισκόπηση</string>
+    <string name="thermal_details_behavior_title">Συμπεριφορά προφίλ</string>
+    <string name="thermal_details_subtitle_format">%1$s · Αισθητήρας: %2$s</string>
+    <string name="thermal_details_section_cpu">Όρια CPU</string>
+    <string name="thermal_details_section_protections">GPU, οθόνη και προστασίες</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Σύμπλεγμα</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · μέγ. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Χωρίς θερμικό όριο συχνότητας σε αυτό το προφίλ. Το σύμπλεγμα λειτουργεί ελεύθερα έως το μέγιστο υλικού (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Δεν εφαρμόζεται θερμικό όριο συχνότητας σε αυτό το σύμπλεγμα.</string>
+    <string name="thermal_details_cpu_body">Καθώς η πλακέτα θερμαίνεται, η μέγιστη συχνότητα περιορίζεται σταδιακά:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (μέγ. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Χωρίς θερμικό όριο συχνότητας GPU σε αυτό το προφίλ.</string>
+    <string name="thermal_details_gpu_body">Η μέγιστη συχνότητα της GPU περιορίζεται ανάλογα με τη θερμοκρασία της πλακέτας:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Από %1$s: όριο %2$d MHz (επίπεδο %3$d από %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Από %1$s: όριο %2$d MHz (επίπεδο %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Από %1$s: επίπεδο περιορισμού %2$d</string>
+    <string name="thermal_details_hotplug_title">Απενεργοποίηση πυρήνων CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Δεν απενεργοποιούνται πυρήνες CPU λόγω θερμότητας σε αυτό το προφίλ.</string>
+    <string name="thermal_details_hotplug_body">Σε έντονη θερμότητα, από %1$s το σύστημα παύει προσωρινά τους %2$s για μείωση θερμοκρασίας.</string>
+    <string name="thermal_details_display_title">Φωτεινότητα οθόνης και HBM</string>
+    <string name="thermal_details_brightness_single">Για αποφυγή υπερθέρμανσης της οθόνης, η μέγιστη φωτεινότητα περιορίζεται στο %2$d%% στους %1$s.</string>
+    <string name="thermal_details_brightness_range">Για αποφυγή υπερθέρμανσης της οθόνης, η μέγιστη φωτεινότητα περιορίζεται στο %2$d%% στους %1$s και μειώνεται σταδιακά στο %4$d%% στους %3$s.</string>
+    <string name="thermal_details_hbm_body">Η λειτουργία υψηλής φωτεινότητας στον ήλιο (HBM) απενεργοποιείται αυτόματα από %1$s.</string>
+    <string name="thermal_details_power_modem_title">Φόρτιση και μόντεμ 5G</string>
+    <string name="thermal_details_wired_charge">Η ισχύς ενσύρματης φόρτισης μειώνεται σταδιακά μεταξύ %1$s και %2$s για προστασία της μπαταρίας.</string>
+    <string name="thermal_details_wireless_charge">Η ισχύς ασύρματης φόρτισης μειώνεται σταδιακά μεταξύ %1$s και %2$s για προστασία της μπαταρίας.</string>
+    <string name="thermal_details_modem_5g">Τα δεδομένα 5G ενδέχεται να μεταβούν προσωρινά σε 4G από %1$s για μείωση της θερμότητας του μόντεμ.</string>
 </resources>

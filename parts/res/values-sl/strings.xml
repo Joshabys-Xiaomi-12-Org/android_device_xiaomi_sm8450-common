@@ -234,4 +234,42 @@
     <string name="thermal_brightness_switch_summary">Ohrani polno svetlost zaslona tudi pri visokih temperaturah</string>
     <string name="thermal_brightness_unsupported">Ni podprto v tem jedru</string>
     <string name="thermal_brightness_footer">Ko je omogočeno, zaslon ne bo samodejno zmanjšal svetlosti zaradi toplotnega omejevanja. Visoka svetlost na vroči napravi lahko poveča segrevanje, porabo baterije in obrabo OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Podrobnosti za %1$s</string>
+    <string name="thermal_details_intro">Spodnje omejitve se berejo neposredno iz aktivne termične nastavitve. Temperature veljajo za notranji senzor plošče in postopoma omejujejo takte, svetlost in polnjenje.</string>
+    <string name="thermal_details_config_file_title">Konfiguracijska datoteka</string>
+    <string name="thermal_details_unavailable">Datoteka termične konfiguracije ni na voljo</string>
+    <string name="thermal_details_section_overview">Pregled</string>
+    <string name="thermal_details_behavior_title">Delovanje profila</string>
+    <string name="thermal_details_subtitle_format">%1$s · Senzor: %2$s</string>
+    <string name="thermal_details_section_cpu">Omejitve CPU</string>
+    <string name="thermal_details_section_protections">GPU, zaslon in zaščite</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Gruča</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · maks. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">V tem profilu ni termične omejitve takta. Ta gruča deluje prosto do največje strojne frekvence (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Za to gručo v tem profilu ni termične omejitve takta.</string>
+    <string name="thermal_details_cpu_body">Ko se plošča segreva, se največja frekvenca te gruče postopoma omejuje:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (maks. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">V tem profilu ni termične omejitve takta GPU.</string>
+    <string name="thermal_details_gpu_body">Največja frekvenca GPU je omejena glede na temperaturo plošče:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Od %1$s: omejitev %2$d MHz (stopnja %3$d od %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Od %1$s: omejitev %2$d MHz (stopnja %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Od %1$s: stopnja omejitve %2$d</string>
+    <string name="thermal_details_hotplug_title">Izklop jeder CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">V tem profilu se jedra CPU zaradi vročine ne izklapljajo.</string>
+    <string name="thermal_details_hotplug_body">Pri močnem segrevanju sistem od %1$s začasno zaustavi %2$s za znižanje temperature.</string>
+    <string name="thermal_details_display_title">Svetlost zaslona in HBM</string>
+    <string name="thermal_details_brightness_single">Za preprečitev pregrevanja zaslona se največja svetlost pri %1$s omeji na %2$d%%.</string>
+    <string name="thermal_details_brightness_range">Za preprečitev pregrevanja zaslona se največja svetlost pri %1$s omeji na %2$d%% in postopoma pade na %4$d%% pri %3$s.</string>
+    <string name="thermal_details_hbm_body">Način visoke svetlosti na soncu (HBM) se samodejno izklopi od %1$s.</string>
+    <string name="thermal_details_power_modem_title">Polnjenje in 5G modem</string>
+    <string name="thermal_details_wired_charge">Moč žičnega polnjenja se za zaščito baterije postopoma zmanjšuje med %1$s in %2$s.</string>
+    <string name="thermal_details_wireless_charge">Moč brezžičnega polnjenja se za zaščito baterije postopoma zmanjšuje med %1$s in %2$s.</string>
+    <string name="thermal_details_modem_5g">Mobilni podatki 5G lahko od %1$s začasno preklopijo na 4G za zmanjšanje segrevanja modema.</string>
 </resources>

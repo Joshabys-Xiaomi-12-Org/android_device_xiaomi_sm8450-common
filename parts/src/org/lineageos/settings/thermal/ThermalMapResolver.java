@@ -25,11 +25,15 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -42,12 +46,22 @@ public final class ThermalMapResolver {
 
     private static final String TAG = "ThermalMapResolver";
     private static final String VENDOR_ETC = "/vendor/etc";
+    private static final String CPUFREQ_DIR = "/sys/devices/system/cpu/cpufreq";
+    private static final String THERMAL_CLASS_DIR = "/sys/class/thermal";
+    private static final String[] GPU_FREQS_PATHS = {
+            "/sys/class/kgsl/kgsl-3d0/gpu_available_frequencies",
+            "/sys/class/kgsl/kgsl-3d0/devfreq/available_frequencies"
+    };
     private static final Pattern ENTRY_PATTERN =
             Pattern.compile("^\\[(\\d+):([^\\]]+)\\]$");
 
     private static volatile ThermalMapResolver sInstance;
+    private static volatile int[] sGpuFreqsMhz;
+    private static volatile Map<Integer, Integer> sCpuPolicyMaxMhz;
+    private static volatile int sBacklightCloneMaxState = -1;
 
     private final Map<Integer, String> mMapEntries;
+    private final Map<String, ThermalProfileDetails> mDetailsCache = new ConcurrentHashMap<>();
 
     private final String mDefaultCode;
     private final String mBenchmarkCode;
@@ -145,6 +159,398 @@ public final class ThermalMapResolver {
             int code = Integer.parseInt(codeStr);
             return mMapEntries.get(code);
         } catch (NumberFormatException ignored) {
+            return null;
+        }
+    }
+
+    /**
+     * Dynamically decrypts and parses the Xiaomi thermal .conf for the given
+     * profile state, combining it with live CPU/GPU/cooling sysfs capabilities.
+     */
+    public ThermalProfileDetails getProfileDetails(int state) {
+        String confName = getConfigFileForState(state);
+        if (confName == null || confName.isEmpty()) {
+            return null;
+        }
+        ThermalProfileDetails cached = mDetailsCache.get(confName);
+        if (cached != null) {
+            return cached;
+        }
+        ThermalProfileDetails parsed = parseProfileDetails(confName);
+        if (parsed != null) {
+            mDetailsCache.put(confName, parsed);
+        }
+        return parsed;
+    }
+
+    private static ThermalProfileDetails parseProfileDetails(String confName) {
+        File confFile = new File(VENDOR_ETC, confName);
+        if (!confFile.isFile() || !confFile.canRead()) {
+            return null;
+        }
+        String text;
+        try {
+            text = readAndDecrypt(confFile);
+        } catch (Exception e) {
+            Log.w(TAG, "Failed to read thermal details from " + confName, e);
+            return null;
+        }
+
+        Map<Integer, Integer> hwCpuMax = getCpuPolicyMaxMhz();
+        int[] gpuFreqs = getGpuFreqsMhz();
+        int gpuMaxLevel = gpuFreqs.length > 0 ? gpuFreqs.length - 1 : 0;
+        int gpuMaxMhz = gpuFreqs.length > 0 ? gpuFreqs[0] : 0;
+        int blMaxState = getBacklightCloneMaxState();
+
+        String boardSensor = null;
+        Map<Integer, List<ThermalProfileDetails.Step>> cpuStepsMap = new TreeMap<>();
+        for (Integer policyId : hwCpuMax.keySet()) {
+            cpuStepsMap.put(policyId, new ArrayList<>());
+        }
+        List<ThermalProfileDetails.GpuStep> gpuSteps = new ArrayList<>();
+        ThermalProfileDetails.HotplugLimit hotplug = null;
+        List<ThermalProfileDetails.Step> brightnessSteps = new ArrayList<>();
+        String hbmDisableTemp = null;
+        String wiredStart = null, wiredEnd = null;
+        String wirelessStart = null, wirelessEnd = null;
+        String modem5gTemp = null;
+
+        String[] lines = text.split("\\r?\\n");
+        Map<String, String> kv = new HashMap<>();
+        boolean inSection = false;
+
+        for (int idx = 0; idx <= lines.length; idx++) {
+            String raw = idx < lines.length ? lines[idx].trim() : "";
+            boolean isHeader = idx == lines.length || (raw.startsWith("[") && raw.endsWith("]"));
+            if (isHeader) {
+                if (inSection) {
+                    String sensor = kv.getOrDefault("sensor", "");
+                    String device = kv.getOrDefault("device", "");
+                    String trig = kv.getOrDefault("trig", "");
+                    String target = kv.getOrDefault("target", "");
+                    if (boardSensor == null && sensor.startsWith("VIRTUAL-SENSOR")) {
+                        boardSensor = sensor;
+                    }
+                    if (!"BAT_SOC".equals(sensor) && !trig.isEmpty() && !target.isEmpty()) {
+                        if (device.startsWith("cpu") && device.length() <= 5
+                                && Character.isDigit(device.charAt(3))) {
+                            try {
+                                int policyId = Integer.parseInt(device.substring(3));
+                                List<ThermalProfileDetails.Step> steps =
+                                        parseMhzSteps(trig, target);
+                                if (!steps.isEmpty()) {
+                                    cpuStepsMap.put(policyId, steps);
+                                }
+                            } catch (NumberFormatException ignored) {
+                                // Skip malformed cpu device name.
+                            }
+                        } else if ("gpu".equals(device)) {
+                            gpuSteps = parseGpuSteps(trig, target, gpuFreqs);
+                        } else if (device.contains("hotplug")) {
+                            hotplug = parseHotplug(device, trig);
+                        } else if ("backlight-clone".equals(device) || "lcd".equals(device)) {
+                            brightnessSteps = parseBrightnessSteps(trig, target, blMaxState);
+                        } else if ("thermal-hbm-disabled".equals(device)) {
+                            hbmDisableTemp = firstTemp(trig);
+                        } else if ("battery".equals(device)) {
+                            String[] range = firstAndLastTemp(trig);
+                            if (range != null) {
+                                wiredStart = range[0];
+                                wiredEnd = range[1];
+                            }
+                        } else if ("wireless_charge".equals(device)) {
+                            String[] range = firstAndLastTemp(trig);
+                            if (range != null) {
+                                wirelessStart = range[0];
+                                wirelessEnd = range[1];
+                            }
+                        } else if ("modem_limit".equals(device)) {
+                            modem5gTemp = firstTemp(trig);
+                        }
+                    }
+                }
+                kv.clear();
+                inSection = idx < lines.length;
+                continue;
+            }
+            if (!inSection || raw.isEmpty() || raw.startsWith("#")) {
+                continue;
+            }
+            String[] parts = raw.split("\\s+", 2);
+            if (parts.length == 2) {
+                kv.put(parts[0].trim(), parts[1].trim());
+            }
+        }
+
+        List<ThermalProfileDetails.CpuClusterLimit> cpuClusters = new ArrayList<>();
+        for (Map.Entry<Integer, List<ThermalProfileDetails.Step>> e : cpuStepsMap.entrySet()) {
+            int policyId = e.getKey();
+            int maxMhz = hwCpuMax.getOrDefault(policyId, 0);
+            cpuClusters.add(new ThermalProfileDetails.CpuClusterLimit(
+                    policyId, maxMhz, e.getValue()));
+        }
+
+        return new ThermalProfileDetails(
+                confName,
+                boardSensor != null ? boardSensor : "VIRTUAL-SENSOR0",
+                cpuClusters,
+                gpuSteps,
+                gpuMaxLevel,
+                gpuMaxMhz,
+                hotplug,
+                brightnessSteps,
+                hbmDisableTemp,
+                wiredStart,
+                wiredEnd,
+                wirelessStart,
+                wirelessEnd,
+                modem5gTemp);
+    }
+
+    private static List<ThermalProfileDetails.Step> parseMhzSteps(
+            String trigStr, String targetStr) {
+        String[] trigs = trigStr.split("\\s+");
+        String[] targets = targetStr.split("\\s+");
+        int count = Math.min(trigs.length, targets.length);
+        List<ThermalProfileDetails.Step> result = new ArrayList<>();
+        int lastMhz = -1;
+        for (int i = 0; i < count; i++) {
+            String temp = formatTemp(trigs[i]);
+            if (temp == null) {
+                continue;
+            }
+            try {
+                int raw = Integer.parseInt(targets[i]);
+                int mhz = raw > 10000 ? raw / 1000 : raw;
+                if (mhz == lastMhz) {
+                    continue;
+                }
+                lastMhz = mhz;
+                result.add(new ThermalProfileDetails.Step(temp, mhz));
+            } catch (NumberFormatException ignored) {
+                // Skip malformed frequency.
+            }
+        }
+        return result;
+    }
+
+    private static List<ThermalProfileDetails.GpuStep> parseGpuSteps(
+            String trigStr, String targetStr, int[] gpuFreqs) {
+        String[] trigs = trigStr.split("\\s+");
+        String[] targets = targetStr.split("\\s+");
+        int count = Math.min(trigs.length, targets.length);
+        List<ThermalProfileDetails.GpuStep> result = new ArrayList<>();
+        int lastLv = -1;
+        for (int i = 0; i < count; i++) {
+            String temp = formatTemp(trigs[i]);
+            if (temp == null) {
+                continue;
+            }
+            try {
+                int lv = Integer.parseInt(targets[i]);
+                if (lv == lastLv) {
+                    continue;
+                }
+                lastLv = lv;
+                int mhz = (lv >= 0 && lv < gpuFreqs.length) ? gpuFreqs[lv] : -1;
+                result.add(new ThermalProfileDetails.GpuStep(temp, lv, mhz));
+            } catch (NumberFormatException ignored) {
+                // Skip malformed GPU level.
+            }
+        }
+        return result;
+    }
+
+    private static ThermalProfileDetails.HotplugLimit parseHotplug(
+            String device, String trigStr) {
+        String temp = firstTemp(trigStr);
+        if (temp == null) {
+            return null;
+        }
+        List<String> cores = new ArrayList<>();
+        for (String part : device.split("\\+")) {
+            String p = part.trim();
+            if (p.startsWith("hotplug_")) {
+                p = p.substring("hotplug_".length());
+            }
+            if (!p.isEmpty()) {
+                cores.add(p);
+            }
+        }
+        return cores.isEmpty() ? null : new ThermalProfileDetails.HotplugLimit(temp, cores);
+    }
+
+    private static List<ThermalProfileDetails.Step> parseBrightnessSteps(
+            String trigStr, String targetStr, int maxState) {
+        String[] trigs = trigStr.split("\\s+");
+        String[] targets = targetStr.split("\\s+");
+        int count = Math.min(trigs.length, targets.length);
+        int denom = maxState > 0 ? maxState : 200;
+        List<ThermalProfileDetails.Step> result = new ArrayList<>();
+        int lastPct = -1;
+        for (int i = 0; i < count; i++) {
+            String temp = formatTemp(trigs[i]);
+            if (temp == null) {
+                continue;
+            }
+            try {
+                int raw = Integer.parseInt(targets[i]);
+                int pct = Math.max(1, Math.min(100, Math.round((raw * 100f) / denom)));
+                if (pct == lastPct) {
+                    continue;
+                }
+                lastPct = pct;
+                result.add(new ThermalProfileDetails.Step(temp, pct));
+            } catch (NumberFormatException ignored) {
+                // Skip malformed brightness value.
+            }
+        }
+        return result;
+    }
+
+    private static String firstTemp(String trigStr) {
+        String[] trigs = trigStr.split("\\s+");
+        return trigs.length > 0 ? formatTemp(trigs[0]) : null;
+    }
+
+    private static String[] firstAndLastTemp(String trigStr) {
+        String[] trigs = trigStr.split("\\s+");
+        String first = null, last = null;
+        for (String t : trigs) {
+            String f = formatTemp(t);
+            if (f != null) {
+                if (first == null) {
+                    first = f;
+                }
+                last = f;
+            }
+        }
+        return first != null ? new String[]{first, last} : null;
+    }
+
+    private static String formatTemp(String milliC) {
+        try {
+            int mc = Integer.parseInt(milliC);
+            if (mc % 1000 == 0) {
+                return (mc / 1000) + "°C";
+            }
+            return String.format(Locale.US, "%.1f°C", mc / 1000.0);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private static Map<Integer, Integer> getCpuPolicyMaxMhz() {
+        Map<Integer, Integer> cached = sCpuPolicyMaxMhz;
+        if (cached != null) {
+            return cached;
+        }
+        Map<Integer, Integer> result = new TreeMap<>();
+        File dir = new File(CPUFREQ_DIR);
+        File[] policies = dir.listFiles((d, name) -> name.startsWith("policy"));
+        if (policies != null) {
+            for (File p : policies) {
+                try {
+                    int id = Integer.parseInt(p.getName().substring("policy".length()));
+                    String raw = readSmallSysfs(new File(p, "cpuinfo_max_freq"));
+                    if (raw != null) {
+                        int khz = Integer.parseInt(raw.trim());
+                        result.put(id, khz / 1000);
+                    }
+                } catch (NumberFormatException ignored) {
+                    // Skip invalid policy.
+                }
+            }
+        }
+        sCpuPolicyMaxMhz = result;
+        return result;
+    }
+
+    private static int[] getGpuFreqsMhz() {
+        int[] cached = sGpuFreqsMhz;
+        if (cached != null) {
+            return cached;
+        }
+        int[] parsed = loadGpuFreqsMhz();
+        sGpuFreqsMhz = parsed;
+        return parsed;
+    }
+
+    private static int[] loadGpuFreqsMhz() {
+        for (String path : GPU_FREQS_PATHS) {
+            String raw = readSmallSysfs(new File(path));
+            if (raw == null || raw.trim().isEmpty()) {
+                continue;
+            }
+            String[] tokens = raw.trim().split("\\s+");
+            long[] hz = new long[tokens.length];
+            int count = 0;
+            for (String tok : tokens) {
+                try {
+                    long val = Long.parseLong(tok);
+                    if (val > 0) {
+                        hz[count++] = val;
+                    }
+                } catch (NumberFormatException ignored) {
+                    // Skip non-numeric token.
+                }
+            }
+            if (count == 0) {
+                continue;
+            }
+            Arrays.sort(hz, 0, count);
+            int[] mhzDesc = new int[count];
+            for (int i = 0; i < count; i++) {
+                long freq = hz[count - 1 - i];
+                mhzDesc[i] = (int) (freq >= 1_000_000L ? (freq / 1_000_000L)
+                        : (freq >= 1000L ? (freq / 1000L) : freq));
+            }
+            return mhzDesc;
+        }
+        return new int[0];
+    }
+
+    private static int getBacklightCloneMaxState() {
+        if (sBacklightCloneMaxState > 0) {
+            return sBacklightCloneMaxState;
+        }
+        File dir = new File(THERMAL_CLASS_DIR);
+        File[] cdevs = dir.listFiles((d, name) -> name.startsWith("cooling_device"));
+        if (cdevs != null) {
+            for (File c : cdevs) {
+                String type = readSmallSysfs(new File(c, "type"));
+                if (type != null && "brightness0-clone".equals(type.trim())) {
+                    String max = readSmallSysfs(new File(c, "max_state"));
+                    if (max != null) {
+                        try {
+                            int v = Integer.parseInt(max.trim());
+                            if (v > 0) {
+                                sBacklightCloneMaxState = v;
+                                return v;
+                            }
+                        } catch (NumberFormatException ignored) {
+                            // Fall through to default.
+                        }
+                    }
+                }
+            }
+        }
+        sBacklightCloneMaxState = 200;
+        return 200;
+    }
+
+    private static String readSmallSysfs(File f) {
+        if (!f.isFile() || !f.canRead()) {
+            return null;
+        }
+        try (FileInputStream fis = new FileInputStream(f)) {
+            byte[] buf = new byte[4096];
+            int n = fis.read(buf);
+            if (n <= 0) {
+                return null;
+            }
+            return new String(buf, 0, n, StandardCharsets.UTF_8);
+        } catch (IOException e) {
             return null;
         }
     }

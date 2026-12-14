@@ -240,4 +240,42 @@
     <string name="thermal_brightness_switch_summary">שמור על בהירות מסך מלאה גם בטמפרטורות גבוהות</string>
     <string name="thermal_brightness_unsupported">לא נתמך בליבה זו</string>
     <string name="thermal_brightness_footer">כאשר מופעל, המסך לא יעמעם אוטומטית עקב הגבלה תרמית. שמירה על בהירות גבוהה כשהמכשיר חם עלולה להגביר חום, צריכת סוללה ובלאי OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">פרטים עבור %1$s</string>
+    <string name="thermal_details_intro">המגבלות שלהלן נקראות ישירות מקובץ התצורה התרמי הפעיל. הטמפרטורות נמדדות בחיישן הלוח הפנימי ומגבילות בהדרגה תדרים, בהירות וטעינה כדי לשמור על קירור המכשיר.</string>
+    <string name="thermal_details_config_file_title">קובץ תצורה</string>
+    <string name="thermal_details_unavailable">קובץ התצורה התרמי אינו זמין</string>
+    <string name="thermal_details_section_overview">סקירה כללית</string>
+    <string name="thermal_details_behavior_title">התנהגות הפרופיל</string>
+    <string name="thermal_details_subtitle_format">%1$s · חיישן: %2$s</string>
+    <string name="thermal_details_section_cpu">מגבלות מעבד (CPU)</string>
+    <string name="thermal_details_section_protections">GPU, תצוגה והגנות</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">אשכול</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · מקס׳ %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">אין מגבלת תדר תרמית בפרופיל זה. אשכול זה פועל בחופשיות עד למקסימום החומרה (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">אין מגבלת תדר תרמית עבור אשכול זה בפרופיל זה.</string>
+    <string name="thermal_details_cpu_body">ככל שהלוח מתחמם, התדר המרבי של אשכול זה מוגבל בשלבים:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (מקס׳ %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">אין מגבלת תדר תרמית ל-GPU בפרופיל זה.</string>
+    <string name="thermal_details_gpu_body">התדר המרבי של ה-GPU מוגבל בהתאם לטמפרטורת הלוח:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">החל מ-%1$s: תקרה של %2$d MHz (רמה %3$d מתוך %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">החל מ-%1$s: תקרה של %2$d MHz (רמה %3$d)</string>
+    <string name="thermal_details_gpu_step_level">החל מ-%1$s: רמת הגבלה %2$d</string>
+    <string name="thermal_details_hotplug_title">כיבוי ליבות מעבד (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">לא מכובות ליבות מעבד עקב חום בפרופיל זה.</string>
+    <string name="thermal_details_hotplug_body">בחום כבד, החל מ-%1$s המערכת משהה זמנית את %2$s כדי להוריד את הטמפרטורה.</string>
+    <string name="thermal_details_display_title">בהירות מסך ומצב שמש (HBM)</string>
+    <string name="thermal_details_brightness_single">כדי למנוע התחממות יתר של המסך, הבהירות המרבית מוגבלת ל-%2$d%% כאשר הלוח מגיע ל-%1$s.</string>
+    <string name="thermal_details_brightness_range">כדי למנוע התחממות יתר של המסך, הבהירות המרבית מוגבלת ל-%2$d%% ב-%1$s ויורדת בהדרגה ל-%4$d%% ב-%3$s.</string>
+    <string name="thermal_details_hbm_body">מצב בהירות גבוהה באור שמש ישיר (HBM) מושבת אוטומטית החל מ-%1$s.</string>
+    <string name="thermal_details_power_modem_title">טעינה ומודם 5G</string>
+    <string name="thermal_details_wired_charge">הספק הטעינה החוטית מופחת בהדרגה בין %1$s ל-%2$s כדי להגן על הסוללה.</string>
+    <string name="thermal_details_wireless_charge">הספק הטעינה האלחוטית מופחת בהדרגה בין %1$s ל-%2$s כדי להגן על הסוללה.</string>
+    <string name="thermal_details_modem_5g">נתוני 5G עשויים לעבור זמנית ל-4G החל מ-%1$s כדי להפחית את חום המודם.</string>
 </resources>

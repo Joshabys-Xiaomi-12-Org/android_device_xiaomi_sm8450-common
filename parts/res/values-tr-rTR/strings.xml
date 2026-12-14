@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">Yüksek sıcaklıklarda bile tam ekran parlaklığını koru</string>
     <string name="thermal_brightness_unsupported">Bu çekirdekte desteklenmiyor</string>
     <string name="thermal_brightness_footer">Etkinleştirildiğinde ekran termal kısıtlama nedeniyle otomatik olarak kararmaz. Cihaz sıcakken yüksek parlaklığı korumak ısınmayı, pil tüketimini ve OLED aşınmasını artırabilir.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">%1$s ayrıntıları</string>
+    <string name="thermal_details_intro">Aşağıdaki sınırlar etkin termal yapılandırma dosyasından doğrudan okunur. Sıcaklıklar dahili anakart sensörünü gösterir ve ısınmayı kontrol etmek için saat hızını, parlaklığı ve şarjı kademeli olarak sınırlar.</string>
+    <string name="thermal_details_config_file_title">Yapılandırma dosyası</string>
+    <string name="thermal_details_unavailable">Termal yapılandırma dosyası kullanılamıyor</string>
+    <string name="thermal_details_section_overview">Genel bakış</string>
+    <string name="thermal_details_behavior_title">Profil davranışı</string>
+    <string name="thermal_details_subtitle_format">%1$s · Sensör: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU sınırları</string>
+    <string name="thermal_details_section_protections">GPU, ekran ve korumalar</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Küme</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · maks. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Bu profilde termal saat sınırı yok. Bu küme donanım maksimumuna (%1$d MHz) kadar serbestçe çalışabilir.</string>
+    <string name="thermal_details_cpu_unlimited">Bu profilde bu kümeye termal saat sınırı uygulanmaz.</string>
+    <string name="thermal_details_cpu_body">Anakart ısındıkça bu kümenin maksimum frekansı kademeli olarak sınırlandırılır:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (maks. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Bu profilde termal GPU saat sınırı yok.</string>
+    <string name="thermal_details_gpu_body">Maksimum GPU frekansı anakart sıcaklığına göre sınırlandırılır:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">%1$s itibarıyla: %2$d MHz sınırı (seviye %3$d / %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">%1$s itibarıyla: %2$d MHz sınırı (seviye %3$d)</string>
+    <string name="thermal_details_gpu_step_level">%1$s itibarıyla: kısma seviyesi %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU çekirdek kapatma (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Bu profilde sıcaklık nedeniyle hiçbir CPU çekirdeği kapatılmaz.</string>
+    <string name="thermal_details_hotplug_body">Aşırı ısınmada, %1$s itibarıyla sistem sıcaklığı düşürmek için %2$s çekirdeklerini geçici olarak duraklatır.</string>
+    <string name="thermal_details_display_title">Ekran parlaklığı ve güneş ışığı modu (HBM)</string>
+    <string name="thermal_details_brightness_single">Panelin aşırı ısınmasını önlemek için anakart %1$s sıcaklığa ulaştığında maksimum ekran parlaklığı %2$d%% ile sınırlandırılır.</string>
+    <string name="thermal_details_brightness_range">Panelin aşırı ısınmasını önlemek için anakart %1$s sıcaklığa ulaştığında maksimum ekran parlaklığı %2$d%% ile sınırlandırılır ve %3$s sıcaklığında kademeli olarak %4$d%% değerine düşer.</string>
+    <string name="thermal_details_hbm_body">Doğrudan güneş ışığı altındaki Yüksek Parlaklık Modu (HBM), %1$s itibarıyla otomatik olarak devre dışı bırakılır.</string>
+    <string name="thermal_details_power_modem_title">Şarj ve 5G modem</string>
+    <string name="thermal_details_wired_charge">Pili korumak için kablolu şarj gücü %1$s ile %2$s arasında kademeli olarak azaltılır.</string>
+    <string name="thermal_details_wireless_charge">Pili korumak için kablosuz şarj gücü %1$s ile %2$s arasında kademeli olarak azaltılır.</string>
+    <string name="thermal_details_modem_5g">Modem ısısını azaltmak için 5G mobil veri %1$s itibarıyla geçici olarak 4G\'ye düşebilir.</string>
 </resources>

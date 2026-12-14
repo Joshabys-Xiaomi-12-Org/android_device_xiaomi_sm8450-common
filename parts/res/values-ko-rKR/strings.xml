@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">높은 온도에서도 최대 화면 밝기 유지</string>
     <string name="thermal_brightness_unsupported">이 커널에서는 지원되지 않음</string>
     <string name="thermal_brightness_footer">활성화하면 발열 제한으로 인해 화면 밝기가 자동으로 낮아지지 않습니다. 기기가 뜨거운 상태에서 높은 밝기를 유지하면 발열, 배터리 소모 및 OLED 번인이 증가할 수 있습니다.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">%1$s 세부 정보</string>
+    <string name="thermal_details_intro">아래 제한 값은 활성 열 설정 파일에서 직접 읽어온 정보입니다. 온도는 내부 보드 센서 기준이며 발열을 제어하기 위해 클럭, 밝기 및 충전 속도를 단계적으로 제한합니다.</string>
+    <string name="thermal_details_config_file_title">구성 파일</string>
+    <string name="thermal_details_unavailable">열 설정 파일을 사용할 수 없습니다</string>
+    <string name="thermal_details_section_overview">개요</string>
+    <string name="thermal_details_behavior_title">프로필 동작</string>
+    <string name="thermal_details_subtitle_format">%1$s · 센서: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU 제한</string>
+    <string name="thermal_details_section_protections">GPU, 디스플레이 및 보호 기능</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">클러스터</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · 최대 %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">이 프로필에는 열 클럭 제한이 없습니다. 하드웨어 최대치(%1$d MHz)까지 자유롭게 동작합니다.</string>
+    <string name="thermal_details_cpu_unlimited">이 프로필에서는 이 클러스터에 열 클럭 제한이 적용되지 않습니다.</string>
+    <string name="thermal_details_cpu_body">보드 온도가 올라가면 이 클러스터의 최대 주파수가 단계적으로 제한됩니다:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (최대 %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">이 프로필에는 GPU 열 클럭 제한이 없습니다.</string>
+    <string name="thermal_details_gpu_body">보드 온도에 따라 최대 GPU 주파수가 제한됩니다:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">%1$s부터: 최대 %2$d MHz (레벨 %3$d / %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">%1$s부터: 최대 %2$d MHz (레벨 %3$d)</string>
+    <string name="thermal_details_gpu_step_level">%1$s부터: 제한 레벨 %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU 코어 비활성화 (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">이 프로필에서는 발열로 인해 CPU 코어가 꺼지지 않습니다.</string>
+    <string name="thermal_details_hotplug_body">고온 시 %1$s부터 온도를 낮추기 위해 시스템이 %2$s을(를) 일시 중지합니다.</string>
+    <string name="thermal_details_display_title">화면 밝기 및 야외 고휘도 모드 (HBM)</string>
+    <string name="thermal_details_brightness_single">패널 과열을 방지하기 위해 보드 온도가 %1$s에 도달하면 최대 화면 밝기가 %2$d%%로 제한됩니다.</string>
+    <string name="thermal_details_brightness_range">패널 과열을 방지하기 위해 보드 온도가 %1$s에 도달하면 최대 밝기가 %2$d%%로 제한되며 %3$s에서 %4$d%%까지 점진적으로 낮아집니다.</string>
+    <string name="thermal_details_hbm_body">직사광선용 고휘도 모드(HBM)는 %1$s부터 자동으로 비활성화됩니다.</string>
+    <string name="thermal_details_power_modem_title">충전 및 5G 모뎀</string>
+    <string name="thermal_details_wired_charge">배터리 보호를 위해 %1$s에서 %2$s 사이에 유선 충전 전력이 점진적으로 감소합니다.</string>
+    <string name="thermal_details_wireless_charge">배터리 보호를 위해 %1$s에서 %2$s 사이에 무선 충전 전력이 점진적으로 감소합니다.</string>
+    <string name="thermal_details_modem_5g">모뎀 발열을 줄이기 위해 %1$s부터 5G 모바일 데이터가 일시적으로 4G로 전환될 수 있습니다.</string>
 </resources>

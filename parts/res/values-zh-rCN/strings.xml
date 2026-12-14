@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">即使在高温下也保持屏幕最大亮度</string>
     <string name="thermal_brightness_unsupported">当前内核不支持</string>
     <string name="thermal_brightness_footer">启用后，屏幕不会因温控限流而自动变暗。在设备发热时保持高亮度可能会增加发热、耗电以及 OLED 屏幕损耗。</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">%1$s 详情</string>
+    <string name="thermal_details_intro">以下限制直接读取自当前生效的温控配置文件。温度以主板内部传感器为准，会随升温逐步限制频率、亮度和充电功率以控制发热。</string>
+    <string name="thermal_details_config_file_title">配置文件</string>
+    <string name="thermal_details_unavailable">温控配置文件不可用</string>
+    <string name="thermal_details_section_overview">概览</string>
+    <string name="thermal_details_behavior_title">温控策略说明</string>
+    <string name="thermal_details_subtitle_format">%1$s · 传感器：%2$s</string>
+    <string name="thermal_details_section_cpu">CPU 频率限制</string>
+    <string name="thermal_details_section_protections">GPU、屏幕与保护机制</string>
+    <string name="thermal_details_cluster_little">小核</string>
+    <string name="thermal_details_cluster_gold">大核</string>
+    <string name="thermal_details_cluster_prime">超大核</string>
+    <string name="thermal_details_cluster_generic">集群</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d（%2$s · 最高 %3$d MHz）</string>
+    <string name="thermal_details_cpu_title">CPU%1$d（%2$s）</string>
+    <string name="thermal_details_cpu_unlimited_max">此配置下无温控降频限制，该集群可自由运行至硬件最高频率（%1$d MHz）。</string>
+    <string name="thermal_details_cpu_unlimited">此配置下不对该集群施加温控降频限制。</string>
+    <string name="thermal_details_cpu_body">随着主板温度升高，该集群的最高频率将按阶梯限制：\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU（最高 %1$d MHz）</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">此配置下无 GPU 温控降频限制。</string>
+    <string name="thermal_details_gpu_body">GPU 最高频率会根据主板温度进行限制：\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">%1$s 起：上限 %2$d MHz（第 %3$d/%4$d 档）</string>
+    <string name="thermal_details_gpu_step_mhz">%1$s 起：上限 %2$d MHz（第 %3$d 档）</string>
+    <string name="thermal_details_gpu_step_level">%1$s 起：限制档位 %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU 核心热插拔保护</string>
+    <string name="thermal_details_hotplug_none">此配置下不会因高温关闭任何 CPU 核心。</string>
+    <string name="thermal_details_hotplug_body">在高温状态下，自 %1$s 起系统会暂时关闭 %2$s 以帮助降温。</string>
+    <string name="thermal_details_display_title">屏幕亮度与阳光激发模式 (HBM)</string>
+    <string name="thermal_details_brightness_single">为防止屏幕面板过热，当主板温度达到 %1$s 时，最大允许亮度将限制在 %2$d%%。</string>
+    <string name="thermal_details_brightness_range">为防止屏幕面板过热，当主板温度达到 %1$s 时，最大允许亮度将限制在 %2$d%%，并在 %3$s 时逐步降至 %4$d%%。</string>
+    <string name="thermal_details_hbm_body">强光高亮度激发模式 (HBM) 将在 %1$s 起自动关闭。</string>
+    <string name="thermal_details_power_modem_title">充电与 5G 调制解调器</string>
+    <string name="thermal_details_wired_charge">在 %1$s 至 %2$s 之间会逐步降低有线充电功率以保护电池。</string>
+    <string name="thermal_details_wireless_charge">在 %1$s 至 %2$s 之间会逐步降低无线充电功率以保护电池。</string>
+    <string name="thermal_details_modem_5g">自 %1$s 起，5G 移动网络可能会暂时回落至 4G 以降低基带发热。</string>
 </resources>

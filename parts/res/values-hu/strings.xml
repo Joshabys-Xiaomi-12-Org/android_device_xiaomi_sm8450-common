@@ -240,4 +240,42 @@
     <string name="thermal_brightness_switch_summary">Teljes képernyőfényerő megtartása magas hőmérsékleten is</string>
     <string name="thermal_brightness_unsupported">Nem támogatott ebben a kernelben</string>
     <string name="thermal_brightness_footer">Bekapcsolva a kijelző nem sötétedik el automatikusan hőkorlátozás miatt. A nagy fényerő forró készüléken növelheti a melegedést, az akkumulátor-fogyasztást és az OLED elhasználódását.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Részletek: %1$s</string>
+    <string name="thermal_details_intro">Az alábbi korlátok közvetlenül az aktív hőmérsékleti konfigurációból származnak. A hőmérsékletek a belső alaplapi érzékelőre vonatkoznak, és fokozatosan korlátozzák az órajelet, a fényerőt és a töltést.</string>
+    <string name="thermal_details_config_file_title">Konfigurációs fájl</string>
+    <string name="thermal_details_unavailable">A hőmérsékleti konfigurációs fájl nem érhető el</string>
+    <string name="thermal_details_section_overview">Áttekintés</string>
+    <string name="thermal_details_behavior_title">Profil viselkedése</string>
+    <string name="thermal_details_subtitle_format">%1$s · Érzékelő: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU-korlátok</string>
+    <string name="thermal_details_section_protections">GPU, kijelző és védelem</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Klaszter</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · max. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Nincs termikus órajel-korlát ebben a profilban. A klaszter szabadon működik a hardveres maximumig (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Ehhez a klaszterhez nem tartozik termikus órajel-korlát ebben a profilban.</string>
+    <string name="thermal_details_cpu_body">Az alaplap melegedésével a klaszter maximális órajele fokozatosan csökken:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (max. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Nincs termikus GPU órajel-korlát ebben a profilban.</string>
+    <string name="thermal_details_gpu_body">A GPU maximális frekvenciája az alaplap hőmérséklete alapján korlátozott:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">%1$s-tól: max. %2$d MHz (%3$d / %4$d. szint)</string>
+    <string name="thermal_details_gpu_step_mhz">%1$s-tól: max. %2$d MHz (%3$d. szint)</string>
+    <string name="thermal_details_gpu_step_level">%1$s-tól: korlátozási szint %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU-magok kikapcsolása (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Ebben a profilban hő miatt nem kapcsolnak ki CPU-magok.</string>
+    <string name="thermal_details_hotplug_body">Erős melegedéskor %1$s-tól a rendszer ideiglenesen szünetelteti a(z) %2$s magokat a hűtés érdekében.</string>
+    <string name="thermal_details_display_title">Kijelző fényereje és HBM</string>
+    <string name="thermal_details_brightness_single">A panel túlmelegedésének elkerülése érdekében %1$s esetén a maximális fényerő %2$d%%-ra korlátozódik.</string>
+    <string name="thermal_details_brightness_range">A panel túlmelegedésének elkerülése érdekében a maximális fényerő %1$s-nál %2$d%%-ra korlátozódik, majd %3$s-ig fokozatosan %4$d%%-ra csökken.</string>
+    <string name="thermal_details_hbm_body">A napfényes magas fényerő mód (HBM) %1$s-tól automatikusan kikapcsol.</string>
+    <string name="thermal_details_power_modem_title">Töltés és 5G modem</string>
+    <string name="thermal_details_wired_charge">A vezetékes töltési teljesítmény %1$s és %2$s között fokozatosan csökken az akkumulátor védelme érdekében.</string>
+    <string name="thermal_details_wireless_charge">A vezeték nélküli töltési teljesítmény %1$s és %2$s között fokozatosan csökken az akkumulátor védelme érdekében.</string>
+    <string name="thermal_details_modem_5g">Az 5G mobilhálózat %1$s-tól ideiglenesen 4G-re válthat a modem hűtése érdekében.</string>
 </resources>

@@ -230,4 +230,42 @@
     <string name="thermal_brightness_switch_summary">Coinnigh gile iomlán an scáileáin fiú ag teochtaí arda</string>
     <string name="thermal_brightness_unsupported">Ní thacaítear leis sa eithne seo</string>
     <string name="thermal_brightness_footer">Nuair atá sé cumasaithe, ní mhaolóidh an scáileán go huathoibríoch mar gheall ar theorannú teirmeach. Is féidir le gile ard ar ghléas te teas, ídiú ceallraí agus caitheamh OLED a mhéadú.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Sonraí do %1$s</string>
+    <string name="thermal_details_intro">Léitear na teorainneacha thíos go díreach ón gcomhad cumraíochta teirmeach gníomhach. Tagraíonn na teochtaí don bhraiteoir boird inmheánach chun minicíocht, gile agus luchtú a rialú.</string>
+    <string name="thermal_details_config_file_title">Comhad cumraíochta</string>
+    <string name="thermal_details_unavailable">Níl an comhad cumraíochta teirmeach ar fáil</string>
+    <string name="thermal_details_section_overview">Forbhreathnú</string>
+    <string name="thermal_details_behavior_title">Iompar na próifíle</string>
+    <string name="thermal_details_subtitle_format">%1$s · Braiteoir: %2$s</string>
+    <string name="thermal_details_section_cpu">Teorainneacha CPU</string>
+    <string name="thermal_details_section_protections">GPU, scáileán agus cosaintí</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Braisle</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · uas. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Gan teorainn teirmeach sa phróifíl seo. Ritheann an braisle seo suas go dtí an t-uasmhéid crua-earraí (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Níl aon teorainn teirmeach ar an mbraisle seo sa phróifíl seo.</string>
+    <string name="thermal_details_cpu_body">De réir mar a théann an bord, teorannaítear uasmhinicíocht an bhraisle seo de réir a chéile:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (uas. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Gan teorainn teirmeach GPU sa phróifíl seo.</string>
+    <string name="thermal_details_gpu_body">Teorannaítear uasmhinicíocht GPU de réir teocht an bhoird:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Ó %1$s: teorainn %2$d MHz (leibhéal %3$d as %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Ó %1$s: teorainn %2$d MHz (leibhéal %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Ó %1$s: leibhéal teorannaithe %2$d</string>
+    <string name="thermal_details_hotplug_title">Múchadh croíleacáin CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Ní mhúchtar aon chroíleacán CPU mar gheall ar theas sa phróifíl seo.</string>
+    <string name="thermal_details_hotplug_body">Faoi theas ard, ag tosú ag %1$s cuireann an córas %2$s ar sos go sealadach chun an teocht a laghdú.</string>
+    <string name="thermal_details_display_title">Gile scáileáin agus HBM</string>
+    <string name="thermal_details_brightness_single">Chun róthéamh an phainéil a sheachaint, teorannaítear an ghile uasta go %2$d%% nuair a shroicheann an bord %1$s.</string>
+    <string name="thermal_details_brightness_range">Chun róthéamh an phainéil a sheachaint, teorannaítear an ghile uasta go %2$d%% ag %1$s agus laghdaíonn sí de réir a chéile go %4$d%% ag %3$s.</string>
+    <string name="thermal_details_hbm_body">Díchumasaítear Mód Ardghile faoin ngrian (HBM) go huathoibríoch ó %1$s.</string>
+    <string name="thermal_details_power_modem_title">Luchtú agus móideim 5G</string>
+    <string name="thermal_details_wired_charge">Laghdaítear cumhacht luchtaithe sreangaithe de réir a chéile idir %1$s agus %2$s chun an ceallraí a chosaint.</string>
+    <string name="thermal_details_wireless_charge">Laghdaítear cumhacht luchtaithe gan sreang de réir a chéile idir %1$s agus %2$s chun an ceallraí a chosaint.</string>
+    <string name="thermal_details_modem_5g">Féadfaidh sonraí 5G athrú go 4G go sealadach ó %1$s chun teas an mhóideim a laghdú.</string>
 </resources>

@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">Mantiene el brillo completo de la pantalla incluso a altas temperaturas</string>
     <string name="thermal_brightness_unsupported">No compatible con este kernel</string>
     <string name="thermal_brightness_footer">Cuando está activado, la pantalla no reducirá el brillo automáticamente por limitación térmica. Mantener el brillo alto con el dispositivo caliente puede aumentar el calor, el consumo y el desgaste del panel OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Detalles de %1$s</string>
+    <string name="thermal_details_intro">Los límites siguientes se leen directamente del archivo térmico activo. Las temperaturas corresponden al sensor interno de la placa y reducen gradualmente frecuencias, brillo y carga para controlar el calor.</string>
+    <string name="thermal_details_config_file_title">Archivo de configuración</string>
+    <string name="thermal_details_unavailable">Archivo de configuración térmica no disponible</string>
+    <string name="thermal_details_section_overview">Resumen</string>
+    <string name="thermal_details_behavior_title">Comportamiento del perfil</string>
+    <string name="thermal_details_subtitle_format">%1$s · Sensor: %2$s</string>
+    <string name="thermal_details_section_cpu">Límites de CPU</string>
+    <string name="thermal_details_section_protections">GPU, pantalla y protecciones</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Clúster</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · máx. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Sin límite térmico de frecuencia en este perfil. Este clúster funciona libremente hasta su máximo de hardware (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">No se aplica ningún límite térmico de frecuencia a este clúster en este perfil.</string>
+    <string name="thermal_details_cpu_body">A medida que la placa se calienta, la frecuencia máxima de este clúster se reduce por etapas:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (máx. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Sin límite térmico de frecuencia para la GPU en este perfil.</string>
+    <string name="thermal_details_gpu_body">La frecuencia máxima de la GPU se limita según la temperatura de la placa:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Desde %1$s: tope de %2$d MHz (nivel %3$d de %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Desde %1$s: tope de %2$d MHz (nivel %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Desde %1$s: nivel de limitación %2$d</string>
+    <string name="thermal_details_hotplug_title">Desactivación de núcleos (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">No se desactiva ningún núcleo de CPU por calor en este perfil.</string>
+    <string name="thermal_details_hotplug_body">Ante calor intenso, a partir de %1$s el sistema pausa temporalmente %2$s para reducir la temperatura.</string>
+    <string name="thermal_details_display_title">Brillo de pantalla y modo sol intenso (HBM)</string>
+    <string name="thermal_details_brightness_single">Para evitar el sobrecalentamiento del panel, el brillo máximo permitido se limita al %2$d%% cuando la placa alcanza %1$s.</string>
+    <string name="thermal_details_brightness_range">Para evitar el sobrecalentamiento del panel, el brillo máximo permitido se limita al %2$d%% cuando la placa alcanza %1$s, bajando gradualmente hasta el %4$d%% a %3$s.</string>
+    <string name="thermal_details_hbm_body">El modo de alto brillo bajo luz solar directa (HBM) se desactiva automáticamente a partir de %1$s.</string>
+    <string name="thermal_details_power_modem_title">Carga y módem 5G</string>
+    <string name="thermal_details_wired_charge">La potencia de carga por cable se reduce gradualmente entre %1$s y %2$s para proteger la batería.</string>
+    <string name="thermal_details_wireless_charge">La potencia de carga inalámbrica se reduce gradualmente entre %1$s y %2$s para proteger la batería.</string>
+    <string name="thermal_details_modem_5g">Los datos móviles 5G pueden cambiar temporalmente a 4G a partir de %1$s para reducir el calor del módem.</string>
 </resources>

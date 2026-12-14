@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">高温時でも画面の最大輝度を維持する</string>
     <string name="thermal_brightness_unsupported">このカーネルではサポートされていません</string>
     <string name="thermal_brightness_footer">有効にすると、熱制御による自動的な画面減光が行われなくなります。高温時に高輝度を維持すると、発熱・消費電力・OLEDパネルの劣化が増える可能性があります。</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">%1$s の詳細</string>
+    <string name="thermal_details_intro">以下の制限値は現在有効なサーマル設定ファイルから直接読み取られています。温度は内部基板センサーの値を示し、発熱を抑えるためにクロック・輝度・充電を段階的に制御します。</string>
+    <string name="thermal_details_config_file_title">設定ファイル</string>
+    <string name="thermal_details_unavailable">サーマル設定ファイルを利用できません</string>
+    <string name="thermal_details_section_overview">概要</string>
+    <string name="thermal_details_behavior_title">プロファイルの動作</string>
+    <string name="thermal_details_subtitle_format">%1$s · センサー: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU 制限</string>
+    <string name="thermal_details_section_protections">GPU・画面・保護機能</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">クラスター</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · 最大 %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">このプロファイルでは温度によるクロック制限はありません。ハードウェア上限 (%1$d MHz) まで動作します。</string>
+    <string name="thermal_details_cpu_unlimited">このプロファイルではこのクラスターに温度によるクロック制限はありません。</string>
+    <string name="thermal_details_cpu_body">基板温度の上昇に応じて、このクラスターの最大周波数が段階的に制限されます:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (最大 %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">このプロファイルでは GPU の温度によるクロック制限はありません。</string>
+    <string name="thermal_details_gpu_body">基板温度に応じて GPU の最大周波数が制限されます:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">%1$s 以上: 上限 %2$d MHz (レベル %3$d / %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">%1$s 以上: 上限 %2$d MHz (レベル %3$d)</string>
+    <string name="thermal_details_gpu_step_level">%1$s 以上: 制限レベル %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU コア停止 (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">このプロファイルでは高温時に CPU コアを停止しません。</string>
+    <string name="thermal_details_hotplug_body">高温時には %1$s から %2$s を一時停止して冷却を促します。</string>
+    <string name="thermal_details_display_title">画面輝度と高輝度モード (HBM)</string>
+    <string name="thermal_details_brightness_single">パネルの過熱を防ぐため、基板温度が %1$s に達すると最大輝度が %2$d%% に制限されます。</string>
+    <string name="thermal_details_brightness_range">パネルの過熱を防ぐため、基板温度が %1$s に達すると最大輝度が %2$d%% に制限され、%3$s で %4$d%% まで段階的に低下します。</string>
+    <string name="thermal_details_hbm_body">直射日光下向けの高輝度モード (HBM) は %1$s から自動で無効になります。</string>
+    <string name="thermal_details_power_modem_title">充電と 5G モデム</string>
+    <string name="thermal_details_wired_charge">バッテリー保護のため、%1$s〜%2$s の間で有線充電出力を段階的に下げます。</string>
+    <string name="thermal_details_wireless_charge">バッテリー保護のため、%1$s〜%2$s の間でワイヤレス充電出力を段階的に下げます。</string>
+    <string name="thermal_details_modem_5g">モデムの発熱を抑えるため、%1$s から 5G 通信が一時的に 4G へ切り替わる場合があります。</string>
 </resources>

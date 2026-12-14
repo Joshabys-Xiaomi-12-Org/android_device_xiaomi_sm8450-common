@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">Conserver la luminosité maximale même à température élevée</string>
     <string name="thermal_brightness_unsupported">Non pris en charge par ce noyau</string>
     <string name="thermal_brightness_footer">Une fois activé, l\'écran ne réduira plus automatiquement sa luminosité lors d\'une limitation thermique. Maintenir une forte luminosité sur un appareil chaud peut accroître la chaleur, la consommation et l\'usure OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Détails de %1$s</string>
+    <string name="thermal_details_intro">Les limites ci-dessous sont lues directement depuis le fichier thermique actif. Les températures proviennent du capteur interne de la carte et réduisent progressivement fréquences, luminosité et charge pour maîtriser la chaleur.</string>
+    <string name="thermal_details_config_file_title">Fichier de configuration</string>
+    <string name="thermal_details_unavailable">Fichier de configuration thermique indisponible</string>
+    <string name="thermal_details_section_overview">Aperçu</string>
+    <string name="thermal_details_behavior_title">Comportement du profil</string>
+    <string name="thermal_details_subtitle_format">%1$s · Capteur : %2$s</string>
+    <string name="thermal_details_section_cpu">Limites CPU</string>
+    <string name="thermal_details_section_protections">GPU, écran et protections</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Cluster</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · max %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Aucune limite thermique de fréquence dans ce profil. Ce cluster fonctionne librement jusqu\'à son maximum matériel (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Aucune limite thermique de fréquence n\'est appliquée à ce cluster dans ce profil.</string>
+    <string name="thermal_details_cpu_body">Lorsque la carte chauffe, la fréquence maximale de ce cluster est plafonnée par paliers :\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (max %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Aucune limite thermique de fréquence GPU dans ce profil.</string>
+    <string name="thermal_details_gpu_body">La fréquence maximale du GPU est plafonnée selon la température de la carte :\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">À partir de %1$s : plafond à %2$d MHz (niveau %3$d sur %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">À partir de %1$s : plafond à %2$d MHz (niveau %3$d)</string>
+    <string name="thermal_details_gpu_step_level">À partir de %1$s : niveau de limitation %2$d</string>
+    <string name="thermal_details_hotplug_title">Mise en veille des cœurs (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Aucun cœur CPU n\'est désactivé par la chaleur dans ce profil.</string>
+    <string name="thermal_details_hotplug_body">En cas de forte chaleur, dès %1$s, le système met temporairement en pause %2$s pour faire baisser la température.</string>
+    <string name="thermal_details_display_title">Luminosité de l\'écran et mode plein soleil (HBM)</string>
+    <string name="thermal_details_brightness_single">Pour éviter la surchauffe de la dalle, la luminosité maximale autorisée est plafonnée à %2$d%% dès que la carte atteint %1$s.</string>
+    <string name="thermal_details_brightness_range">Pour éviter la surchauffe de la dalle, la luminosité maximale autorisée est plafonnée à %2$d%% à %1$s, puis descend progressivement jusqu\'à %4$d%% à %3$s.</string>
+    <string name="thermal_details_hbm_body">Le mode haute luminosité en plein soleil (HBM) est désactivé automatiquement à partir de %1$s.</string>
+    <string name="thermal_details_power_modem_title">Charge et modem 5G</string>
+    <string name="thermal_details_wired_charge">La puissance de charge filaire est réduite progressivement entre %1$s et %2$s pour protéger la batterie.</string>
+    <string name="thermal_details_wireless_charge">La puissance de charge sans fil est réduite progressivement entre %1$s et %2$s pour protéger la batterie.</string>
+    <string name="thermal_details_modem_5g">Les données mobiles 5G peuvent basculer temporairement en 4G à partir de %1$s pour réduire la chauffe du modem.</string>
 </resources>

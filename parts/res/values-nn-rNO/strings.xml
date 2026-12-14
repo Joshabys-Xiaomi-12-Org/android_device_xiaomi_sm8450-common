@@ -234,4 +234,42 @@
     <string name="thermal_brightness_switch_summary">Behald full skjermlysstyrke sjølv ved høge temperaturar</string>
     <string name="thermal_brightness_unsupported">Ikkje støtta på denne kjernen</string>
     <string name="thermal_brightness_footer">Når på, vil ikkje skjermen dimmast automatisk grunna termisk avgrensing. Høg lysstyrke når eininga er varm kan auka varme, straumbruk og OLED-slitasje.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Detaljar for %1$s</string>
+    <string name="thermal_details_intro">Grensene nedanfor vert lesne direkte frå den aktive termiske konfigurasjonen. Temperaturane kjem frå den interne kortsensoren og avgrensar gradvis klokkefrekvens, lysstyrke og lading.</string>
+    <string name="thermal_details_config_file_title">Konfigurasjonsfil</string>
+    <string name="thermal_details_unavailable">Termisk konfigurasjonsfil er ikkje tilgjengeleg</string>
+    <string name="thermal_details_section_overview">Oversikt</string>
+    <string name="thermal_details_behavior_title">Profilåtferd</string>
+    <string name="thermal_details_subtitle_format">%1$s · Sensor: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU-grenser</string>
+    <string name="thermal_details_section_protections">GPU, skjerm og vern</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Klynge</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · maks %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Ingen termisk klokkegrense i denne profilen. Denne klynga kan køyra fritt opp til maskinvaremaksimum (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Ingen termisk klokkegrense gjeld for denne klynga i denne profilen.</string>
+    <string name="thermal_details_cpu_body">Når kortet vert varmare, vert maksfrekvensen til denne klynga stegvis avgrensa:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (maks %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Ingen termisk GPU-klokkegrense i denne profilen.</string>
+    <string name="thermal_details_gpu_body">Maks GPU-frekvens vert avgrensa etter korttemperaturen:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Frå %1$s: maks %2$d MHz (nivå %3$d av %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Frå %1$s: maks %2$d MHz (nivå %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Frå %1$s: avgrensingsnivå %2$d</string>
+    <string name="thermal_details_hotplug_title">Deaktivering av CPU-kjernar (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Ingen CPU-kjernar vert slått av ved varme i denne profilen.</string>
+    <string name="thermal_details_hotplug_body">Ved kraftig varme frå %1$s set systemet mellombels %2$s på pause for å senka temperaturen.</string>
+    <string name="thermal_details_display_title">Skjermlysstyrke og HBM</string>
+    <string name="thermal_details_brightness_single">For å hindra overoppheting av panelet vert maks lysstyrke avgrensa til %2$d%% når kortet når %1$s.</string>
+    <string name="thermal_details_brightness_range">For å hindra overoppheting av panelet vert maks lysstyrke avgrensa til %2$d%% ved %1$s og søkk gradvis til %4$d%% ved %3$s.</string>
+    <string name="thermal_details_hbm_body">Høg lysstyrke-modus i sollys (HBM) vert automatisk slått av frå %1$s.</string>
+    <string name="thermal_details_power_modem_title">Lading og 5G-modem</string>
+    <string name="thermal_details_wired_charge">Kabel-ladeeffekten vert gradvis redusert mellom %1$s og %2$s for å verna batteriet.</string>
+    <string name="thermal_details_wireless_charge">Trådlaus ladeeffekt vert gradvis redusert mellom %1$s og %2$s for å verna batteriet.</string>
+    <string name="thermal_details_modem_5g">5G-mobildata kan mellombels falla tilbake til 4G frå %1$s for å redusera modemvarme.</string>
 </resources>

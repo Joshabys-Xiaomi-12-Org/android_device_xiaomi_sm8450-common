@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">Сохранять полную яркость экрана даже при высокой температуре</string>
     <string name="thermal_brightness_unsupported">Не поддерживается этим ядром</string>
     <string name="thermal_brightness_footer">При включении экран не будет автоматически снижать яркость из-за троттлинга. Высокая яркость на горячем устройстве может усилить нагрев, расход заряда и износ OLED-матрицы.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Подробнее: %1$s</string>
+    <string name="thermal_details_intro">Приведённые ниже ограничения считываются напрямую из активного термального конфига. Температуры измеряются внутренним датчиком платы и поэтапно ограничивают частоты, яркость и зарядку для защиты от перегрева.</string>
+    <string name="thermal_details_config_file_title">Файл конфигурации</string>
+    <string name="thermal_details_unavailable">Файл термальной конфигурации недоступен</string>
+    <string name="thermal_details_section_overview">Обзор</string>
+    <string name="thermal_details_behavior_title">Поведение профиля</string>
+    <string name="thermal_details_subtitle_format">%1$s · Датчик: %2$s</string>
+    <string name="thermal_details_section_cpu">Лимиты ЦП</string>
+    <string name="thermal_details_section_protections">ГП, экран и защита</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Кластер</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · макс. %3$d МГц)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">В этом профиле нет термального ограничения частоты. Кластер свободно работает до аппаратного максимума (%1$d МГц).</string>
+    <string name="thermal_details_cpu_unlimited">Для этого кластера в данном профиле нет термального ограничения частоты.</string>
+    <string name="thermal_details_cpu_body">По мере нагрева платы максимальная частота этого кластера поэтапно снижается:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">ГП (макс. %1$d МГц)</string>
+    <string name="thermal_details_gpu_title">ГП</string>
+    <string name="thermal_details_gpu_unlimited">В этом профиле нет термального ограничения частоты ГП.</string>
+    <string name="thermal_details_gpu_body">Максимальная частота ГП ограничивается в зависимости от температуры платы:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">От %1$s: лимит %2$d МГц (уровень %3$d из %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">От %1$s: лимит %2$d МГц (уровень %3$d)</string>
+    <string name="thermal_details_gpu_step_level">От %1$s: уровень троттлинга %2$d</string>
+    <string name="thermal_details_hotplug_title">Отключение ядер ЦП (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">В этом профиле ядра ЦП не отключаются при нагреве.</string>
+    <string name="thermal_details_hotplug_body">При сильном нагреве начиная с %1$s система временно приостанавливает %2$s для снижения температуры.</string>
+    <string name="thermal_details_display_title">Яркость экрана и режим HBM</string>
+    <string name="thermal_details_brightness_single">Во избежание перегрева дисплея максимальная яркость ограничивается до %2$d%% при достижении %1$s на плате.</string>
+    <string name="thermal_details_brightness_range">Во избежание перегрева дисплея максимальная яркость ограничивается до %2$d%% при %1$s и плавно снижается до %4$d%% при %3$s.</string>
+    <string name="thermal_details_hbm_body">Режим повышенной яркости на солнце (HBM) автоматически отключается начиная с %1$s.</string>
+    <string name="thermal_details_power_modem_title">Зарядка и модем 5G</string>
+    <string name="thermal_details_wired_charge">Мощность проводной зарядки плавно снижается в диапазоне от %1$s до %2$s для защиты батареи.</string>
+    <string name="thermal_details_wireless_charge">Мощность беспроводной зарядки плавно снижается в диапазоне от %1$s до %2$s для защиты батареи.</string>
+    <string name="thermal_details_modem_5g">Мобильная сеть 5G может временно переключаться на 4G начиная с %1$s для снижения нагрева модема.</string>
 </resources>

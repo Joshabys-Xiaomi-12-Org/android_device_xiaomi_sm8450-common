@@ -97,6 +97,11 @@
             android:exported="false" />
 
         <activity
+            android:name=".thermal.ThermalProfileDetailsActivity"
+            android:theme="@style/Theme.Parts.Expressive"
+            android:exported="false" />
+
+        <activity
             android:name=".thermal.ThermalGlobalProfileActivity"
             android:label="@string/thermal_global_title"
             android:theme="@style/Theme.Parts.Expressive"

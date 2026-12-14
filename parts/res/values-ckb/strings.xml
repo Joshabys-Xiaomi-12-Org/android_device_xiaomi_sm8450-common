@@ -230,4 +230,42 @@
     <string name="thermal_brightness_switch_summary">پاراستنی تەواوی ڕووناکی شاشە تەنانەت لە پلەی گەرمی بەرزدا</string>
     <string name="thermal_brightness_unsupported">لەسەر ئەم ناوکە پشتگیری ناکرێت</string>
     <string name="thermal_brightness_footer">کاتێک چالاکە، شاشەکە بەهۆی سنوورداری گەرمییەوە ڕووناکی کەم ناکاتەوە. پاراستنی ڕووناکی بەرز لە کاتی گەرمی ئامێرەکەدا دەتوانێت گەرمی و خەرجی پاتری و داخورانی OLED زیاد بکات.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">وردەکارییەکانی %1$s</string>
+    <string name="thermal_details_intro">سنوورەکانی خوارەوە ڕاستەوخۆ لە فایلی گەرمی چالاک دەخوێنرێنەوە. پلەکان پەیوەندیان بە هەستەوەری ناوخۆیی بۆردەوە هەیە و پلە بە پلە خێرایی، ڕووناکی و بارگاویکردن کەم دەکەنەوە.</string>
+    <string name="thermal_details_config_file_title">فایلی ڕێکخستن</string>
+    <string name="thermal_details_unavailable">فایلی ڕێکخستنی گەرمی بەردەست نییە</string>
+    <string name="thermal_details_section_overview">پوختە</string>
+    <string name="thermal_details_behavior_title">هەڵسوکەوتی پڕۆفایل</string>
+    <string name="thermal_details_subtitle_format">%1$s · هەستەوەر: %2$s</string>
+    <string name="thermal_details_section_cpu">سنوورەکانی CPU</string>
+    <string name="thermal_details_section_protections">GPU، شاشە و پاراستنەکان</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">کۆمەڵە</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · زۆرترین %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">لەم پڕۆفایلەدا سنووری گەرمی خێرایی نییە. ئەم کۆمەڵەیە بە ئازادی تا زۆرترین خێرایی (%1$d MHz) کار دەکات.</string>
+    <string name="thermal_details_cpu_unlimited">لەم پڕۆفایلەدا سنووری گەرمی خێرایی بۆ ئەم کۆمەڵەیە نییە.</string>
+    <string name="thermal_details_cpu_body">لەگەڵ گەرمبوونی بۆرد، زۆرترین فرێکوێنسی ئەم کۆمەڵەیە پلە بە پلە سنووردار دەکرێت:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (زۆرترین %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">لەم پڕۆفایلەدا سنووری گەرمی GPU نییە.</string>
+    <string name="thermal_details_gpu_body">زۆرترین فرێکوێنسی GPU بەپێی پلەی گەرمی بۆرد سنووردار دەکرێت:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">لە %1$s: سنووری %2$d MHz (ئاستی %3$d لە %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">لە %1$s: سنووری %2$d MHz (ئاستی %3$d)</string>
+    <string name="thermal_details_gpu_step_level">لە %1$s: ئاستی سنووردارکردن %2$d</string>
+    <string name="thermal_details_hotplug_title">کوژاندنەوەی ناوکەکانی CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">لەم پڕۆفایلەدا هیچ ناوکێکی CPU بەهۆی گەرماوە ناکوژێتەوە.</string>
+    <string name="thermal_details_hotplug_body">لە گەرمای زۆردا، لە %1$s سیستەم بە شێوەی کاتی %2$s ڕادەگرێت بۆ دابەزاندنی پلەی گەرما.</string>
+    <string name="thermal_details_display_title">ڕووناکی شاشە و دۆخی خۆر (HBM)</string>
+    <string name="thermal_details_brightness_single">بۆ ڕێگری لە گەرمبوونی شاشە، کاتێک بۆرد دەگاتە %1$s زۆرترین ڕووناکی سنووردار دەکرێت بۆ %2$d%%.</string>
+    <string name="thermal_details_brightness_range">بۆ ڕێگری لە گەرمبوونی شاشە، زۆرترین ڕووناکی لە %1$s سنووردار دەکرێت بۆ %2$d%% و لە %3$s پلە بە پلە دادەبەزێت بۆ %4$d%%.</string>
+    <string name="thermal_details_hbm_body">دۆخی ڕووناکی بەرز لەبەر خۆر (HBM) لە %1$s بە شێوەی خۆکار دەکوژێتەوە.</string>
+    <string name="thermal_details_power_modem_title">بارگاویکردن و مۆدێمی 5G</string>
+    <string name="thermal_details_wired_charge">هێزی بارگاویکردنی وایەردار لە نێوان %1$s و %2$s پلە بە پلە کەم دەکرێتەوە بۆ پاراستنی پاتری.</string>
+    <string name="thermal_details_wireless_charge">هێزی بارگاویکردنی بێوایەر لە نێوان %1$s و %2$s پلە بە پلە کەم دەکرێتەوە بۆ پاراستنی پاتری.</string>
+    <string name="thermal_details_modem_5g">ئینتەرنێتی 5G لەوانەیە لە %1$s بە شێوەی کاتی بگەڕێتەوە بۆ 4G بۆ کەمکردنەوەی گەرمی مۆدێم.</string>
 </resources>

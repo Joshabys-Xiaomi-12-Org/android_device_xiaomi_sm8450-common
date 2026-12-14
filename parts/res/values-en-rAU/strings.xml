@@ -216,4 +216,42 @@
     <string name="thermal_brightness_switch_summary">Keep full screen brightness even under high temperatures</string>
     <string name="thermal_brightness_unsupported">Not supported on this kernel</string>
     <string name="thermal_brightness_footer">When enabled, the display will not automatically dim due to thermal throttling. Keeping high brightness while the device is hot can increase heat, power consumption, and OLED wear.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Details for %1$s</string>
+    <string name="thermal_details_intro">Limits below are read directly from the active thermal configuration. Temperatures refer to the internal board sensor and progressively cap clocks, brightness, and charging to keep the device cool.</string>
+    <string name="thermal_details_config_file_title">Configuration file</string>
+    <string name="thermal_details_unavailable">Thermal configuration file unavailable</string>
+    <string name="thermal_details_section_overview">Overview</string>
+    <string name="thermal_details_behavior_title">Profile behaviour</string>
+    <string name="thermal_details_subtitle_format">%1$s · Sensor: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU limits</string>
+    <string name="thermal_details_section_protections">GPU, display &amp; protections</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Cluster</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · max %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">No thermal clock limit in this profile. This cluster can run freely up to its hardware maximum (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">No thermal clock limit applied to this cluster in this profile.</string>
+    <string name="thermal_details_cpu_body">As the board warms up, the maximum frequency of this cluster is progressively capped:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (max %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">No thermal GPU clock limit in this profile.</string>
+    <string name="thermal_details_gpu_body">Maximum GPU frequency is capped according to board temperature:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">From %1$s: capped at %2$d MHz (level %3$d of %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">From %1$s: capped at %2$d MHz (level %3$d)</string>
+    <string name="thermal_details_gpu_step_level">From %1$s: throttling level %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU core hotplug</string>
+    <string name="thermal_details_hotplug_none">No CPU cores are turned off by heat in this profile.</string>
+    <string name="thermal_details_hotplug_body">Under heavy heat, starting at %1$s, the system temporarily pauses %2$s to bring temperatures down.</string>
+    <string name="thermal_details_display_title">Display brightness &amp; HBM</string>
+    <string name="thermal_details_brightness_single">To prevent panel overheating, maximum allowed screen brightness is capped at %2$d%% once the board reaches %1$s.</string>
+    <string name="thermal_details_brightness_range">To prevent panel overheating, maximum allowed screen brightness is capped at %2$d%% when the board reaches %1$s, gradually dropping down to %4$d%% at %3$s.</string>
+    <string name="thermal_details_hbm_body">High Brightness Mode (HBM, used under direct sunlight) is automatically disabled starting at %1$s.</string>
+    <string name="thermal_details_power_modem_title">Charging &amp; 5G modem</string>
+    <string name="thermal_details_wired_charge">Wired charging power is gradually reduced between %1$s and %2$s to protect the battery.</string>
+    <string name="thermal_details_wireless_charge">Wireless charging power is gradually reduced between %1$s and %2$s to protect the battery.</string>
+    <string name="thermal_details_modem_5g">5G mobile data may temporarily fall back to 4G starting at %1$s to reduce modem heat.</string>
 </resources>

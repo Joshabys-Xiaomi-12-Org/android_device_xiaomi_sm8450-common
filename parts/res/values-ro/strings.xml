@@ -240,4 +240,42 @@
     <string name="thermal_brightness_switch_summary">Menține luminozitatea completă a ecranului chiar și la temperaturi ridicate</string>
     <string name="thermal_brightness_unsupported">Neacceptat de acest kernel</string>
     <string name="thermal_brightness_footer">Când este activat, ecranul nu va reduce automat luminozitatea din cauza limitării termice. Menținerea luminozității ridicate pe un dispozitiv cald poate crește căldura, consumul și uzura OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Detalii pentru %1$s</string>
+    <string name="thermal_details_intro">Limitele de mai jos sunt citite direct din fișierul termic activ. Temperaturile sunt măsurate de senzorul intern al plăcii și limitează treptat frecvențele, luminozitatea și încărcarea.</string>
+    <string name="thermal_details_config_file_title">Fișier de configurare</string>
+    <string name="thermal_details_unavailable">Fișierul de configurare termică nu este disponibil</string>
+    <string name="thermal_details_section_overview">Prezentare generală</string>
+    <string name="thermal_details_behavior_title">Comportamentul profilului</string>
+    <string name="thermal_details_subtitle_format">%1$s · Senzor: %2$s</string>
+    <string name="thermal_details_section_cpu">Limite CPU</string>
+    <string name="thermal_details_section_protections">GPU, ecran și protecții</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Cluster</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · max. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Fără limită termică de frecvență în acest profil. Acest cluster funcționează liber până la maximul hardware (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Nu se aplică nicio limită termică de frecvență acestui cluster în acest profil.</string>
+    <string name="thermal_details_cpu_body">Pe măsură ce placa se încălzește, frecvența maximă a acestui cluster este limitată în trepte:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (max. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Fără limită termică de frecvență GPU în acest profil.</string>
+    <string name="thermal_details_gpu_body">Frecvența maximă a GPU este limitată în funcție de temperatura plăcii:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">De la %1$s: limită %2$d MHz (nivel %3$d din %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">De la %1$s: limită %2$d MHz (nivel %3$d)</string>
+    <string name="thermal_details_gpu_step_level">De la %1$s: nivel de limitare %2$d</string>
+    <string name="thermal_details_hotplug_title">Dezactivare nuclee CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Niciun nucleu CPU nu este oprit din cauza căldurii în acest profil.</string>
+    <string name="thermal_details_hotplug_body">La temperaturi ridicate, de la %1$s sistemul pune temporar în pauză %2$s pentru răcire.</string>
+    <string name="thermal_details_display_title">Luminozitate ecran și HBM</string>
+    <string name="thermal_details_brightness_single">Pentru a preveni supraîncălzirea panoului, luminozitatea maximă este limitată la %2$d%% când placa atinge %1$s.</string>
+    <string name="thermal_details_brightness_range">Pentru a preveni supraîncălzirea panoului, luminozitatea maximă este limitată la %2$d%% la %1$s și scade treptat la %4$d%% la %3$s.</string>
+    <string name="thermal_details_hbm_body">Modul de luminozitate ridicată la soare (HBM) este dezactivat automat de la %1$s.</string>
+    <string name="thermal_details_power_modem_title">Încărcare și modem 5G</string>
+    <string name="thermal_details_wired_charge">Puterea de încărcare prin cablu scade treptat între %1$s și %2$s pentru a proteja bateria.</string>
+    <string name="thermal_details_wireless_charge">Puterea de încărcare wireless scade treptat între %1$s și %2$s pentru a proteja bateria.</string>
+    <string name="thermal_details_modem_5g">Datele mobile 5G pot trece temporar la 4G de la %1$s pentru a reduce încălzirea modemului.</string>
 </resources>

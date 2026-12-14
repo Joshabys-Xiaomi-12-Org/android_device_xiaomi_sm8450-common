@@ -68,7 +68,8 @@ public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
             }
             final SelectorWithWidgetPreference pref =
                     new SelectorWithWidgetPreference(getContext());
-            pref.setTitle(ThermalUtils.getProfileTitleWithCode(getContext(), state));
+            final String title = ThermalUtils.getProfileTitleWithCode(getContext(), state);
+            pref.setTitle(title);
             pref.setSummary(ThermalUtils.getProfileDescRes(state));
             pref.setPersistent(false);
             pref.setChecked(state == mCurrentState);
@@ -76,6 +77,11 @@ public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
                 selectProfile(state);
                 return true;
             });
+            pref.setExtraWidgetOnBindConsumer(iv -> iv.setImageResource(R.drawable.ic_thermal_help));
+            pref.setExtraWidgetContentDescription(
+                    getString(R.string.thermal_profile_details_cd, title));
+            pref.setExtraWidgetOnClickListener(v ->
+                    ThermalProfileDetailsActivity.launch(requireContext(), state));
             screen.addPreference(pref);
             mOptions[state] = pref;
         }

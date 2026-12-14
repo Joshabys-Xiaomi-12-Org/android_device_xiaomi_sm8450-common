@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">Utrzymuj pełną jasność ekranu nawet przy wysokich temperaturach</string>
     <string name="thermal_brightness_unsupported">Nieobsługiwane przez to jądro</string>
     <string name="thermal_brightness_footer">Po włączeniu ekran nie będzie automatycznie przyciemniany z powodu ograniczeń termicznych. Wysoka jasność przy gorącym urządzeniu może zwiększyć nagrzewanie, zużycie baterii i zużycie panelu OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Szczegóły: %1$s</string>
+    <string name="thermal_details_intro">Poniższe limity są odczytywane bezpośrednio z aktywnego pliku termicznego. Temperatury pochodzą z wewnętrznego czujnika płyty i stopniowo ograniczają taktowanie, jasność oraz ładowanie, aby zapobiec przegrzaniu.</string>
+    <string name="thermal_details_config_file_title">Plik konfiguracyjny</string>
+    <string name="thermal_details_unavailable">Plik konfiguracji termicznej jest niedostępny</string>
+    <string name="thermal_details_section_overview">Przegląd</string>
+    <string name="thermal_details_behavior_title">Zachowanie profilu</string>
+    <string name="thermal_details_subtitle_format">%1$s · Czujnik: %2$s</string>
+    <string name="thermal_details_section_cpu">Limity CPU</string>
+    <string name="thermal_details_section_protections">GPU, ekran i zabezpieczenia</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Klaster</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · maks. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Brak termicznego limitu taktowania w tym profilu. Ten klaster może pracować swobodnie do maksimum sprzętowego (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Dla tego klastra nie stosuje się termicznego limitu taktowania w tym profilu.</string>
+    <string name="thermal_details_cpu_body">Wraz ze wzrostem temperatury płyty maksymalna częstotliwość tego klastra jest stopniowo ograniczana:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (maks. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Brak termicznego limitu taktowania GPU w tym profilu.</string>
+    <string name="thermal_details_gpu_body">Maksymalna częstotliwość GPU jest ograniczana w zależności od temperatury płyty:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Od %1$s: limit %2$d MHz (poziom %3$d z %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Od %1$s: limit %2$d MHz (poziom %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Od %1$s: poziom ograniczenia %2$d</string>
+    <string name="thermal_details_hotplug_title">Wyłączanie rdzeni CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">W tym profilu żadne rdzenie CPU nie są wyłączane z powodu temperatury.</string>
+    <string name="thermal_details_hotplug_body">Przy dużym nagrzaniu, od %1$s system tymczasowo wstrzymuje %2$s, aby obniżyć temperaturę.</string>
+    <string name="thermal_details_display_title">Jasność ekranu i tryb HBM</string>
+    <string name="thermal_details_brightness_single">Aby zapobiec przegrzaniu ekranu, maksymalna jasność jest ograniczana do %2$d%%, gdy płyta osiągnie %1$s.</string>
+    <string name="thermal_details_brightness_range">Aby zapobiec przegrzaniu ekranu, maksymalna jasność jest ograniczana do %2$d%% przy %1$s i stopniowo spada do %4$d%% przy %3$s.</string>
+    <string name="thermal_details_hbm_body">Tryb wysokiej jasności w pełnym słońcu (HBM) wyłącza się automatycznie od %1$s.</string>
+    <string name="thermal_details_power_modem_title">Ładowanie i modem 5G</string>
+    <string name="thermal_details_wired_charge">Moc ładowania przewodowego jest stopniowo obniżana między %1$s a %2$s w celu ochrony baterii.</string>
+    <string name="thermal_details_wireless_charge">Moc ładowania bezprzewodowego jest stopniowo obniżana między %1$s a %2$s w celu ochrony baterii.</string>
+    <string name="thermal_details_modem_5g">Sieć komórkowa 5G może tymczasowo przełączyć się na 4G od %1$s, aby zmniejszyć nagrzewanie modemu.</string>
 </resources>

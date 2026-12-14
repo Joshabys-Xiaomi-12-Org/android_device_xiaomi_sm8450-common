@@ -230,4 +230,42 @@
     <string name="thermal_brightness_switch_summary">يۇقىرى تېمپېراتۇرىدىمۇ تولۇق ئېكران يورۇقلۇقىنى ساقلاش</string>
     <string name="thermal_brightness_unsupported">بۇ يادرودا قوللىمايدۇ</string>
     <string name="thermal_brightness_footer">قوزغىتىلغاندا، ئىسسىقلىق چەكلىمىسى سەۋەبىدىن ئېكران ئاپتوماتىك قاراڭغۇلاشمايدۇ. ئۈسكۈنە قىزىق چاغدا يۇقىرى يورۇقلۇقنى ساقلاش قىزىش، توك سەرپىياتى ۋە OLED ئۇپرىشىنى ئاشۇرۇشى مۇمكىن.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">%1$s تەپسىلاتى</string>
+    <string name="thermal_details_intro">تۆۋەندىكى چەكلىمىلەر ئاكتىپ ئىسسىقلىق تەڭشەك ھۆججىتىدىن بىۋاسىتە ئوقۇلىدۇ. تېمپېراتۇرا ئىچكى تاختا سېنزورىنى كۆرسىتىدۇ ھەمدە قىزىپ كېتىشنىڭ ئالدىنى ئېلىش ئۈچۈن چاستوتا، يورۇقلۇق ۋە توك قاچىلاشنى تەدرىجىي چەكلەيدۇ.</string>
+    <string name="thermal_details_config_file_title">تەڭشەك ھۆججىتى</string>
+    <string name="thermal_details_unavailable">ئىسسىقلىق تەڭشەك ھۆججىتى يوق</string>
+    <string name="thermal_details_section_overview">ئومۇمىي ئەھۋال</string>
+    <string name="thermal_details_behavior_title">پىروفىل ھەرىكىتى</string>
+    <string name="thermal_details_subtitle_format">%1$s · سېنزور: %2$s</string>
+    <string name="thermal_details_section_cpu">CPU چەكلىمىلىرى</string>
+    <string name="thermal_details_section_protections">GPU، ئېكران ۋە قوغداش</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">گۇرۇپپا</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · ئەڭ يۇقىرى %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">بۇ پىروفىلدا ئىسسىقلىق چاستوتا چەكلىمىسى يوق. بۇ گۇرۇپپا قاتتىق دېتالنىڭ ئەڭ يۇقىرى چەكى (%1$d MHz) گىچە ئەركىن ئىشلەيدۇ.</string>
+    <string name="thermal_details_cpu_unlimited">بۇ پىروفىلدا بۇ گۇرۇپپىغا ئىسسىقلىق چاستوتا چەكلىمىسى قويۇلمايدۇ.</string>
+    <string name="thermal_details_cpu_body">تاختا قىزىغانسېرى بۇ گۇرۇپپىنىڭ ئەڭ يۇقىرى چاستوتىسى باسقۇچلۇق چەكلىنىدۇ:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (ئەڭ يۇقىرى %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">بۇ پىروفىلدا GPU ئىسسىقلىق چاستوتا چەكلىمىسى يوق.</string>
+    <string name="thermal_details_gpu_body">GPU نىڭ ئەڭ يۇقىرى چاستوتىسى تاختا تېمپېراتۇرىسىغا ئاساسەن چەكلىنىدۇ:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">%1$s دىن: %2$d MHz چەك (%3$d / %4$d دەرىجە)</string>
+    <string name="thermal_details_gpu_step_mhz">%1$s دىن: %2$d MHz چەك (%3$d دەرىجە)</string>
+    <string name="thermal_details_gpu_step_level">%1$s دىن: چەكلەش دەرىجىسى %2$d</string>
+    <string name="thermal_details_hotplug_title">CPU يادروسىنى تاقاش (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">بۇ پىروفىلدا قىزىش سەۋەبىدىن ھېچقانداق CPU يادروسى تاقالمايدۇ.</string>
+    <string name="thermal_details_hotplug_body">قاتتىق قىزىغاندا، %1$s دىن باشلاپ سىستېما تېمپېراتۇرىنى چۈشۈرۈش ئۈچۈن %2$s نى ۋاقىتلىق توختىتىدۇ.</string>
+    <string name="thermal_details_display_title">ئېكران يورۇقلۇقى ۋە HBM</string>
+    <string name="thermal_details_brightness_single">ئېكران قىزىپ كېتىشنىڭ ئالدىنى ئېلىش ئۈچۈن، تاختا %1$s قا يەتكەندە ئەڭ يۇقىرى يورۇقلۇق %2$d%% بىلەن چەكلىنىدۇ.</string>
+    <string name="thermal_details_brightness_range">ئېكران قىزىپ كېتىشنىڭ ئالدىنى ئېلىش ئۈچۈن، ئەڭ يۇقىرى يورۇقلۇق %1$s دا %2$d%% بىلەن چەكلىنىپ، %3$s دا تەدرىجىي %4$d%% قا چۈشىدۇ.</string>
+    <string name="thermal_details_hbm_body">قۇياش نۇرى ئاستىدىكى يۇقىرى يورۇقلۇق ھالىتى (HBM) %1$s دىن باشلاپ ئاپتوماتىك تاقىلىدۇ.</string>
+    <string name="thermal_details_power_modem_title">توك قاچىلاش ۋە 5G مودېم</string>
+    <string name="thermal_details_wired_charge">باتارېيەنى قوغداش ئۈچۈن سىملىق توك قاچىلاش قۇۋۋىتى %1$s بىلەن %2$s ئارىلىقىدا تەدرىجىي ئازىيىدۇ.</string>
+    <string name="thermal_details_wireless_charge">باتارېيەنى قوغداش ئۈچۈن سىمسىز توك قاچىلاش قۇۋۋىتى %1$s بىلەن %2$s ئارىلىقىدا تەدرىجىي ئازىيىدۇ.</string>
+    <string name="thermal_details_modem_5g">مودېم ئىسسىقلىقىنى ئازايتىش ئۈچۈن 5G تورى %1$s دىن باشلاپ ۋاقىتلىق 4G قا چۈشۈشى مۇمكىن.</string>
 </resources>

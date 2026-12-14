@@ -253,4 +253,42 @@
     <string name="thermal_brightness_switch_summary">Pertahankan kecerahan layar penuh meski suhu tinggi</string>
     <string name="thermal_brightness_unsupported">Tidak didukung pada kernel ini</string>
     <string name="thermal_brightness_footer">Saat diaktifkan, layar tidak akan meredup otomatis karena pembatasan termal. Menjaga kecerahan tinggi saat perangkat panas dapat meningkatkan panas, konsumsi daya, dan keausan panel OLED.</string>
+
+    <!-- Thermal Profile Details -->
+    <string name="thermal_profile_details_cd">Detail untuk %1$s</string>
+    <string name="thermal_details_intro">Batas di bawah ini dibaca langsung dari berkas konfigurasi termal aktif. Suhu mengacu pada sensor papan internal dan secara bertahap membatasi clock, kecerahan, serta pengisian daya agar perangkat tetap dingin.</string>
+    <string name="thermal_details_config_file_title">Berkas konfigurasi</string>
+    <string name="thermal_details_unavailable">Berkas konfigurasi termal tidak tersedia</string>
+    <string name="thermal_details_section_overview">Ringkasan</string>
+    <string name="thermal_details_behavior_title">Perilaku profil</string>
+    <string name="thermal_details_subtitle_format">%1$s · Sensor: %2$s</string>
+    <string name="thermal_details_section_cpu">Batas CPU</string>
+    <string name="thermal_details_section_protections">GPU, layar &amp; perlindungan</string>
+    <string name="thermal_details_cluster_little">Little</string>
+    <string name="thermal_details_cluster_gold">Gold</string>
+    <string name="thermal_details_cluster_prime">Prime</string>
+    <string name="thermal_details_cluster_generic">Klaster</string>
+    <string name="thermal_details_cpu_title_with_max">CPU%1$d (%2$s · maks. %3$d MHz)</string>
+    <string name="thermal_details_cpu_title">CPU%1$d (%2$s)</string>
+    <string name="thermal_details_cpu_unlimited_max">Tidak ada batas clock termal pada profil ini. Klaster ini dapat berjalan bebas hingga batas maksimum perangkat keras (%1$d MHz).</string>
+    <string name="thermal_details_cpu_unlimited">Tidak ada batas clock termal yang diterapkan pada klaster ini di profil ini.</string>
+    <string name="thermal_details_cpu_body">Saat suhu papan meningkat, frekuensi maksimum klaster ini dibatasi secara bertahap:\n%1$s</string>
+    <string name="thermal_details_gpu_title_with_max">GPU (maks. %1$d MHz)</string>
+    <string name="thermal_details_gpu_title">GPU</string>
+    <string name="thermal_details_gpu_unlimited">Tidak ada batas clock termal GPU pada profil ini.</string>
+    <string name="thermal_details_gpu_body">Frekuensi maksimum GPU dibatasi berdasarkan suhu papan:\n%1$s</string>
+    <string name="thermal_details_gpu_step_full">Mulai %1$s: dibatasi di %2$d MHz (level %3$d dari %4$d)</string>
+    <string name="thermal_details_gpu_step_mhz">Mulai %1$s: dibatasi di %2$d MHz (level %3$d)</string>
+    <string name="thermal_details_gpu_step_level">Mulai %1$s: level pembatasan %2$d</string>
+    <string name="thermal_details_hotplug_title">Penonaktifan inti CPU (Hotplug)</string>
+    <string name="thermal_details_hotplug_none">Tidak ada inti CPU yang dimatikan karena panas pada profil ini.</string>
+    <string name="thermal_details_hotplug_body">Saat panas tinggi, mulai %1$s sistem menjeda sementara %2$s untuk menurunkan suhu.</string>
+    <string name="thermal_details_display_title">Kecerahan layar &amp; mode HBM</string>
+    <string name="thermal_details_brightness_single">Untuk mencegah panas berlebih pada panel, kecerahan layar maksimum dibatasi hingga %2$d%% saat suhu papan mencapai %1$s.</string>
+    <string name="thermal_details_brightness_range">Untuk mencegah panas berlebih pada panel, kecerahan layar maksimum dibatasi hingga %2$d%% saat suhu papan mencapai %1$s, lalu turun bertahap hingga %4$d%% pada %3$s.</string>
+    <string name="thermal_details_hbm_body">Mode Kecerahan Tinggi di bawah sinar matahari (HBM) dinonaktifkan otomatis mulai %1$s.</string>
+    <string name="thermal_details_power_modem_title">Pengisian daya &amp; modem 5G</string>
+    <string name="thermal_details_wired_charge">Daya pengisian kabel diturunkan bertahap antara %1$s dan %2$s untuk melindungi baterai.</string>
+    <string name="thermal_details_wireless_charge">Daya pengisian nirkabel diturunkan bertahap antara %1$s dan %2$s untuk melindungi baterai.</string>
+    <string name="thermal_details_modem_5g">Data seluler 5G dapat turun sementara ke 4G mulai %1$s untuk mengurangi panas modem.</string>
 </resources>
