@@ -227,4 +227,11 @@
     <string name="charge_boost_force_auth_title">Vsili preverjanje polnilnika</string>
     <string name="charge_boost_force_auth_summary">Eksperimentalno. Označi polnilnik kot preverjen, kadar pristen polnilnik Xiaomi ne doseže hitrega načina. Pustite izklopljeno, razen če polnjenje ostane počasno.</string>
     <string name="charge_boost_footer">Telefon se lahko med polnjenjem bolj segreje, zato se pospešitev ustavi nad 42 °C in nadaljuje pod 40 °C. Polnilnik mora podpirati hitro polnjenje Xiaomi, hitrost pa je omejena s strojno opremo telefona.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Prezri toplotno omejitev svetlosti</string>
+    <string name="thermal_brightness_summary">Prepreči zatemnitev zaslona ob segrevanju naprave</string>
+    <string name="thermal_brightness_switch_summary">Ohrani polno svetlost zaslona tudi pri visokih temperaturah</string>
+    <string name="thermal_brightness_unsupported">Ni podprto v tem jedru</string>
+    <string name="thermal_brightness_footer">Ko je omogočeno, zaslon ne bo samodejno zmanjšal svetlosti zaradi toplotnega omejevanja. Visoka svetlost na vroči napravi lahko poveča segrevanje, porabo baterije in obrabo OLED.</string>
 </resources>

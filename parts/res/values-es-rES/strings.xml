@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">Forzar autenticación del cargador</string>
     <string name="charge_boost_force_auth_summary">Experimental. Marca el cargador como verificado cuando un cargador original de Xiaomi no alcanza el modo rápido. Déjalo desactivado salvo que la carga siga siendo lenta.</string>
     <string name="charge_boost_footer">El teléfono puede calentarse más al cargar, por lo que el impulso se pausa por encima de 42 °C y se reanuda por debajo de 40 °C. El cargador debe admitir carga rápida de Xiaomi y la velocidad queda limitada por el hardware del teléfono.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Ignorar límite térmico de brillo</string>
+    <string name="thermal_brightness_summary">Evita reducir el brillo cuando el dispositivo se calienta</string>
+    <string name="thermal_brightness_switch_summary">Mantiene el brillo completo de la pantalla incluso a altas temperaturas</string>
+    <string name="thermal_brightness_unsupported">No compatible con este kernel</string>
+    <string name="thermal_brightness_footer">Cuando está activado, la pantalla no reducirá el brillo automáticamente por limitación térmica. Mantener el brillo alto con el dispositivo caliente puede aumentar el calor, el consumo y el desgaste del panel OLED.</string>
 </resources>

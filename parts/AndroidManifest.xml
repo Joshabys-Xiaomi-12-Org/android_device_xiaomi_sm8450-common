@@ -178,6 +178,26 @@
                 android:value="content://org.lineageos.settings.summary/saturationSummary" />
         </activity>
 
+        <!-- Thermal Brightness Bypass activity -->
+        <activity
+            android:name=".display.ThermalBrightnessActivity"
+            android:label="@string/thermal_brightness_title"
+            android:theme="@style/Theme.Parts.Expressive"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/thermal_brightness_summary" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.lineageos.settings.summary/thermalBrightnessSummary" />
+        </activity>
+
         <!-- Display Saturation tile service -->
         <service
             android:name=".saturation.SaturationTileService"

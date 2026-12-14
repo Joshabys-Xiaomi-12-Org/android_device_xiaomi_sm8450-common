@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">فرض مصادقة الشاحن</string>
     <string name="charge_boost_force_auth_summary">تجريبي. يضع علامة التحقق على الشاحن عندما لا يصل شاحن Xiaomi الأصلي إلى الوضع السريع. اتركه مغلقًا ما لم يبقَ الشحن بطيئًا.</string>
     <string name="charge_boost_footer">قد ترتفع حرارة الهاتف أثناء الشحن، لذا يتوقف التعزيز مؤقتًا فوق 42°C ويستأنف تحت 40°C. يجب أن يدعم الشاحن الشحن السريع من Xiaomi، وتبقى السرعة محدودة بقدرة عتاد الهاتف.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">تجاهل الحد الحراري للسطوع</string>
+    <string name="thermal_brightness_summary">منع خفض السطوع عند ارتفاع حرارة الجهاز</string>
+    <string name="thermal_brightness_switch_summary">الحفاظ على كامل سطوع الشاشة حتى مع ارتفاع الحرارة</string>
+    <string name="thermal_brightness_unsupported">غير مدعوم في هذه النواة</string>
+    <string name="thermal_brightness_footer">عند التفعيل، لن تقوم الشاشة بخفض السطوع تلقائيًا بسبب الحد الحراري. قد يؤدي الحفاظ على سطوع مرتفع أثناء سخونة الجهاز إلى زيادة الحرارة واستهلاك البطارية وتآكل شاشة OLED.</string>
 </resources>

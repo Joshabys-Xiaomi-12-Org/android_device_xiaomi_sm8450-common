@@ -233,4 +233,11 @@
     <string name="charge_boost_force_auth_title">Forțează autentificarea încărcătorului</string>
     <string name="charge_boost_force_auth_summary">Experimental. Marchează încărcătorul ca verificat atunci când un încărcător original Xiaomi nu ajunge în modul rapid. Lasă dezactivat decât dacă încărcarea rămâne lentă.</string>
     <string name="charge_boost_footer">Telefonul se poate încălzi mai mult în timpul încărcării, așa că accelerarea se oprește peste 42 °C și reia sub 40 °C. Încărcătorul trebuie să suporte încărcarea rapidă Xiaomi, iar viteza este limitată de hardware-ul telefonului.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Ignoră limita termică de luminozitate</string>
+    <string name="thermal_brightness_summary">Previne reducerea luminozității când dispozitivul se încălzește</string>
+    <string name="thermal_brightness_switch_summary">Menține luminozitatea completă a ecranului chiar și la temperaturi ridicate</string>
+    <string name="thermal_brightness_unsupported">Neacceptat de acest kernel</string>
+    <string name="thermal_brightness_footer">Când este activat, ecranul nu va reduce automat luminozitatea din cauza limitării termice. Menținerea luminozității ridicate pe un dispozitiv cald poate crește căldura, consumul și uzura OLED.</string>
 </resources>

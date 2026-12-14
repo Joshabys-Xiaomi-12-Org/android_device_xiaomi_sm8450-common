@@ -233,4 +233,11 @@
     <string name="charge_boost_force_auth_title">اجبار احراز هویت شارژر</string>
     <string name="charge_boost_force_auth_summary">آزمایشی. وقتی شارژر اصلی شیائومی به حالت سریع نمی‌رسد، آن را به‌عنوان تأییدشده علامت‌گذاری می‌کند. خاموش بگذارید مگر اینکه شارژ همچنان کند باشد.</string>
     <string name="charge_boost_footer">گوشی ممکن است هنگام شارژ گرم‌تر شود، بنابراین تقویت بالای 42°C متوقف و زیر 40°C از سر گرفته می‌شود. شارژر باید از شارژ سریع شیائومی پشتیبانی کند و سرعت به محدودیت سخت‌افزاری گوشی محدود است.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">نادیده‌گرفتن محدودیت حرارتی روشنایی</string>
+    <string name="thermal_brightness_summary">جلوگیری از کاهش روشنایی هنگام داغ شدن دستگاه</string>
+    <string name="thermal_brightness_switch_summary">حفظ حداکثر روشنایی صفحه حتی در دمای بالا</string>
+    <string name="thermal_brightness_unsupported">در این کرنل پشتیبانی نمی‌شود</string>
+    <string name="thermal_brightness_footer">در صورت فعال بودن، روشنایی صفحه به‌دلیل محدودیت حرارتی به‌طور خودکار کاهش نمی‌یابد. حفظ روشنایی بالا هنگام داغی دستگاه می‌تواند گرما، مصرف باتری و استهلاک نمایشگر OLED را افزایش دهد.</string>
 </resources>

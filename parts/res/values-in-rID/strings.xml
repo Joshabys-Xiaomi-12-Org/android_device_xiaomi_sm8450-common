@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">Paksa autentikasi pengisi daya</string>
     <string name="charge_boost_force_auth_summary">Eksperimental. Menandai pengisi daya sebagai terverifikasi jika pengisi daya Xiaomi asli tidak pernah mencapai mode cepat. Biarkan nonaktif kecuali pengisian tetap lambat.</string>
     <string name="charge_boost_footer">Ponsel dapat menjadi lebih hangat saat mengisi daya, sehingga peningkatan dijeda di atas 42°C dan dilanjutkan di bawah 40°C. Pengisi daya harus mendukung pengisian cepat Xiaomi, dan kecepatan dibatasi oleh perangkat keras ponsel.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Abaikan batas kecerahan termal</string>
+    <string name="thermal_brightness_summary">Cegah peredupan saat perangkat panas</string>
+    <string name="thermal_brightness_switch_summary">Pertahankan kecerahan layar penuh meski suhu tinggi</string>
+    <string name="thermal_brightness_unsupported">Tidak didukung pada kernel ini</string>
+    <string name="thermal_brightness_footer">Saat diaktifkan, layar tidak akan meredup otomatis karena pembatasan termal. Menjaga kecerahan tinggi saat perangkat panas dapat meningkatkan panas, konsumsi daya, dan keausan panel OLED.</string>
 </resources>

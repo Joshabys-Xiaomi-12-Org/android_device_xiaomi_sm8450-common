@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">Принудительная аутентификация зарядного устройства</string>
     <string name="charge_boost_force_auth_summary">Экспериментально. Помечает зарядное устройство как проверенное, если оригинальный адаптер Xiaomi не переходит в быстрый режим. Оставьте выключенным, если зарядка не остаётся медленной.</string>
     <string name="charge_boost_footer">Во время зарядки телефон может нагреваться сильнее, поэтому ускорение приостанавливается выше 42 °C и возобновляется ниже 40 °C. Зарядное устройство должно поддерживать быструю зарядку Xiaomi, а скорость ограничена аппаратно.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Игнорировать термолимит яркости</string>
+    <string name="thermal_brightness_summary">Не снижать яркость при нагреве устройства</string>
+    <string name="thermal_brightness_switch_summary">Сохранять полную яркость экрана даже при высокой температуре</string>
+    <string name="thermal_brightness_unsupported">Не поддерживается этим ядром</string>
+    <string name="thermal_brightness_footer">При включении экран не будет автоматически снижать яркость из-за троттлинга. Высокая яркость на горячем устройстве может усилить нагрев, расход заряда и износ OLED-матрицы.</string>
 </resources>

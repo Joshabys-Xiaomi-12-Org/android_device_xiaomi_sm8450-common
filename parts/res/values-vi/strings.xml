@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">Buộc xác thực bộ sạc</string>
     <string name="charge_boost_force_auth_summary">Thử nghiệm. Đánh dấu bộ sạc là đã xác minh khi bộ sạc Xiaomi chính hãng không đạt chế độ nhanh. Hãy tắt trừ khi sạc vẫn chậm.</string>
     <string name="charge_boost_footer">Điện thoại có thể ấm hơn khi sạc, vì vậy chế độ tăng tốc sẽ tạm dừng trên 42°C và tiếp tục dưới 40°C. Bộ sạc phải hỗ trợ sạc nhanh Xiaomi và tốc độ bị giới hạn bởi phần cứng của điện thoại.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Bỏ qua giới hạn độ sáng do nhiệt</string>
+    <string name="thermal_brightness_summary">Ngăn giảm độ sáng khi thiết bị nóng lên</string>
+    <string name="thermal_brightness_switch_summary">Giữ nguyên độ sáng màn hình tối đa ngay cả khi nhiệt độ cao</string>
+    <string name="thermal_brightness_unsupported">Không được hỗ trợ trên nhân này</string>
+    <string name="thermal_brightness_footer">Khi bật, màn hình sẽ không tự động giảm độ sáng do giới hạn nhiệt. Giữ độ sáng cao khi thiết bị nóng có thể làm tăng nhiệt độ, mức tiêu thụ pin và hao mòn tấm nền OLED.</string>
 </resources>

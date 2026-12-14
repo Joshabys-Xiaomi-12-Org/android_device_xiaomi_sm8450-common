@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">Ladegerät-Authentifizierung erzwingen</string>
     <string name="charge_boost_force_auth_summary">Experimentell. Markiert das Ladegerät als verifiziert, wenn ein originales Xiaomi-Ladegerät den Schnelllademodus nicht erreicht. Ausgeschaltet lassen, sofern das Laden nicht langsam bleibt.</string>
     <string name="charge_boost_footer">Das Gerät kann beim Laden wärmer werden, daher pausiert der Boost über 42 °C und wird unter 40 °C fortgesetzt. Das Ladegerät muss Xiaomi-Schnellladen unterstützen, und die Geschwindigkeit ist durch die Hardware des Geräts begrenzt.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Thermisches Helligkeitslimit ignorieren</string>
+    <string name="thermal_brightness_summary">Abdunkeln bei hoher Gerätetemperatur verhindern</string>
+    <string name="thermal_brightness_switch_summary">Volle Bildschirmhelligkeit auch bei hohen Temperaturen beibehalten</string>
+    <string name="thermal_brightness_unsupported">Von diesem Kernel nicht unterstützt</string>
+    <string name="thermal_brightness_footer">Wenn aktiviert, wird die Bildschirmhelligkeit bei thermischer Drosselung nicht automatisch reduziert. Hohe Helligkeit bei warmem Gerät kann Wärmeentwicklung, Akkuverbrauch und OLED-Verschleiß erhöhen.</string>
 </resources>

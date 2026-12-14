@@ -233,4 +233,11 @@
     <string name="charge_boost_force_auth_title">Töltő hitelesítésének kényszerítése</string>
     <string name="charge_boost_force_auth_summary">Kísérleti. Hitelesítettnek jelöli a töltőt, ha egy eredeti Xiaomi töltő nem éri el a gyors módot. Hagyd kikapcsolva, hacsak a töltés nem marad lassú.</string>
     <string name="charge_boost_footer">A telefon melegebb lehet töltés közben, ezért a gyorsítás 42 °C felett szünetel és 40 °C alatt folytatódik. A töltőnek támogatnia kell a Xiaomi gyorstöltést, a sebességet pedig a telefon hardvere korlátozza.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Termikus fényerőkorlát figyelmen kívül hagyása</string>
+    <string name="thermal_brightness_summary">Fényerő csökkentésének megakadályozása melegedéskor</string>
+    <string name="thermal_brightness_switch_summary">Teljes képernyőfényerő megtartása magas hőmérsékleten is</string>
+    <string name="thermal_brightness_unsupported">Nem támogatott ebben a kernelben</string>
+    <string name="thermal_brightness_footer">Bekapcsolva a kijelző nem sötétedik el automatikusan hőkorlátozás miatt. A nagy fényerő forró készüléken növelheti a melegedést, az akkumulátor-fogyasztást és az OLED elhasználódását.</string>
 </resources>

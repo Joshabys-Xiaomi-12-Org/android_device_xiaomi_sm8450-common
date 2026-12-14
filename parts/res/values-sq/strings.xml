@@ -227,4 +227,11 @@
     <string name="charge_boost_force_auth_title">Detyro autentifikimin e karikuesit</string>
     <string name="charge_boost_force_auth_summary">Eksperimentale. E shënon karikuesin si të verifikuar kur një karikues origjinal Xiaomi nuk arrin modalitetin e shpejtë. Lëre të fikur nëse karikimi nuk mbetet i ngadaltë.</string>
     <string name="charge_boost_footer">Telefoni mund të nxehet më shumë gjatë karikimit, ndaj përshpejtimi ndalon mbi 42°C dhe rifillon nën 40°C. Karikuesi duhet të mbështesë karikimin e shpejtë Xiaomi dhe shpejtësia kufizohet nga hardueri i telefonit.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Injoroni kufirin termik të ndriçimit</string>
+    <string name="thermal_brightness_summary">Parandalo uljen e ndriçimit kur pajisja nxehet</string>
+    <string name="thermal_brightness_switch_summary">Mbaj ndriçimin e plotë të ekranit edhe në temperatura të larta</string>
+    <string name="thermal_brightness_unsupported">Nuk mbështetet nga ky kernel</string>
+    <string name="thermal_brightness_footer">Kur aktivizohet, ekrani nuk do ta ulë automatikisht ndriçimin për shkak të kufizimit termik. Mbajtja e ndriçimit të lartë kur pajisja është e nxehtë mund të rrisë nxehtësinë, konsumin dhe konsumimin e OLED.</string>
 </resources>

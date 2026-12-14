@@ -34,6 +34,7 @@ import android.view.Display.HdrCapabilities;
 
 import org.lineageos.settings.auxcamera.AuxCameraUtils;
 import org.lineageos.settings.charge.ChargeBoostUtils;
+import org.lineageos.settings.display.ThermalBrightnessUtils;
 import org.lineageos.settings.powertools.PowerProfileTileService;
 import org.lineageos.settings.powertools.PowertoolsBootHelper;
 import org.lineageos.settings.refreshrate.RefreshUtils;
@@ -92,6 +93,9 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
         // Start Charge Boost Service
         ChargeBoostUtils.startService(context);
+
+        // Restore thermal brightness bypass state
+        ThermalBrightnessUtils.restore(context);
     }
 
     private void overrideHdrTypes(Context context) {

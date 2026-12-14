@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">충전기 인증 강제</string>
     <string name="charge_boost_force_auth_summary">실험적 기능. 정품 Xiaomi 충전기가 고속 모드에 도달하지 못할 때 인증됨으로 표시합니다. 충전이 계속 느린 경우가 아니면 꺼 두세요.</string>
     <string name="charge_boost_footer">충전 중 기기가 더 따뜻해질 수 있어 42°C 이상에서는 일시 중지되고 40°C 미만에서 다시 시작됩니다. 충전기는 Xiaomi 고속 충전을 지원해야 하며 속도는 기기 하드웨어 한계로 제한됩니다.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">발열 밝기 제한 무시</string>
+    <string name="thermal_brightness_summary">기기가 뜨거워질 때 화면 어두워짐 방지</string>
+    <string name="thermal_brightness_switch_summary">높은 온도에서도 최대 화면 밝기 유지</string>
+    <string name="thermal_brightness_unsupported">이 커널에서는 지원되지 않음</string>
+    <string name="thermal_brightness_footer">활성화하면 발열 제한으로 인해 화면 밝기가 자동으로 낮아지지 않습니다. 기기가 뜨거운 상태에서 높은 밝기를 유지하면 발열, 배터리 소모 및 OLED 번인이 증가할 수 있습니다.</string>
 </resources>

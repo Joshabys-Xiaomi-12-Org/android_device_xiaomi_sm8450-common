@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">强制充电器认证</string>
     <string name="charge_boost_force_auth_summary">实验性功能。当原装小米充电器无法进入快充模式时，将其标记为已认证。除非充电一直很慢，否则请保持关闭。</string>
     <string name="charge_boost_footer">充电时手机可能会更热，因此超过 42°C 时会暂停加速，低于 40°C 时恢复。充电器需支持小米快充，充电速度受手机硬件上限限制。</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">忽略温控亮度限制</string>
+    <string name="thermal_brightness_summary">防止设备发热时自动降低屏幕亮度</string>
+    <string name="thermal_brightness_switch_summary">即使在高温下也保持屏幕最大亮度</string>
+    <string name="thermal_brightness_unsupported">当前内核不支持</string>
+    <string name="thermal_brightness_footer">启用后，屏幕不会因温控限流而自动变暗。在设备发热时保持高亮度可能会增加发热、耗电以及 OLED 屏幕损耗。</string>
 </resources>

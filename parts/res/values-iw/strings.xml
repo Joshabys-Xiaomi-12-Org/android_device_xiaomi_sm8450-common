@@ -233,4 +233,11 @@
     <string name="charge_boost_force_auth_title">כפיית אימות מטען</string>
     <string name="charge_boost_force_auth_summary">ניסיוני. מסמן את המטען כמאומת כאשר מטען Xiaomi מקורי אינו מגיע למצב מהיר. השאר כבוי אלא אם הטעינה נשארת איטית.</string>
     <string name="charge_boost_footer">הטלפון עשוי להתחמם יותר בזמן הטעינה, ולכן ההאצה נעצרת מעל 42°C ומתחדשת מתחת ל-40°C. המטען חייב לתמוך בטעינה מהירה של Xiaomi, והמהירות מוגבלת לחומרת המכשיר.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">התעלם ממגבלת בהירות תרמית</string>
+    <string name="thermal_brightness_summary">מנע עמעום כשהמכשיר מתחמם</string>
+    <string name="thermal_brightness_switch_summary">שמור על בהירות מסך מלאה גם בטמפרטורות גבוהות</string>
+    <string name="thermal_brightness_unsupported">לא נתמך בליבה זו</string>
+    <string name="thermal_brightness_footer">כאשר מופעל, המסך לא יעמעם אוטומטית עקב הגבלה תרמית. שמירה על בהירות גבוהה כשהמכשיר חם עלולה להגביר חום, צריכת סוללה ובלאי OLED.</string>
 </resources>

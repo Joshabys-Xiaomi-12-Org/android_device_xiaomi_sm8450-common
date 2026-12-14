@@ -233,4 +233,11 @@
     <string name="charge_boost_force_auth_title">Εξαναγκασμός ελέγχου ταυτότητας φορτιστή</string>
     <string name="charge_boost_force_auth_summary">Πειραματικό. Επισημαίνει τον φορτιστή ως επαληθευμένο όταν ένας γνήσιος φορτιστής Xiaomi δεν φτάνει τη γρήγορη λειτουργία. Αφήστε το ανενεργό εκτός αν η φόρτιση παραμένει αργή.</string>
     <string name="charge_boost_footer">Το τηλέφωνο μπορεί να ζεσταθεί περισσότερο κατά τη φόρτιση, οπότε η ενίσχυση παύει πάνω από τους 42°C και συνεχίζεται κάτω από τους 40°C. Ο φορτιστής πρέπει να υποστηρίζει γρήγορη φόρτιση Xiaomi και η ταχύτητα περιορίζεται από το υλικό της συσκευής.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Παράβλεψη θερμικού ορίου φωτεινότητας</string>
+    <string name="thermal_brightness_summary">Αποτροπή μείωσης φωτεινότητας όταν ζεσταίνεται η συσκευή</string>
+    <string name="thermal_brightness_switch_summary">Διατήρηση πλήρους φωτεινότητας οθόνης ακόμα και σε υψηλές θερμοκρασίες</string>
+    <string name="thermal_brightness_unsupported">Δεν υποστηρίζεται σε αυτόν τον πυρήνα</string>
+    <string name="thermal_brightness_footer">Όταν είναι ενεργοποιημένο, η οθόνη δεν θα μειώνει αυτόματα τη φωτεινότητα λόγω θερμικού περιορισμού. Η υψηλή φωτεινότητα σε ζεστή συσκευή μπορεί να αυξήσει τη θερμότητα, την κατανάλωση και τη φθορά OLED.</string>
 </resources>

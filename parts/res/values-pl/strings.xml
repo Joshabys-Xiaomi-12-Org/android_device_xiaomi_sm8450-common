@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">Wymuś uwierzytelnianie ładowarki</string>
     <string name="charge_boost_force_auth_summary">Eksperymentalne. Oznacza ładowarkę jako zweryfikowaną, gdy oryginalna ładowarka Xiaomi nie przechodzi w tryb szybki. Pozostaw wyłączone, chyba że ładowanie nadal jest wolne.</string>
     <string name="charge_boost_footer">Telefon może bardziej się nagrzewać podczas ładowania, dlatego przyspieszenie zatrzymuje się powyżej 42°C i wznawia poniżej 40°C. Ładowarka musi obsługiwać szybkie ładowanie Xiaomi, a prędkość jest ograniczona sprzętowo.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Ignoruj termiczny limit jasności</string>
+    <string name="thermal_brightness_summary">Zapobiegaj przyciemnianiu, gdy urządzenie się nagrzewa</string>
+    <string name="thermal_brightness_switch_summary">Utrzymuj pełną jasność ekranu nawet przy wysokich temperaturach</string>
+    <string name="thermal_brightness_unsupported">Nieobsługiwane przez to jądro</string>
+    <string name="thermal_brightness_footer">Po włączeniu ekran nie będzie automatycznie przyciemniany z powodu ograniczeń termicznych. Wysoka jasność przy gorącym urządzeniu może zwiększyć nagrzewanie, zużycie baterii i zużycie panelu OLED.</string>
 </resources>

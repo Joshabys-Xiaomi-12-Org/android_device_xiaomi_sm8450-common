@@ -227,4 +227,11 @@
     <string name="charge_boost_force_auth_title">Şarj cihazının təsdiqini məcbur et</string>
     <string name="charge_boost_force_auth_summary">Eksperimental. Orijinal Xiaomi şarj cihazı sürətli rejimə keçmədikdə onu təsdiqlənmiş kimi işarələyir. Şarj yavaş qalmadıqca bağlı saxlayın.</string>
     <string name="charge_boost_footer">Şarj zamanı telefon daha çox isinə bilər, buna görə gücləndirmə 42°C-dən yuxarıda dayanır və 40°C-dən aşağıda davam edir. Şarj cihazı Xiaomi sürətli şarjını dəstəkləməlidir və sürət telefonun aparat limiti ilə məhdudlaşır.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">İstilik parlaqlıq limitini nəzərə alma</string>
+    <string name="thermal_brightness_summary">Cihaz qızdıqda parlaqlığın azalmasının qarşısını al</string>
+    <string name="thermal_brightness_switch_summary">Yüksək temperaturda belə tam ekran parlaqlığını saxla</string>
+    <string name="thermal_brightness_unsupported">Bu nüvədə dəstəklənmir</string>
+    <string name="thermal_brightness_footer">Aktiv olduqda ekran istilik məhdudiyyəti səbəbindən avtomatik qaralmayacaq. Cihaz isti ikən yüksək parlaqlıq saxlamaq istiliyi, batareya sərfiyyatını və OLED aşınmasını artıra bilər.</string>
 </resources>

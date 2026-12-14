@@ -223,4 +223,11 @@
     <string name="charge_boost_force_auth_title">سەپاندنی پشتڕاستکردنەوەی بارگاویکەر</string>
     <string name="charge_boost_force_auth_summary">تاقیکارییە. بارگاویکەر وەک پشتڕاستکراو نیشانە دەکات کاتێک بارگاویکەری ڕەسەنی Xiaomi ناگاتە دۆخی خێرا. بە کوژاوەیی بیهێڵەرەوە مەگەر بارگاویکردن هەر هێواش بێت.</string>
     <string name="charge_boost_footer">لە کاتی بارگاویکردندا مۆبایلەکە لەوانەیە گەرمتر بێت، بۆیە لە سەروو 42°C ڕادەوەستێت و لە خوار 40°C دەستپێدەکاتەوە. بارگاویکەرەکە دەبێت پشتگیری بارگاویکردنی خێرای Xiaomi بکات و خێرایی بە سنووری ڕەقەکاڵای مۆبایلەکەوە بەستراوەتەوە.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">پشتگوێخستنی سنووری گەرمی ڕووناکی</string>
+    <string name="thermal_brightness_summary">ڕێگری لە کەمبوونەوەی ڕووناکی کاتێک ئامێرەکە گەرم دەبێت</string>
+    <string name="thermal_brightness_switch_summary">پاراستنی تەواوی ڕووناکی شاشە تەنانەت لە پلەی گەرمی بەرزدا</string>
+    <string name="thermal_brightness_unsupported">لەسەر ئەم ناوکە پشتگیری ناکرێت</string>
+    <string name="thermal_brightness_footer">کاتێک چالاکە، شاشەکە بەهۆی سنوورداری گەرمییەوە ڕووناکی کەم ناکاتەوە. پاراستنی ڕووناکی بەرز لە کاتی گەرمی ئامێرەکەدا دەتوانێت گەرمی و خەرجی پاتری و داخورانی OLED زیاد بکات.</string>
 </resources>

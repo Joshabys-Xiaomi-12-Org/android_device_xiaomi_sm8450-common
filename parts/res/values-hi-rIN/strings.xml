@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">चार्जर प्रमाणीकरण बाध्य करें</string>
     <string name="charge_boost_force_auth_summary">प्रयोगात्मक। जब असली Xiaomi चार्जर तेज़ मोड तक नहीं पहुँचता है तो उसे सत्यापित चिह्नित करता है। जब तक चार्जिंग धीमी न रहे, इसे बंद रखें।</string>
     <string name="charge_boost_footer">चार्जिंग के दौरान फ़ोन अधिक गर्म हो सकता है, इसलिए बूस्ट 42°C से ऊपर रुक जाता है और 40°C से नीचे फिर शुरू हो जाता है। चार्जर को Xiaomi फ़ास्ट चार्जिंग का समर्थन करना चाहिए और गति फ़ोन के हार्डवेयर तक सीमित है।</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">थर्मल ब्राइटनेस सीमा अनदेखी करें</string>
+    <string name="thermal_brightness_summary">डिवाइस गर्म होने पर ब्राइटनेस कम होने से रोकें</string>
+    <string name="thermal_brightness_switch_summary">उच्च तापमान में भी स्क्रीन की पूरी ब्राइटनेस बनाए रखें</string>
+    <string name="thermal_brightness_unsupported">इस कर्नेल पर समर्थित नहीं है</string>
+    <string name="thermal_brightness_footer">सक्षम होने पर, थर्मल थ्रॉटलिंग के कारण स्क्रीन की ब्राइटनेस अपने आप कम नहीं होगी। गर्म डिवाइस पर उच्च ब्राइटनेस रखने से गर्मी, बैटरी की खपत और OLED घिसाव बढ़ सकता है।</string>
 </resources>

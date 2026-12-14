@@ -246,4 +246,11 @@
     <string name="charge_boost_force_auth_title">充電器の認証を強制</string>
     <string name="charge_boost_force_auth_summary">実験的機能。純正の Xiaomi 充電器が急速モードにならない場合に認証済みとしてマークします。充電が遅いままの場合以外はオフにしてください。</string>
     <string name="charge_boost_footer">充電中に端末が温かくなることがあるため、42°C を超えると一時停止し、40°C 未満で再開します。充電器は Xiaomi 急速充電に対応している必要があり、速度は端末のハードウェア上限に制限されます。</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">熱による輝度制限を無視</string>
+    <string name="thermal_brightness_summary">端末が高温時の画面減光を防ぐ</string>
+    <string name="thermal_brightness_switch_summary">高温時でも画面の最大輝度を維持する</string>
+    <string name="thermal_brightness_unsupported">このカーネルではサポートされていません</string>
+    <string name="thermal_brightness_footer">有効にすると、熱制御による自動的な画面減光が行われなくなります。高温時に高輝度を維持すると、発熱・消費電力・OLEDパネルの劣化が増える可能性があります。</string>
 </resources>

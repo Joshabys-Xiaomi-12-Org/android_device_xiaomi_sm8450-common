@@ -223,4 +223,11 @@
     <string name="charge_boost_force_auth_title">توك قاچىلىغۇچ دەلىللەشنى مەجبۇرلاش</string>
     <string name="charge_boost_force_auth_summary">سىناق ئىقتىدار. ئەسلى Xiaomi توك قاچىلىغۇچ تېز ھالەتكە كىرمىگەندە ئۇنى دەلىللەنگەن دەپ بەلگە قويىدۇ. توك قاچىلاش ئاستا بولمىسا تاقاق قويۇڭ.</string>
     <string name="charge_boost_footer">توك قاچىلىغاندا تېلېفون قىزىشى مۇمكىن، شۇڭا 42°C دىن يۇقىرى بولسا توختايدۇ، 40°C دىن تۆۋەن بولسا داۋاملىشىدۇ. توك قاچىلىغۇچ Xiaomi تېز توك قاچىلاشنى قوللىشى كېرەك، تېزلىك تېلېفون قاتتىق دېتال چەكلىمىسى بىلەن چەكلىنىدۇ.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">ئىسسىقلىق يورۇقلۇق چەكلىمىسىنى نەزەردىن ساقىت قىلىش</string>
+    <string name="thermal_brightness_summary">ئۈسكۈنە قىزىغاندا يورۇقلۇقنىڭ تۆۋەنلىشىنى توسۇش</string>
+    <string name="thermal_brightness_switch_summary">يۇقىرى تېمپېراتۇرىدىمۇ تولۇق ئېكران يورۇقلۇقىنى ساقلاش</string>
+    <string name="thermal_brightness_unsupported">بۇ يادرودا قوللىمايدۇ</string>
+    <string name="thermal_brightness_footer">قوزغىتىلغاندا، ئىسسىقلىق چەكلىمىسى سەۋەبىدىن ئېكران ئاپتوماتىك قاراڭغۇلاشمايدۇ. ئۈسكۈنە قىزىق چاغدا يۇقىرى يورۇقلۇقنى ساقلاش قىزىش، توك سەرپىياتى ۋە OLED ئۇپرىشىنى ئاشۇرۇشى مۇمكىن.</string>
 </resources>

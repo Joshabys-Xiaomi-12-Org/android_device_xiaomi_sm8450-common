@@ -225,4 +225,11 @@
     <string name="charge_boost_force_auth_title">சார்ஜர் அங்கீகாரத்தை கட்டாயப்படுத்து</string>
     <string name="charge_boost_force_auth_summary">சோதனை அம்சம். அசல் Xiaomi சார்ஜர் வேக முறைக்குச் செல்லாதபோது அதை சரிபார்க்கப்பட்டதாகக் குறிக்கும். சார்ஜிங் மெதுவாகவே இருந்தால் தவிர அணைத்து வைக்கவும்.</string>
     <string name="charge_boost_footer">சார்ஜ் ஆகும்போது தொலைபேசி சற்று வெப்பமாகலாம், எனவே 42°C-க்கு மேல் பூஸ்ட் இடைநிறுத்தப்பட்டு 40°C-க்கு கீழ் மீண்டும் தொடங்கும். சார்ஜர் Xiaomi வேக சார்ஜிங்கை ஆதரிக்க வேண்டும்; வேகம் தொலைபேசியின் வன்பொருள் வரம்பிற்கு உட்பட்டது.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">வெப்ப பிரகாச வரம்பைப் புறக்கணி</string>
+    <string name="thermal_brightness_summary">சாதனம் சூடாகும்போது பிரகாசம் குறைவதைத் தடு</string>
+    <string name="thermal_brightness_switch_summary">அதிக வெப்பநிலையிலும் முழு திரை பிரகாசத்தைத் தக்கவை</string>
+    <string name="thermal_brightness_unsupported">இந்த கெர்னலில் ஆதரிக்கப்படவில்லை</string>
+    <string name="thermal_brightness_footer">இயக்கப்படும்போது, வெப்பக் கட்டுப்பாட்டால் திரை தானாக மங்காது. சாதனம் சூடாக இருக்கும்போது அதிக பிரகாசத்தை வைத்திருப்பது வெப்பம், பேட்டரி பயன்பாடு மற்றும் OLED தேய்மானத்தை அதிகரிக்கலாம்.</string>
 </resources>

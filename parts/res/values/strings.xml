@@ -294,4 +294,11 @@
     <string name="charge_boost_force_auth_title">Force charger authentication</string>
     <string name="charge_boost_force_auth_summary">Experimental. Marks the charger as verified when a genuine Xiaomi charger never reaches its fast mode. Leave off unless charging stays slow.</string>
     <string name="charge_boost_footer">The phone can get warmer while charging, so the boost pauses above 42°C and resumes below 40°C. The charger must support Xiaomi fast charging, and speed is capped at the phone\'s hardware limit.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Ignore thermal brightness limit</string>
+    <string name="thermal_brightness_summary">Prevent dimming when the device gets hot</string>
+    <string name="thermal_brightness_switch_summary">Keep full screen brightness even under high temperatures</string>
+    <string name="thermal_brightness_unsupported">Not supported on this kernel</string>
+    <string name="thermal_brightness_footer">When enabled, the display will not automatically dim due to thermal throttling. Keeping high brightness while the device is hot can increase heat, power consumption, and OLED wear.</string>
 </resources>

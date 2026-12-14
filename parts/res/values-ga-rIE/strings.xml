@@ -223,4 +223,11 @@
     <string name="charge_boost_force_auth_title">Cuir fíordheimhniú an luchtaire i bhfeidhm</string>
     <string name="charge_boost_force_auth_summary">Turgnamhach. Marcálann sé an luchtaire mar fhíoraithe nuair nach sroicheann luchtaire barántúil Xiaomi a mhód tapa. Fág múchta mura bhfanann an muirearú mall.</string>
     <string name="charge_boost_footer">Féadfaidh an fón téamh níos mó le linn muirir, mar sin sosann an treisiú os cionn 42°C agus leanann sé ar aghaidh faoi bhun 40°C. Caithfidh an luchtaire tacú le muirearú tapa Xiaomi, agus tá an luas teoranta ag crua-earraí an fhóin.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Déan neamhaird ar theorainn theirmeach gile</string>
+    <string name="thermal_brightness_summary">Cosc a chur ar mhaolú nuair a théann an gléas i bhfeidhm</string>
+    <string name="thermal_brightness_switch_summary">Coinnigh gile iomlán an scáileáin fiú ag teochtaí arda</string>
+    <string name="thermal_brightness_unsupported">Ní thacaítear leis sa eithne seo</string>
+    <string name="thermal_brightness_footer">Nuair atá sé cumasaithe, ní mhaolóidh an scáileán go huathoibríoch mar gheall ar theorannú teirmeach. Is féidir le gile ard ar ghléas te teas, ídiú ceallraí agus caitheamh OLED a mhéadú.</string>
 </resources>

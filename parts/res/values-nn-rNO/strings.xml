@@ -227,4 +227,11 @@
     <string name="charge_boost_force_auth_title">Tving ladarautentisering</string>
     <string name="charge_boost_force_auth_summary">Eksperimentell. Merkar ladaren som verifisert når ein ekte Xiaomi-ladar ikkje når hurtigmodus. Lat vere av med mindre ladinga framleis er treg.</string>
     <string name="charge_boost_footer">Telefonen kan bli varmare under lading, så boosten tek pause over 42 °C og held fram under 40 °C. Ladaren må støtta Xiaomi-hurtiglading, og farten er avgrensa av maskinvara i telefonen.</string>
+
+    <!-- Thermal Brightness Bypass -->
+    <string name="thermal_brightness_title">Ignorer termisk lysstyrkegrense</string>
+    <string name="thermal_brightness_summary">Hindre dimming når eininga vert varm</string>
+    <string name="thermal_brightness_switch_summary">Behald full skjermlysstyrke sjølv ved høge temperaturar</string>
+    <string name="thermal_brightness_unsupported">Ikkje støtta på denne kjernen</string>
+    <string name="thermal_brightness_footer">Når på, vil ikkje skjermen dimmast automatisk grunna termisk avgrensing. Høg lysstyrke når eininga er varm kan auka varme, straumbruk og OLED-slitasje.</string>
 </resources>
