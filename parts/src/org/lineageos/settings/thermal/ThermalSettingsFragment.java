@@ -89,7 +89,7 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment {
         mGlobalProfilePref.setKey("thermal_global_profile_entry");
         mGlobalProfilePref.setTitle(R.string.thermal_global_title);
         mGlobalProfilePref.setSummary(
-                ThermalUtils.getProfileNameRes(mThermalUtils.getGlobalProfile()));
+                ThermalUtils.getProfileTitleWithCode(context, mThermalUtils.getGlobalProfile()));
         mGlobalProfilePref.setPersistent(false);
         mGlobalProfilePref.setOnPreferenceClickListener(p -> {
             startActivity(new Intent(requireContext(), ThermalGlobalProfileActivity.class));
@@ -169,7 +169,8 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment {
         super.onResume();
         if (mGlobalProfilePref != null && mThermalUtils != null) {
             mGlobalProfilePref.setSummary(
-                    ThermalUtils.getProfileNameRes(mThermalUtils.getGlobalProfile()));
+                    ThermalUtils.getProfileTitleWithCode(
+                            requireContext(), mThermalUtils.getGlobalProfile()));
         }
         if (mAutoThermalPref != null && mThermalUtils != null) {
             mAutoThermalPref.setChecked(mThermalUtils.isAutoProfilesEnabled());
@@ -270,17 +271,19 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment {
             pref.setIcon(entry.icon);
             pref.setEnabled(thermalActive);
             if (mThermalUtils.hasManualStateForPackage(entry.packageName)) {
-                pref.setSummary(ThermalUtils.getProfileNameRes(entry.state));
+                pref.setSummary(ThermalUtils.getProfileTitleWithCode(prefContext, entry.state));
             } else if (autoEnabled) {
                 int autoState = mThermalUtils.getAutoStateForPackage(entry.packageName);
                 if (autoState != ThermalUtils.STATE_DEFAULT) {
                     pref.setSummary(getString(R.string.thermal_auto_profile_label,
-                            getString(ThermalUtils.getProfileNameRes(autoState))));
+                            ThermalUtils.getProfileTitleWithCode(prefContext, autoState)));
                 } else {
-                    pref.setSummary(ThermalUtils.getProfileNameRes(ThermalUtils.STATE_DEFAULT));
+                    pref.setSummary(ThermalUtils.getProfileTitleWithCode(
+                            prefContext, ThermalUtils.STATE_DEFAULT));
                 }
             } else {
-                pref.setSummary(ThermalUtils.getProfileNameRes(ThermalUtils.STATE_DEFAULT));
+                pref.setSummary(ThermalUtils.getProfileTitleWithCode(
+                        prefContext, ThermalUtils.STATE_DEFAULT));
             }
             pref.setPersistent(false);
             pref.setOnPreferenceClickListener(p -> {

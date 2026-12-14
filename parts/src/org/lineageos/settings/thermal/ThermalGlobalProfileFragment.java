@@ -48,7 +48,7 @@ public class ThermalGlobalProfileFragment extends SettingsBasePreferenceFragment
                 continue;
             }
             SelectorWithWidgetPreference pref = new SelectorWithWidgetPreference(context);
-            pref.setTitle(ThermalUtils.getProfileNameRes(state));
+            pref.setTitle(ThermalUtils.getProfileTitleWithCode(context, state));
             pref.setSummary(ThermalUtils.getProfileDescRes(state));
             pref.setPersistent(false);
             pref.setChecked(state == mCurrentState);

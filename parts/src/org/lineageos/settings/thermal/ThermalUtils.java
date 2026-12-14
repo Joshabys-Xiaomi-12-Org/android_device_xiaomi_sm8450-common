@@ -101,6 +101,19 @@ public final class ThermalUtils {
         return ThermalMapResolver.getInstance().isProfileAvailable(state);
     }
 
+    public static String getProfileCode(int state) {
+        return ThermalMapResolver.getInstance().getCodeForState(state);
+    }
+
+    public static String getProfileTitleWithCode(Context context, int state) {
+        String name = context.getString(getProfileNameRes(state));
+        String code = getProfileCode(state);
+        if (code == null || code.isEmpty()) {
+            return name;
+        }
+        return name + " (#" + code + ")";
+    }
+
     private static final String THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig";
 
     private final SharedPreferences mSharedPrefs;
