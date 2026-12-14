@@ -17,6 +17,7 @@
 package org.lineageos.settings.thermal;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.preference.Preference;
@@ -27,15 +28,19 @@ import com.android.settingslib.widget.FooterPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.settings.R;
+import org.lineageos.settings.thermaleditor.MiThermalCrypt;
+import org.lineageos.settings.thermaleditor.ThermalFileEditorActivity;
 
 /**
  * Native Material 3 Expressive PreferenceFragment displaying the dynamically parsed
  * CPU, GPU, hotplug, display brightness/HBM, charging, and 5G thermal limits
- * for a Xiaomi mi_thermald profile.
+ * for a Xiaomi mi_thermald profile, integrated with Xiaomi Thermal Editor.
  */
 public class ThermalProfileDetailsFragment extends SettingsBasePreferenceFragment {
 
     private static final String ARG_PROFILE_STATE = "profile_state";
+
+    private int mState = ThermalUtils.STATE_DEFAULT;
 
     public static ThermalProfileDetailsFragment newInstance(int state) {
         ThermalProfileDetailsFragment fragment = new ThermalProfileDetailsFragment();
@@ -47,18 +52,34 @@ public class ThermalProfileDetailsFragment extends SettingsBasePreferenceFragmen
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-        Context context = requireContext();
         Bundle args = getArguments();
-        int state = args != null
+        mState = args != null
                 ? args.getInt(ARG_PROFILE_STATE, ThermalUtils.STATE_DEFAULT)
                 : ThermalUtils.STATE_DEFAULT;
+        populateDetails();
+    }
 
-        PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(context);
-        ThermalProfileDetails details =
-                ThermalMapResolver.getInstance().getProfileDetails(state);
+    @Override
+    public void onResume() {
+        super.onResume();
+        populateDetails();
+    }
 
-        // 1) Overview section (Config file + Profile behavior)
-        PreferenceCategory overviewCat = new PreferenceCategory(context);
+    private void populateDetails() {
+        Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        Context prefContext = getPreferenceManager().getContext();
+        PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(prefContext);
+        ThermalMapResolver resolver = ThermalMapResolver.getInstance();
+        ThermalProfileDetails details = resolver.getProfileDetails(context, mState);
+        String confFile = details != null
+                ? details.configFile
+                : resolver.getConfigFileForState(mState);
+
+        // 1) Overview section (Config file + modified status, Edit action, Profile behavior)
+        PreferenceCategory overviewCat = new PreferenceCategory(prefContext);
         overviewCat.setTitle(R.string.thermal_details_section_overview);
         screen.addPreference(overviewCat);
 
@@ -69,21 +90,44 @@ public class ThermalProfileDetailsFragment extends SettingsBasePreferenceFragmen
             String sensor = details.boardSensor != null && !details.boardSensor.isEmpty()
                     ? details.boardSensor
                     : "VIRTUAL-SENSOR0";
-            configSummary = context.getString(
+            String baseInfo = context.getString(
                     R.string.thermal_details_subtitle_format, details.configFile, sensor);
+            String status = context.getString(details.isModified
+                    ? R.string.thermal_editor_status_modified
+                    : R.string.thermal_editor_status_stock);
+            configSummary = baseInfo + "\n" + (details.isModified ? "● " : "") + status;
         }
-        overviewCat.addPreference(createInfoPreference(context,
+        overviewCat.addPreference(createInfoPreference(prefContext,
                 context.getString(R.string.thermal_details_config_file_title),
                 configSummary));
-        overviewCat.addPreference(createInfoPreference(context,
+
+        if (MiThermalCrypt.isValidFileName(confFile)) {
+            Preference editPref = new Preference(prefContext);
+            editPref.setTitle(R.string.thermal_details_edit_title);
+            editPref.setSummary(R.string.thermal_details_edit_summary);
+            editPref.setPersistent(false);
+            editPref.setSingleLineTitle(false);
+            editPref.setEnabled(!ThermalUtils.isThermalDisabled());
+            editPref.setOnPreferenceClickListener(p -> {
+                Intent intent = new Intent(context, ThermalFileEditorActivity.class);
+                intent.putExtra(ThermalFileEditorActivity.EXTRA_FILE_NAME, confFile);
+                intent.putExtra(ThermalFileEditorActivity.EXTRA_PROFILE_TITLE,
+                        ThermalUtils.getProfileTitleWithCode(context, mState));
+                startActivity(intent);
+                return true;
+            });
+            overviewCat.addPreference(editPref);
+        }
+
+        overviewCat.addPreference(createInfoPreference(prefContext,
                 context.getString(R.string.thermal_details_behavior_title),
-                context.getString(ThermalUtils.getProfileDescRes(state))));
+                context.getString(ThermalUtils.getProfileDescRes(mState))));
 
         if (details != null) {
             // 2) CPU Limits section
             int clusterCount = details.cpuClusters.size();
             if (clusterCount > 0) {
-                PreferenceCategory cpuCat = new PreferenceCategory(context);
+                PreferenceCategory cpuCat = new PreferenceCategory(prefContext);
                 cpuCat.setTitle(R.string.thermal_details_section_cpu);
                 screen.addPreference(cpuCat);
 
@@ -117,12 +161,12 @@ public class ThermalProfileDetailsFragment extends SettingsBasePreferenceFragmen
                         rowBody = context.getString(R.string.thermal_details_cpu_body,
                                 stepsSb.toString());
                     }
-                    cpuCat.addPreference(createInfoPreference(context, rowTitle, rowBody));
+                    cpuCat.addPreference(createInfoPreference(prefContext, rowTitle, rowBody));
                 }
             }
 
             // 3) GPU, Display & Protections section
-            PreferenceCategory protCat = new PreferenceCategory(context);
+            PreferenceCategory protCat = new PreferenceCategory(prefContext);
             protCat.setTitle(R.string.thermal_details_section_protections);
             screen.addPreference(protCat);
 
@@ -131,17 +175,17 @@ public class ThermalProfileDetailsFragment extends SettingsBasePreferenceFragmen
                             details.gpuMaxMhz)
                     : context.getString(R.string.thermal_details_gpu_title);
             protCat.addPreference(createInfoPreference(
-                    context, gpuTitle, buildGpuBody(context, details)));
+                    prefContext, gpuTitle, buildGpuBody(context, details)));
 
             protCat.addPreference(createInfoPreference(
-                    context,
+                    prefContext,
                     context.getString(R.string.thermal_details_hotplug_title),
                     buildHotplugBody(context, details)));
 
             String brightnessBody = buildBrightnessBody(context, details);
             if (!brightnessBody.isEmpty()) {
                 protCat.addPreference(createInfoPreference(
-                        context,
+                        prefContext,
                         context.getString(R.string.thermal_details_display_title),
                         brightnessBody));
             }
@@ -149,13 +193,13 @@ public class ThermalProfileDetailsFragment extends SettingsBasePreferenceFragmen
             String powerModemBody = buildChargingAndModemBody(context, details);
             if (!powerModemBody.isEmpty()) {
                 protCat.addPreference(createInfoPreference(
-                        context,
+                        prefContext,
                         context.getString(R.string.thermal_details_power_modem_title),
                         powerModemBody));
             }
         }
 
-        FooterPreference footer = new FooterPreference(context);
+        FooterPreference footer = new FooterPreference(prefContext);
         footer.setTitle(R.string.thermal_details_intro);
         footer.setSelectable(false);
         screen.addPreference(footer);

@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">%1$s ayrıntıları</string>
     <string name="thermal_details_intro">Aşağıdaki sınırlar etkin termal yapılandırma dosyasından doğrudan okunur. Sıcaklıklar dahili anakart sensörünü gösterir ve ısınmayı kontrol etmek için saat hızını, parlaklığı ve şarjı kademeli olarak sınırlar.</string>
     <string name="thermal_details_config_file_title">Yapılandırma dosyası</string>
+    <string name="thermal_details_edit_title">Termal yapılandırmayı düzenle</string>
+    <string name="thermal_details_edit_summary">Sıcaklık ve sınırları özelleştirmek için Xiaomi Termal Düzenleyici\'de aç</string>
     <string name="thermal_details_unavailable">Termal yapılandırma dosyası kullanılamıyor</string>
     <string name="thermal_details_section_overview">Genel bakış</string>
     <string name="thermal_details_behavior_title">Profil davranışı</string>

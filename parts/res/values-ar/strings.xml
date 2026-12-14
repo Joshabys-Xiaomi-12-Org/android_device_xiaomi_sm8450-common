@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">تفاصيل %1$s</string>
     <string name="thermal_details_intro">تُقرأ الحدود أدناه مباشرة من ملف الضبط الحراري النشط. تشير درجات الحرارة إلى مستشعر اللوحة الداخلي وتحد تدريجياً من الترددات والسطوع والشحن للتحكم في الحرارة.</string>
     <string name="thermal_details_config_file_title">ملف التكوين</string>
+    <string name="thermal_details_edit_title">تعديل الضبط الحراري</string>
+    <string name="thermal_details_edit_summary">الفتح في محرر الحرارة Xiaomi لتخصيص درجات الحرارة والحدود</string>
     <string name="thermal_details_unavailable">ملف الضبط الحراري غير متوفر</string>
     <string name="thermal_details_section_overview">نظرة عامة</string>
     <string name="thermal_details_behavior_title">سلوك الوضع</string>

@@ -16,6 +16,7 @@
 
 package org.lineageos.settings.thermal;
 
+import android.content.Context;
 import android.util.Log;
 
 import org.lineageos.settings.thermaleditor.MiThermalCrypt;
@@ -164,33 +165,60 @@ public final class ThermalMapResolver {
     }
 
     /**
-     * Dynamically decrypts and parses the Xiaomi thermal .conf for the given
-     * profile state, combining it with live CPU/GPU/cooling sysfs capabilities.
+     * Clears the cached parsed details for a single thermal config file
+     * (called after saving or resetting an override in MiThermalCrypt).
      */
-    public ThermalProfileDetails getProfileDetails(int state) {
+    public void invalidateProfileDetails(String confName) {
+        if (confName != null) {
+            mDetailsCache.remove(confName);
+        }
+    }
+
+    /**
+     * Clears all cached parsed thermal profile details.
+     */
+    public void invalidateAllProfileDetails() {
+        mDetailsCache.clear();
+    }
+
+    /**
+     * Dynamically decrypts and parses the active Xiaomi thermal .conf
+     * (using any modified override from Xiaomi Thermal Editor when present)
+     * for the given profile state, combining it with live CPU/GPU/cooling
+     * sysfs capabilities.
+     */
+    public ThermalProfileDetails getProfileDetails(Context context, int state) {
         String confName = getConfigFileForState(state);
         if (confName == null || confName.isEmpty()) {
             return null;
         }
+        boolean modified = context != null && MiThermalCrypt.isModified(context, confName);
         ThermalProfileDetails cached = mDetailsCache.get(confName);
-        if (cached != null) {
+        if (cached != null && cached.isModified == modified) {
             return cached;
         }
-        ThermalProfileDetails parsed = parseProfileDetails(confName);
+        ThermalProfileDetails parsed = parseProfileDetails(context, confName);
         if (parsed != null) {
             mDetailsCache.put(confName, parsed);
         }
         return parsed;
     }
 
-    private static ThermalProfileDetails parseProfileDetails(String confName) {
-        File confFile = new File(VENDOR_ETC, confName);
-        if (!confFile.isFile() || !confFile.canRead()) {
-            return null;
-        }
+    private static ThermalProfileDetails parseProfileDetails(Context context, String confName) {
         String text;
+        boolean isModified = false;
         try {
-            text = readAndDecrypt(confFile);
+            if (context != null && MiThermalCrypt.isValidFileName(confName)) {
+                MiThermalCrypt.DecryptedConfig cfg = MiThermalCrypt.loadConfig(context, confName);
+                text = cfg.content;
+                isModified = cfg.isModified;
+            } else {
+                File confFile = new File(VENDOR_ETC, confName);
+                if (!confFile.isFile() || !confFile.canRead()) {
+                    return null;
+                }
+                text = readAndDecrypt(confFile);
+            }
         } catch (Exception e) {
             Log.w(TAG, "Failed to read thermal details from " + confName, e);
             return null;
@@ -292,6 +320,7 @@ public final class ThermalMapResolver {
 
         return new ThermalProfileDetails(
                 confName,
+                isModified,
                 boardSensor != null ? boardSensor : "VIRTUAL-SENSOR0",
                 cpuClusters,
                 gpuSteps,

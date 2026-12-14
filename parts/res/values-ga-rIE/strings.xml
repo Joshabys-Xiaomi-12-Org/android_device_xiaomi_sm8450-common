@@ -235,6 +235,8 @@
     <string name="thermal_profile_details_cd">Sonraí do %1$s</string>
     <string name="thermal_details_intro">Léitear na teorainneacha thíos go díreach ón gcomhad cumraíochta teirmeach gníomhach. Tagraíonn na teochtaí don bhraiteoir boird inmheánach chun minicíocht, gile agus luchtú a rialú.</string>
     <string name="thermal_details_config_file_title">Comhad cumraíochta</string>
+    <string name="thermal_details_edit_title">Cuir cumraíocht theirmeach in eagar</string>
+    <string name="thermal_details_edit_summary">Oscail in Eagarthóir Teirmeach Xiaomi chun teochtaí agus teorainneacha a shaincheapadh</string>
     <string name="thermal_details_unavailable">Níl an comhad cumraíochta teirmeach ar fáil</string>
     <string name="thermal_details_section_overview">Forbhreathnú</string>
     <string name="thermal_details_behavior_title">Iompar na próifíle</string>

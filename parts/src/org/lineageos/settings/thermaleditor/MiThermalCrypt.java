@@ -23,6 +23,8 @@ import android.content.Context;
 import android.os.SystemProperties;
 import android.text.TextUtils;
 
+import org.lineageos.settings.thermal.ThermalMapResolver;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -124,6 +126,7 @@ public final class MiThermalCrypt {
         File staged = new File(getStagingDir(context), fileName);
         writeAllBytes(staged, outBytes);
 
+        ThermalMapResolver.getInstance().invalidateProfileDetails(fileName);
         SystemProperties.set("sys.parts.thermal.file", fileName);
         SystemProperties.set("sys.parts.thermal.action", "apply");
     }
@@ -136,6 +139,7 @@ public final class MiThermalCrypt {
         if (staged.exists()) {
             staged.delete();
         }
+        ThermalMapResolver.getInstance().invalidateProfileDetails(fileName);
         SystemProperties.set("sys.parts.thermal.file", fileName);
         SystemProperties.set("sys.parts.thermal.action", "reset");
     }
@@ -155,6 +159,7 @@ public final class MiThermalCrypt {
             SystemProperties.set("sys.parts.thermal.file", name);
             SystemProperties.set("sys.parts.thermal.action", "reset");
         }
+        ThermalMapResolver.getInstance().invalidateAllProfileDetails();
         return count;
     }
 

@@ -104,7 +104,7 @@ public class ThermalEditorFragment extends SettingsBasePreferenceFragment
             if (!new File(VENDOR_ETC, fileName).isFile()) {
                 continue;
             }
-            String friendlyName = getString(ThermalUtils.getProfileNameRes(state));
+            String friendlyName = ThermalUtils.getProfileTitleWithCode(context, state);
             addFilePreference(context, prefContext, fileName, friendlyName);
             added++;
         }

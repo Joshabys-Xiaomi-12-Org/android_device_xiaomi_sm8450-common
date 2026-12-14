@@ -245,6 +245,8 @@
     <string name="thermal_profile_details_cd">Részletek: %1$s</string>
     <string name="thermal_details_intro">Az alábbi korlátok közvetlenül az aktív hőmérsékleti konfigurációból származnak. A hőmérsékletek a belső alaplapi érzékelőre vonatkoznak, és fokozatosan korlátozzák az órajelet, a fényerőt és a töltést.</string>
     <string name="thermal_details_config_file_title">Konfigurációs fájl</string>
+    <string name="thermal_details_edit_title">Hőmérsékleti konfiguráció szerkesztése</string>
+    <string name="thermal_details_edit_summary">Megnyitás a Xiaomi Hőmérséklet-szerkesztőben a határértékek módosításához</string>
     <string name="thermal_details_unavailable">A hőmérsékleti konfigurációs fájl nem érhető el</string>
     <string name="thermal_details_section_overview">Áttekintés</string>
     <string name="thermal_details_behavior_title">Profil viselkedése</string>

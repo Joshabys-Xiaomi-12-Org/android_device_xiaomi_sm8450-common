@@ -237,6 +237,8 @@
     <string name="thermal_profile_details_cd">%1$s விவரங்கள்</string>
     <string name="thermal_details_intro">கீழே உள்ள வரம்புகள் செயலில் உள்ள வெப்பக் கோப்பிலிருந்து நேரடியாகப் படிக்கப்படுகின்றன. வெப்பநிலை உள் போர்டு சென்சாரைக் குறிக்கிறது; வெப்பத்தைக் கட்டுப்படுத்த கடிகார வேகம், பிரகாசம் மற்றும் சார்ஜிங்கைப் படிப்படியாகக் கட்டுப்படுத்தும்.</string>
     <string name="thermal_details_config_file_title">அமைப்பு கோப்பு</string>
+    <string name="thermal_details_edit_title">வெப்ப அமைப்பைத் திருத்து</string>
+    <string name="thermal_details_edit_summary">வெப்பநிலை மற்றும் வரம்புகளை மாற்ற Xiaomi வெப்ப திருத்தியில் திற</string>
     <string name="thermal_details_unavailable">வெப்ப அமைப்பு கோப்பு கிடைக்கவில்லை</string>
     <string name="thermal_details_section_overview">கண்ணோட்டம்</string>
     <string name="thermal_details_behavior_title">சுயவிவர செயல்பாடு</string>

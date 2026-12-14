@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">Подробнее: %1$s</string>
     <string name="thermal_details_intro">Приведённые ниже ограничения считываются напрямую из активного термального конфига. Температуры измеряются внутренним датчиком платы и поэтапно ограничивают частоты, яркость и зарядку для защиты от перегрева.</string>
     <string name="thermal_details_config_file_title">Файл конфигурации</string>
+    <string name="thermal_details_edit_title">Редактировать термальную конфигурацию</string>
+    <string name="thermal_details_edit_summary">Открыть в Термальном редакторе Xiaomi для настройки температур и лимитов</string>
     <string name="thermal_details_unavailable">Файл термальной конфигурации недоступен</string>
     <string name="thermal_details_section_overview">Обзор</string>
     <string name="thermal_details_behavior_title">Поведение профиля</string>

@@ -245,6 +245,8 @@
     <string name="thermal_profile_details_cd">Detalii pentru %1$s</string>
     <string name="thermal_details_intro">Limitele de mai jos sunt citite direct din fișierul termic activ. Temperaturile sunt măsurate de senzorul intern al plăcii și limitează treptat frecvențele, luminozitatea și încărcarea.</string>
     <string name="thermal_details_config_file_title">Fișier de configurare</string>
+    <string name="thermal_details_edit_title">Editează configurația termică</string>
+    <string name="thermal_details_edit_summary">Deschide în Editorul termic Xiaomi pentru a personaliza temperaturile și limitele</string>
     <string name="thermal_details_unavailable">Fișierul de configurare termică nu este disponibil</string>
     <string name="thermal_details_section_overview">Prezentare generală</string>
     <string name="thermal_details_behavior_title">Comportamentul profilului</string>

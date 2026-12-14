@@ -239,6 +239,8 @@
     <string name="thermal_profile_details_cd">Detajet për %1$s</string>
     <string name="thermal_details_intro">Kufijtë më poshtë lexohen drejtpërdrejt nga skedari aktiv termik. Temperaturat i referohen sensorit të brendshëm të pllakës dhe kufizojnë gradualisht frekuencat, ndriçimin dhe karikimin.</string>
     <string name="thermal_details_config_file_title">Skedari i konfigurimit</string>
+    <string name="thermal_details_edit_title">Ndrysho konfigurimin termik</string>
+    <string name="thermal_details_edit_summary">Hape në Redaktorin termik Xiaomi për të personalizuar temperaturat dhe kufijtë</string>
     <string name="thermal_details_unavailable">Skedari i konfigurimit termik nuk është i disponueshëm</string>
     <string name="thermal_details_section_overview">Përmbledhje</string>
     <string name="thermal_details_behavior_title">Sjellja e profilit</string>

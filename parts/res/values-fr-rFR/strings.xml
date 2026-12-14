@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">Détails de %1$s</string>
     <string name="thermal_details_intro">Les limites ci-dessous sont lues directement depuis le fichier thermique actif. Les températures proviennent du capteur interne de la carte et réduisent progressivement fréquences, luminosité et charge pour maîtriser la chaleur.</string>
     <string name="thermal_details_config_file_title">Fichier de configuration</string>
+    <string name="thermal_details_edit_title">Modifier la configuration thermique</string>
+    <string name="thermal_details_edit_summary">Ouvrir dans l\'Éditeur thermique Xiaomi pour personnaliser les températures et limites</string>
     <string name="thermal_details_unavailable">Fichier de configuration thermique indisponible</string>
     <string name="thermal_details_section_overview">Aperçu</string>
     <string name="thermal_details_behavior_title">Comportement du profil</string>

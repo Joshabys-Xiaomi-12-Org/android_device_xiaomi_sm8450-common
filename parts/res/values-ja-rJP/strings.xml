@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">%1$s の詳細</string>
     <string name="thermal_details_intro">以下の制限値は現在有効なサーマル設定ファイルから直接読み取られています。温度は内部基板センサーの値を示し、発熱を抑えるためにクロック・輝度・充電を段階的に制御します。</string>
     <string name="thermal_details_config_file_title">設定ファイル</string>
+    <string name="thermal_details_edit_title">サーマル設定を編集</string>
+    <string name="thermal_details_edit_summary">Xiaomi サーマルエディターで開いて温度や制限をカスタマイズ</string>
     <string name="thermal_details_unavailable">サーマル設定ファイルを利用できません</string>
     <string name="thermal_details_section_overview">概要</string>
     <string name="thermal_details_behavior_title">プロファイルの動作</string>

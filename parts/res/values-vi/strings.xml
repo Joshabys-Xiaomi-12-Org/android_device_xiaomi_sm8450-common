@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">Chi tiết cho %1$s</string>
     <string name="thermal_details_intro">Các giới hạn bên dưới được đọc trực tiếp từ tệp cấu hình nhiệt đang hoạt động. Nhiệt độ đo từ cảm biến bo mạch bên trong và giảm dần xung nhịp, độ sáng cũng như công suất sạc để kiểm soát nhiệt.</string>
     <string name="thermal_details_config_file_title">Tệp cấu hình</string>
+    <string name="thermal_details_edit_title">Chỉnh sửa cấu hình nhiệt</string>
+    <string name="thermal_details_edit_summary">Mở trong Trình chỉnh sửa nhiệt Xiaomi để tùy chỉnh nhiệt độ và giới hạn</string>
     <string name="thermal_details_unavailable">Không có tệp cấu hình nhiệt</string>
     <string name="thermal_details_section_overview">Tổng quan</string>
     <string name="thermal_details_behavior_title">Hành vi cấu hình</string>

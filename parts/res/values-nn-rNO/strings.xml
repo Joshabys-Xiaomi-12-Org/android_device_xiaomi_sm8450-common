@@ -239,6 +239,8 @@
     <string name="thermal_profile_details_cd">Detaljar for %1$s</string>
     <string name="thermal_details_intro">Grensene nedanfor vert lesne direkte frå den aktive termiske konfigurasjonen. Temperaturane kjem frå den interne kortsensoren og avgrensar gradvis klokkefrekvens, lysstyrke og lading.</string>
     <string name="thermal_details_config_file_title">Konfigurasjonsfil</string>
+    <string name="thermal_details_edit_title">Rediger termisk konfigurasjon</string>
+    <string name="thermal_details_edit_summary">Opne i Xiaomi termisk redigering for å tilpassa temperaturar og grenser</string>
     <string name="thermal_details_unavailable">Termisk konfigurasjonsfil er ikkje tilgjengeleg</string>
     <string name="thermal_details_section_overview">Oversikt</string>
     <string name="thermal_details_behavior_title">Profilåtferd</string>

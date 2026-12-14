@@ -239,6 +239,8 @@
     <string name="thermal_profile_details_cd">%1$s təfərrüatları</string>
     <string name="thermal_details_intro">Aşağıdakı limitlər birbaşa aktiv termal konfiqurasiya faylından oxunur. Temperaturlar daxili lövhə sensoruna aiddir və qızmanı idarə etmək üçün tezliyi, parlaqlığı və şarjı mərhələli şəkildə məhdudlaşdırır.</string>
     <string name="thermal_details_config_file_title">Konfiqurasiya faylı</string>
+    <string name="thermal_details_edit_title">Termal konfiqurasiyanı redaktə et</string>
+    <string name="thermal_details_edit_summary">Temperatur və limitləri fərdiləşdirmək üçün Xiaomi Termal Redaktorunda aç</string>
     <string name="thermal_details_unavailable">Termal konfiqurasiya faylı əlçatan deyil</string>
     <string name="thermal_details_section_overview">İcmal</string>
     <string name="thermal_details_behavior_title">Profil davranışı</string>

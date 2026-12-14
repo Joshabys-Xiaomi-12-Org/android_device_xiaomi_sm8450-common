@@ -245,6 +245,8 @@
     <string name="thermal_profile_details_cd">جزئیات %1$s</string>
     <string name="thermal_details_intro">محدودیت‌های زیر مستقیماً از فایل پیکربندی حرارتی فعال خوانده می‌شوند. دماها مربوط به حسگر داخلی برد است و برای کنترل گرما، فرکانس، روشنایی و شارژ را به‌تدریج محدود می‌کند.</string>
     <string name="thermal_details_config_file_title">فایل پیکربندی</string>
+    <string name="thermal_details_edit_title">ویرایش پیکربندی حرارتی</string>
+    <string name="thermal_details_edit_summary">باز کردن در ویرایشگر حرارتی Xiaomi برای سفارشی‌سازی دما و محدودیت‌ها</string>
     <string name="thermal_details_unavailable">فایل پیکربندی حرارتی در دسترس نیست</string>
     <string name="thermal_details_section_overview">نمای کلی</string>
     <string name="thermal_details_behavior_title">رفتار نمایه</string>

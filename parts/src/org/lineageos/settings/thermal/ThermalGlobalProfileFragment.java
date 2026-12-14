@@ -26,6 +26,7 @@ import com.android.settingslib.widget.SelectorWithWidgetPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.settings.R;
+import org.lineageos.settings.thermaleditor.MiThermalCrypt;
 
 public class ThermalGlobalProfileFragment extends SettingsBasePreferenceFragment {
 
@@ -50,7 +51,7 @@ public class ThermalGlobalProfileFragment extends SettingsBasePreferenceFragment
             SelectorWithWidgetPreference pref = new SelectorWithWidgetPreference(context);
             String title = ThermalUtils.getProfileTitleWithCode(context, state);
             pref.setTitle(title);
-            pref.setSummary(ThermalUtils.getProfileDescRes(state));
+            pref.setSummary(buildProfileSummary(context, state));
             pref.setPersistent(false);
             pref.setChecked(state == mCurrentState);
             pref.setOnPreferenceClickListener(p -> {
@@ -72,6 +73,29 @@ public class ThermalGlobalProfileFragment extends SettingsBasePreferenceFragment
         screen.addPreference(footer);
 
         setPreferenceScreen(screen);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        for (int i = 0; i < mOptions.length; i++) {
+            if (mOptions[i] != null) {
+                mOptions[i].setSummary(buildProfileSummary(context, i));
+            }
+        }
+    }
+
+    private static String buildProfileSummary(Context context, int state) {
+        String desc = context.getString(ThermalUtils.getProfileDescRes(state));
+        String confFile = ThermalMapResolver.getInstance().getConfigFileForState(state);
+        if (MiThermalCrypt.isModified(context, confFile)) {
+            return desc + "\n● " + context.getString(R.string.thermal_editor_status_modified);
+        }
+        return desc;
     }
 
     private void selectProfile(int state) {

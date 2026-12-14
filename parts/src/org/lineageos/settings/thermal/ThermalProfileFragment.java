@@ -16,6 +16,7 @@
 
 package org.lineageos.settings.thermal;
 
+import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.View;
@@ -32,6 +33,7 @@ import com.android.settingslib.widget.SelectorWithWidgetPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.settings.R;
+import org.lineageos.settings.thermaleditor.MiThermalCrypt;
 
 public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
 
@@ -70,7 +72,7 @@ public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
                     new SelectorWithWidgetPreference(getContext());
             final String title = ThermalUtils.getProfileTitleWithCode(getContext(), state);
             pref.setTitle(title);
-            pref.setSummary(ThermalUtils.getProfileDescRes(state));
+            pref.setSummary(buildProfileSummary(getContext(), state));
             pref.setPersistent(false);
             pref.setChecked(state == mCurrentState);
             pref.setOnPreferenceClickListener(p -> {
@@ -113,6 +115,23 @@ public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
     public void onResume() {
         super.onResume();
         getActivity().setTitle(mAppLabel);
+        Context context = getContext();
+        if (context != null) {
+            for (int i = 0; i < mOptions.length; i++) {
+                if (mOptions[i] != null) {
+                    mOptions[i].setSummary(buildProfileSummary(context, i));
+                }
+            }
+        }
+    }
+
+    private static String buildProfileSummary(Context context, int state) {
+        String desc = context.getString(ThermalUtils.getProfileDescRes(state));
+        String confFile = ThermalMapResolver.getInstance().getConfigFileForState(state);
+        if (MiThermalCrypt.isModified(context, confFile)) {
+            return desc + "\n● " + context.getString(R.string.thermal_editor_status_modified);
+        }
+        return desc;
     }
 
     private void selectProfile(int state) {

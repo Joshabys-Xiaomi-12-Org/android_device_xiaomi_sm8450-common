@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">%1$s का विवरण</string>
     <string name="thermal_details_intro">नीचे दी गई सीमाएँ सीधे सक्रिय थर्मल कॉन्फ़िगरेशन फ़ाइल से पढ़ी जाती हैं। तापमान आंतरिक बोर्ड सेंसर का है और डिवाइस को ठंडा रखने के लिए क्लॉक, ब्राइटनेस और चार्जिंग को धीरे-धीरे सीमित करता है।</string>
     <string name="thermal_details_config_file_title">कॉन्फ़िगरेशन फ़ाइल</string>
+    <string name="thermal_details_edit_title">थर्मल कॉन्फ़िगरेशन संपादित करें</string>
+    <string name="thermal_details_edit_summary">तापमान और सीमाएँ बदलने के लिए Xiaomi थर्मल एडिटर में खोलें</string>
     <string name="thermal_details_unavailable">थर्मल कॉन्फ़िगरेशन फ़ाइल उपलब्ध नहीं है</string>
     <string name="thermal_details_section_overview">अवलोकन</string>
     <string name="thermal_details_behavior_title">प्रोफ़ाइल व्यवहार</string>

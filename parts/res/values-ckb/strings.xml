@@ -235,6 +235,8 @@
     <string name="thermal_profile_details_cd">وردەکارییەکانی %1$s</string>
     <string name="thermal_details_intro">سنوورەکانی خوارەوە ڕاستەوخۆ لە فایلی گەرمی چالاک دەخوێنرێنەوە. پلەکان پەیوەندیان بە هەستەوەری ناوخۆیی بۆردەوە هەیە و پلە بە پلە خێرایی، ڕووناکی و بارگاویکردن کەم دەکەنەوە.</string>
     <string name="thermal_details_config_file_title">فایلی ڕێکخستن</string>
+    <string name="thermal_details_edit_title">دەستکاریکردنی ڕێکخستنی گەرمی</string>
+    <string name="thermal_details_edit_summary">کردنەوە لە دەستکاریکەری گەرمی Xiaomi بۆ گۆڕینی پلەکان و سنوورەکان</string>
     <string name="thermal_details_unavailable">فایلی ڕێکخستنی گەرمی بەردەست نییە</string>
     <string name="thermal_details_section_overview">پوختە</string>
     <string name="thermal_details_behavior_title">هەڵسوکەوتی پڕۆفایل</string>

@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">Detail untuk %1$s</string>
     <string name="thermal_details_intro">Batas di bawah ini dibaca langsung dari berkas konfigurasi termal aktif. Suhu mengacu pada sensor papan internal dan secara bertahap membatasi clock, kecerahan, serta pengisian daya agar perangkat tetap dingin.</string>
     <string name="thermal_details_config_file_title">Berkas konfigurasi</string>
+    <string name="thermal_details_edit_title">Edit konfigurasi termal</string>
+    <string name="thermal_details_edit_summary">Buka di Editor Termal Xiaomi untuk menyesuaikan suhu dan batas</string>
     <string name="thermal_details_unavailable">Berkas konfigurasi termal tidak tersedia</string>
     <string name="thermal_details_section_overview">Ringkasan</string>
     <string name="thermal_details_behavior_title">Perilaku profil</string>

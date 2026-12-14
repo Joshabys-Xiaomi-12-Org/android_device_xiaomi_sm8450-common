@@ -245,6 +245,8 @@
     <string name="thermal_profile_details_cd">Detalls de %1$s</string>
     <string name="thermal_details_intro">Els límits següents es llegeixen directament del fitxer tèrmic actiu. Les temperatures corresponen al sensor intern de la placa i redueixen progressivament freqüències, brillantor i càrrega.</string>
     <string name="thermal_details_config_file_title">Fitxer de configuració</string>
+    <string name="thermal_details_edit_title">Edita la configuració tèrmica</string>
+    <string name="thermal_details_edit_summary">Obre a l\'Editor tèrmic Xiaomi per personalitzar temperatures i límits</string>
     <string name="thermal_details_unavailable">Fitxer de configuració tèrmica no disponible</string>
     <string name="thermal_details_section_overview">Resum</string>
     <string name="thermal_details_behavior_title">Comportament del perfil</string>

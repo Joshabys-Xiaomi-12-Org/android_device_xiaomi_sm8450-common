@@ -221,6 +221,8 @@
     <string name="thermal_profile_details_cd">Details for %1$s</string>
     <string name="thermal_details_intro">Limits below are read directly from the active thermal configuration. Temperatures refer to the internal board sensor and progressively cap clocks, brightness, and charging to keep the device cool.</string>
     <string name="thermal_details_config_file_title">Configuration file</string>
+    <string name="thermal_details_edit_title">Edit thermal configuration</string>
+    <string name="thermal_details_edit_summary">Open in Xiaomi Thermal Editor to customize temperatures and limits</string>
     <string name="thermal_details_unavailable">Thermal configuration file unavailable</string>
     <string name="thermal_details_section_overview">Overview</string>
     <string name="thermal_details_behavior_title">Profile behaviour</string>

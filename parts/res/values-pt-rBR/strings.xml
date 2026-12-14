@@ -259,6 +259,8 @@
     <string name="thermal_profile_details_cd">Detalhes de %1$s</string>
     <string name="thermal_details_intro">Os limites abaixo são lidos diretamente do arquivo térmico ativo. As temperaturas são medidas pelo sensor interno da placa e reduzem gradualmente clocks, brilho e carregamento para controlar o aquecimento.</string>
     <string name="thermal_details_config_file_title">Arquivo de configuração</string>
+    <string name="thermal_details_edit_title">Editar configuração térmica</string>
+    <string name="thermal_details_edit_summary">Abrir no Editor térmico Xiaomi para personalizar temperaturas e limites</string>
     <string name="thermal_details_unavailable">Arquivo de configuração térmica indisponível</string>
     <string name="thermal_details_section_overview">Resumo</string>
     <string name="thermal_details_behavior_title">Comportamento do perfil</string>

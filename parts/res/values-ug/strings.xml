@@ -235,6 +235,8 @@
     <string name="thermal_profile_details_cd">%1$s تەپسىلاتى</string>
     <string name="thermal_details_intro">تۆۋەندىكى چەكلىمىلەر ئاكتىپ ئىسسىقلىق تەڭشەك ھۆججىتىدىن بىۋاسىتە ئوقۇلىدۇ. تېمپېراتۇرا ئىچكى تاختا سېنزورىنى كۆرسىتىدۇ ھەمدە قىزىپ كېتىشنىڭ ئالدىنى ئېلىش ئۈچۈن چاستوتا، يورۇقلۇق ۋە توك قاچىلاشنى تەدرىجىي چەكلەيدۇ.</string>
     <string name="thermal_details_config_file_title">تەڭشەك ھۆججىتى</string>
+    <string name="thermal_details_edit_title">ئىسسىقلىق تەڭشىكىنى تەھرىرلەش</string>
+    <string name="thermal_details_edit_summary">تېمپېراتۇرا ۋە چەكلىمىلەرنى تەڭشەش ئۈچۈن Xiaomi ئىسسىقلىق تەھرىرلىگۈچتە ئېچىش</string>
     <string name="thermal_details_unavailable">ئىسسىقلىق تەڭشەك ھۆججىتى يوق</string>
     <string name="thermal_details_section_overview">ئومۇمىي ئەھۋال</string>
     <string name="thermal_details_behavior_title">پىروفىل ھەرىكىتى</string>

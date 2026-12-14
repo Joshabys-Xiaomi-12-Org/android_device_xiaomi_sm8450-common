@@ -239,6 +239,8 @@
     <string name="thermal_profile_details_cd">Podrobnosti za %1$s</string>
     <string name="thermal_details_intro">Spodnje omejitve se berejo neposredno iz aktivne termične nastavitve. Temperature veljajo za notranji senzor plošče in postopoma omejujejo takte, svetlost in polnjenje.</string>
     <string name="thermal_details_config_file_title">Konfiguracijska datoteka</string>
+    <string name="thermal_details_edit_title">Uredi termično konfiguracijo</string>
+    <string name="thermal_details_edit_summary">Odpri v Xiaomi termičnem urejevalniku za prilagoditev temperatur in omejitev</string>
     <string name="thermal_details_unavailable">Datoteka termične konfiguracije ni na voljo</string>
     <string name="thermal_details_section_overview">Pregled</string>
     <string name="thermal_details_behavior_title">Delovanje profila</string>

@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">Details zu %1$s</string>
     <string name="thermal_details_intro">Die folgenden Grenzwerte werden direkt aus der aktiven Thermalkonfiguration gelesen. Die Temperaturen stammen vom internen Platinensensor und begrenzen schrittweise Taktraten, Helligkeit und Ladeleistung gegen Überhitzung.</string>
     <string name="thermal_details_config_file_title">Konfigurationsdatei</string>
+    <string name="thermal_details_edit_title">Thermalkonfiguration bearbeiten</string>
+    <string name="thermal_details_edit_summary">Im Xiaomi-Thermal-Editor öffnen, um Temperaturen und Grenzwerte anzupassen</string>
     <string name="thermal_details_unavailable">Thermalkonfigurationsdatei nicht verfügbar</string>
     <string name="thermal_details_section_overview">Übersicht</string>
     <string name="thermal_details_behavior_title">Profilverhalten</string>

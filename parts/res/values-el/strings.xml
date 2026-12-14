@@ -245,6 +245,8 @@
     <string name="thermal_profile_details_cd">Λεπτομέρειες για %1$s</string>
     <string name="thermal_details_intro">Τα παρακάτω όρια διαβάζονται απευθείας από το ενεργό θερμικό αρχείο ρυθμίσεων. Οι θερμοκρασίες αφορούν τον εσωτερικό αισθητήρα πλακέτας και περιορίζουν σταδιακά συχνότητες, φωτεινότητα και φόρτιση.</string>
     <string name="thermal_details_config_file_title">Αρχείο ρυθμίσεων</string>
+    <string name="thermal_details_edit_title">Επεξεργασία θερμικής ρύθμισης</string>
+    <string name="thermal_details_edit_summary">Άνοιγμα στον Επεξεργαστή θερμοκρασίας Xiaomi για προσαρμογή ορίων</string>
     <string name="thermal_details_unavailable">Το αρχείο θερμικής ρύθμισης δεν είναι διαθέσιμο</string>
     <string name="thermal_details_section_overview">Επισκόπηση</string>
     <string name="thermal_details_behavior_title">Συμπεριφορά προφίλ</string>

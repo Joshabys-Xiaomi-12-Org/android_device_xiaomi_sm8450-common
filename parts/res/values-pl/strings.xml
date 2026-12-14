@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">Szczegóły: %1$s</string>
     <string name="thermal_details_intro">Poniższe limity są odczytywane bezpośrednio z aktywnego pliku termicznego. Temperatury pochodzą z wewnętrznego czujnika płyty i stopniowo ograniczają taktowanie, jasność oraz ładowanie, aby zapobiec przegrzaniu.</string>
     <string name="thermal_details_config_file_title">Plik konfiguracyjny</string>
+    <string name="thermal_details_edit_title">Edytuj konfigurację termiczną</string>
+    <string name="thermal_details_edit_summary">Otwórz w Edytorze termicznym Xiaomi, aby dostosować temperatury i limity</string>
     <string name="thermal_details_unavailable">Plik konfiguracji termicznej jest niedostępny</string>
     <string name="thermal_details_section_overview">Przegląd</string>
     <string name="thermal_details_behavior_title">Zachowanie profilu</string>

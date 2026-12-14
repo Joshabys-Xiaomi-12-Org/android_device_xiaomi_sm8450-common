@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">%1$s 详情</string>
     <string name="thermal_details_intro">以下限制直接读取自当前生效的温控配置文件。温度以主板内部传感器为准，会随升温逐步限制频率、亮度和充电功率以控制发热。</string>
     <string name="thermal_details_config_file_title">配置文件</string>
+    <string name="thermal_details_edit_title">编辑温控配置</string>
+    <string name="thermal_details_edit_summary">在小米温控编辑器中打开以自定义温度和限制</string>
     <string name="thermal_details_unavailable">温控配置文件不可用</string>
     <string name="thermal_details_section_overview">概览</string>
     <string name="thermal_details_behavior_title">温控策略说明</string>

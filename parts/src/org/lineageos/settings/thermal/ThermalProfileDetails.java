@@ -71,6 +71,7 @@ public final class ThermalProfileDetails {
     }
 
     public final String configFile;
+    public final boolean isModified;
     public final String boardSensor;
     public final List<CpuClusterLimit> cpuClusters;
     public final List<GpuStep> gpuSteps;
@@ -87,6 +88,7 @@ public final class ThermalProfileDetails {
 
     public ThermalProfileDetails(
             String configFile,
+            boolean isModified,
             String boardSensor,
             List<CpuClusterLimit> cpuClusters,
             List<GpuStep> gpuSteps,
@@ -101,6 +103,7 @@ public final class ThermalProfileDetails {
             String wirelessChargeEndTemp,
             String modem5gFallbackTemp) {
         this.configFile = configFile;
+        this.isModified = isModified;
         this.boardSensor = boardSensor;
         this.cpuClusters = Collections.unmodifiableList(cpuClusters);
         this.gpuSteps = Collections.unmodifiableList(gpuSteps);

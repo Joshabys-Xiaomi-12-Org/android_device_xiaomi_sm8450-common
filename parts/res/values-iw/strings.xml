@@ -245,6 +245,8 @@
     <string name="thermal_profile_details_cd">פרטים עבור %1$s</string>
     <string name="thermal_details_intro">המגבלות שלהלן נקראות ישירות מקובץ התצורה התרמי הפעיל. הטמפרטורות נמדדות בחיישן הלוח הפנימי ומגבילות בהדרגה תדרים, בהירות וטעינה כדי לשמור על קירור המכשיר.</string>
     <string name="thermal_details_config_file_title">קובץ תצורה</string>
+    <string name="thermal_details_edit_title">ערוך תצורה תרמית</string>
+    <string name="thermal_details_edit_summary">פתח בעורך התרמי של Xiaomi להתאמת טמפרטורות ומגבלות</string>
     <string name="thermal_details_unavailable">קובץ התצורה התרמי אינו זמין</string>
     <string name="thermal_details_section_overview">סקירה כללית</string>
     <string name="thermal_details_behavior_title">התנהגות הפרופיל</string>

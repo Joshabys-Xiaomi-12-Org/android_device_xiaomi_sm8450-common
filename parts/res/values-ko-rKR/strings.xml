@@ -258,6 +258,8 @@
     <string name="thermal_profile_details_cd">%1$s 세부 정보</string>
     <string name="thermal_details_intro">아래 제한 값은 활성 열 설정 파일에서 직접 읽어온 정보입니다. 온도는 내부 보드 센서 기준이며 발열을 제어하기 위해 클럭, 밝기 및 충전 속도를 단계적으로 제한합니다.</string>
     <string name="thermal_details_config_file_title">구성 파일</string>
+    <string name="thermal_details_edit_title">열 설정 편집</string>
+    <string name="thermal_details_edit_summary">Xiaomi 열 편집기에서 열어 온도 및 제한 사용자 지정</string>
     <string name="thermal_details_unavailable">열 설정 파일을 사용할 수 없습니다</string>
     <string name="thermal_details_section_overview">개요</string>
     <string name="thermal_details_behavior_title">프로필 동작</string>
