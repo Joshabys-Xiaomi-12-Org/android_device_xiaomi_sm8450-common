@@ -211,4 +211,7 @@
     
     <!-- The amount to scale fullscreen snapshots for Overview and snapshot starting windows. -->
     <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.8</item>
+
+    <!-- Whether device supports QTI BoostFramework -->
+    <bool name="config_supportsBoostFramework">true</bool>
 </resources>
