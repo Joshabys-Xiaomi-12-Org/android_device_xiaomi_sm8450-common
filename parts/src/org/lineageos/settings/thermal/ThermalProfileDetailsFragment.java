@@ -78,10 +78,14 @@ public class ThermalProfileDetailsFragment extends SettingsBasePreferenceFragmen
                 ? details.configFile
                 : resolver.getConfigFileForState(mState);
 
-        // 1) Overview section (Config file + modified status, Edit action, Profile behavior)
+        // 1) Overview section (Profile behavior, Config file + modified status, Edit action)
         PreferenceCategory overviewCat = new PreferenceCategory(prefContext);
         overviewCat.setTitle(R.string.thermal_details_section_overview);
         screen.addPreference(overviewCat);
+
+        overviewCat.addPreference(createInfoPreference(prefContext,
+                context.getString(R.string.thermal_details_behavior_title),
+                context.getString(ThermalUtils.getProfileDescRes(mState))));
 
         String configSummary;
         if (details == null) {
@@ -118,10 +122,6 @@ public class ThermalProfileDetailsFragment extends SettingsBasePreferenceFragmen
             });
             overviewCat.addPreference(editPref);
         }
-
-        overviewCat.addPreference(createInfoPreference(prefContext,
-                context.getString(R.string.thermal_details_behavior_title),
-                context.getString(ThermalUtils.getProfileDescRes(mState))));
 
         if (details != null) {
             // 2) CPU Limits section
