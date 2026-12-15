@@ -125,14 +125,8 @@ public final class ThermalAutoClassifier {
             return ThermalUtils.STATE_BENCHMARK;
         }
 
-        // 2. Known extreme / heavy games
-        if (matchesAny(pkg, EXTREME_GAME_KEYWORDS)) {
-            return pickAvailable(
-                    ThermalUtils.STATE_EXTREME_GAMING,
-                    ThermalUtils.STATE_HEAVY_GAMING,
-                    ThermalUtils.STATE_GAMING);
-        }
-        if (matchesAny(pkg, HEAVY_GAME_KEYWORDS)) {
+        // 2. Known heavy games
+        if (matchesAny(pkg, EXTREME_GAME_KEYWORDS) || matchesAny(pkg, HEAVY_GAME_KEYWORDS)) {
             return pickAvailable(
                     ThermalUtils.STATE_HEAVY_GAMING,
                     ThermalUtils.STATE_GAMING);

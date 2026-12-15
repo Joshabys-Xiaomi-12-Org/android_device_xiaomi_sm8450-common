@@ -76,7 +76,6 @@ public final class ThermalMapResolver {
 
     // Optional profiles auto-detected from thermal-map.conf (null if unsupported)
     private final String mHeavyGamingCode;
-    private final String mExtremeGamingCode;
     private final String mNavigationCode;
     private final String mVideoCallCode;
     private final String mVideoPlaybackCode;
@@ -92,13 +91,12 @@ public final class ThermalMapResolver {
         mBrowserCode = resolveCode("11", new String[]{"class0", "browser"}, false);
         mCameraCode = resolveCode("12", new String[]{"camera"}, false);
         mDialerCode = resolveCode("8", new String[]{"phone", "incall", "dialer"}, false);
-        mGamingCode = resolveCode("13", new String[]{"tgame", "mgame", "game"}, false);
+        mGamingCode = resolveCode("19", new String[]{"mgame", "tgame", "game"}, false);
         mStreamingCode = resolveCode("14", new String[]{"youtube", "stream"}, false);
-        mPerformanceCode = resolveCode("20", new String[]{"mgame", "nolimits", "per-normal"}, false);
+        mPerformanceCode = resolveCode("13", new String[]{"tgame", "nolimits", "mgame", "per-normal"}, false);
         mBatterySaverCode = resolveCode("3", new String[]{"huanji", "powersave", "lowpower"}, false);
 
-        mHeavyGamingCode = resolveOptional(new String[]{"mgame"}, false);
-        mExtremeGamingCode = resolveOptional(new String[]{"yuanshen"}, false);
+        mHeavyGamingCode = resolveOptional(new String[]{"tgame"}, false);
         mNavigationCode = resolveOptional(new String[]{"navigation"}, false);
         mVideoCallCode = resolveOptional(new String[]{"videochat"}, true);
         mVideoPlaybackCode = resolveOptional(new String[]{"-video.conf"}, false);
@@ -115,7 +113,6 @@ public final class ThermalMapResolver {
                 + " gaming=" + mGamingCode
                 + " streaming=" + mStreamingCode
                 + " heavyGaming=" + mHeavyGamingCode
-                + " extremeGaming=" + mExtremeGamingCode
                 + " navigation=" + mNavigationCode
                 + " videoCall=" + mVideoCallCode
                 + " videoPlayback=" + mVideoPlaybackCode
@@ -592,10 +589,9 @@ public final class ThermalMapResolver {
             case ThermalUtils.STATE_DIALER -> mDialerCode;
             case ThermalUtils.STATE_GAMING -> mGamingCode;
             case ThermalUtils.STATE_STREAMING -> mStreamingCode;
-            case ThermalUtils.STATE_HEAVY_GAMING ->
+            case ThermalUtils.STATE_HEAVY_GAMING,
+                 ThermalUtils.STATE_EXTREME_GAMING ->
                     mHeavyGamingCode != null ? mHeavyGamingCode : mGamingCode;
-            case ThermalUtils.STATE_EXTREME_GAMING ->
-                    mExtremeGamingCode != null ? mExtremeGamingCode : mGamingCode;
             case ThermalUtils.STATE_NAVIGATION ->
                     mNavigationCode != null ? mNavigationCode : mDefaultCode;
             case ThermalUtils.STATE_VIDEO_CALL ->
@@ -623,7 +619,7 @@ public final class ThermalMapResolver {
                  ThermalUtils.STATE_STREAMING -> true;
             case ThermalUtils.STATE_HEAVY_GAMING ->
                     mHeavyGamingCode != null && !mHeavyGamingCode.equals(mGamingCode);
-            case ThermalUtils.STATE_EXTREME_GAMING -> mExtremeGamingCode != null;
+            case ThermalUtils.STATE_EXTREME_GAMING -> false;
             case ThermalUtils.STATE_NAVIGATION -> mNavigationCode != null;
             case ThermalUtils.STATE_VIDEO_CALL -> mVideoCallCode != null;
             case ThermalUtils.STATE_VIDEO_PLAYBACK -> mVideoPlaybackCode != null;
@@ -662,6 +658,9 @@ public final class ThermalMapResolver {
                     continue;
                 }
                 if (!allowVideoChat && conf.contains("videochat")) {
+                    continue;
+                }
+                if (!new File(VENDOR_ETC, entry.getValue()).isFile()) {
                     continue;
                 }
                 if (conf.contains(kw)) {
