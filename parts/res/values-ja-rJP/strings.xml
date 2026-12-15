@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">バッテリーを充電せずにシステムへ直接電力を供給します</string>
     <string name="bypass_charge_unsupported">このカーネルではサポートされていません</string>
     <string name="bypass_charge_footer">充電接続中に有効にすると、バッテリーを充電せず端末へ直接給電します。ゲームや高負荷時の発熱とバッテリー劣化を抑えるのに役立ちます。</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">リバースワイヤレス充電</string>
+    <string name="reverse_charge_summary">他のデバイスへワイヤレスでバッテリーを共有</string>
+    <string name="reverse_charge_switch_summary">Qi 対応デバイスを端末の背面に置いて充電します</string>
+    <string name="reverse_charge_unsupported">このデバイスではサポートされていません</string>
+    <string name="reverse_charge_power_save">バッテリーセーバー中は利用できません</string>
+    <string name="reverse_charge_low_battery">バッテリー残量が少なすぎます（15% 未満）</string>
+    <string name="reverse_charge_footer">イヤホンやスマートフォンなど他の Qi 対応デバイスへ電力を共有します。バッテリーセーバー有効時や残量 15% 未満では利用できません。</string>
 </resources>

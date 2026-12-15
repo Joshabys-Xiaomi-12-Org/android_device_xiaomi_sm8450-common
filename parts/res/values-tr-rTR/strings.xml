@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">Pili şarj etmeden gücü doğrudan sisteme yönlendir</string>
     <string name="bypass_charge_unsupported">Bu çekirdekte desteklenmiyor</string>
     <string name="bypass_charge_footer">Şarj cihazına bağlıyken etkinleştirildiğinde güç pili şarj etmek yerine doğrudan cihaza verilir. Bu, oyun veya yoğun kullanımda ısınmayı ve pil aşınmasını azaltmaya yardımcı olur.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Ters kablosuz şarj</string>
+    <string name="reverse_charge_summary">Pili diğer cihazlarla kablosuz olarak paylaşın</string>
+    <string name="reverse_charge_switch_summary">Şarj etmek için Qi uyumlu bir cihazı telefonun arkasına yerleştirin</string>
+    <string name="reverse_charge_unsupported">Bu cihazda desteklenmiyor</string>
+    <string name="reverse_charge_power_save">Pil Tasarrufu açıkken kullanılamaz</string>
+    <string name="reverse_charge_low_battery">Pil seviyesi çok düşük (%15\'in altında)</string>
+    <string name="reverse_charge_footer">Pilinizdeki gücü kulaklık veya telefon gibi diğer Qi uyumlu cihazlarla paylaşır. Pil Tasarrufu açıkken veya pil %15\'in altındayken kullanılamaz.</string>
 </resources>

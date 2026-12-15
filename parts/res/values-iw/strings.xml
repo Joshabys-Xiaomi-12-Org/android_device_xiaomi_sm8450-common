@@ -287,4 +287,13 @@
     <string name="bypass_charge_switch_summary">העבר חשמל ישירות למערכת מבלי לטעון את הסוללה</string>
     <string name="bypass_charge_unsupported">לא נתמך בליבה זו</string>
     <string name="bypass_charge_footer">כאשר מופעל בזמן חיבור למטען, החשמל מוזרם ישירות למכשיר במקום לטעון את הסוללה. הדבר מפחית חום ובלאי סוללה בזמן משחק או שימוש כבד.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">טעינה אלחוטית הפוכה</string>
+    <string name="reverse_charge_summary">שתף סוללה באופן אלחוטי עם מכשירים אחרים</string>
+    <string name="reverse_charge_switch_summary">הנח מכשיר תומך Qi על גב הטלפון כדי לטעון אותו</string>
+    <string name="reverse_charge_unsupported">לא נתמך במכשיר זה</string>
+    <string name="reverse_charge_power_save">לא זמין כאשר חיסכון בסוללה פעיל</string>
+    <string name="reverse_charge_low_battery">רמת הסוללה נמוכה מדי (מתחת ל-15%)</string>
+    <string name="reverse_charge_footer">משתף כוח מהסוללה עם מכשירים תומכי Qi אחרים. לא זמין כאשר חיסכון בסוללה פעיל או מתחת ל-15%.</string>
 </resources>

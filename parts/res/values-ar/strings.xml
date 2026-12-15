@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">توجيه الطاقة مباشرة إلى النظام دون شحن البطارية</string>
     <string name="bypass_charge_unsupported">غير مدعوم في هذه النواة</string>
     <string name="bypass_charge_footer">عند التفعيل أثناء التوصيل بالشاحن، يتم تزويد الجهاز بالطاقة مباشرة بدلاً من شحن البطارية، مما يقلل الحرارة وتآكل البطارية أثناء الألعاب أو الاستخدام المكثف.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">الشحن اللاسلكي العكسي</string>
+    <string name="reverse_charge_summary">مشاركة البطارية لاسلكيًا مع أجهزة أخرى</string>
+    <string name="reverse_charge_switch_summary">ضع جهازًا متوافقًا مع Qi على ظهر الهاتف لشحنه</string>
+    <string name="reverse_charge_unsupported">غير مدعوم على هذا الجهاز</string>
+    <string name="reverse_charge_power_save">غير متاح أثناء تفعيل موفر البطارية</string>
+    <string name="reverse_charge_low_battery">مستوى البطارية منخفض جدًا (أقل من 15%)</string>
+    <string name="reverse_charge_footer">يشارك طاقة البطارية مع أجهزة أخرى متوافقة مع Qi مثل السماعات أو الهواتف. غير متاح عند تفعيل موفر البطارية أو انخفاض البطارية عن 15%.</string>
 </resources>

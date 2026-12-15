@@ -287,4 +287,13 @@
     <string name="bypass_charge_switch_summary">Envia l\'energia directament al sistema sense carregar la bateria</string>
     <string name="bypass_charge_unsupported">No compatible amb aquest nucli</string>
     <string name="bypass_charge_footer">Quan està activat amb el carregador connectat, l\'energia arriba directament al dispositiu en lloc de carregar la bateria. Això redueix la calor i el desgast de la bateria jugant o amb ús intensiu.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Càrrega sense fil inversa</string>
+    <string name="reverse_charge_summary">Comparteix bateria sense fil amb altres dispositius</string>
+    <string name="reverse_charge_switch_summary">Col·loca un dispositiu compatible amb Qi al darrere del telèfon per carregar-lo</string>
+    <string name="reverse_charge_unsupported">No compatible amb aquest dispositiu</string>
+    <string name="reverse_charge_power_save">No disponible amb l\'estalvi de bateria activat</string>
+    <string name="reverse_charge_low_battery">Nivell de bateria massa baix (per sota del 15%)</string>
+    <string name="reverse_charge_footer">Comparteix energia de la bateria amb altres dispositius compatibles amb Qi. No està disponible amb l\'estalvi de bateria activat o per sota del 15%.</string>
 </resources>

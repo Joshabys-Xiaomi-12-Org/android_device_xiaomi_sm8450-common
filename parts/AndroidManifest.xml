@@ -325,6 +325,43 @@
                 android:value="true" />
         </service>
 
+        <!-- Reverse Wireless Charging -->
+        <activity
+            android:name=".charge.ReverseChargeActivity"
+            android:label="@string/reverse_charge_title"
+            android:theme="@style/Theme.Parts.Expressive"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.battery" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="106" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/reverse_charge_summary" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.lineageos.settings.summary/reverseChargeSummary" />
+        </activity>
+
+        <service
+            android:name=".charge.ReverseChargeTileService"
+            android:label="@string/reverse_charge_title"
+            android:icon="@drawable/ic_reverse_charge_tile"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
         <!-- Xiaomi Thermal Config Editor -->
         <activity
             android:name=".thermaleditor.ThermalEditorActivity"

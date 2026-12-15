@@ -287,4 +287,13 @@
     <string name="bypass_charge_switch_summary">Direcționează energia direct către sistem fără a încărca bateria</string>
     <string name="bypass_charge_unsupported">Neacceptat de acest kernel</string>
     <string name="bypass_charge_footer">Când este activat cu încărcătorul conectat, energia alimentează direct dispozitivul în loc să încarce bateria. Aceasta reduce încălzirea și uzura bateriei în jocuri sau utilizare intensă.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Încărcare wireless inversă</string>
+    <string name="reverse_charge_summary">Partajează bateria wireless cu alte dispozitive</string>
+    <string name="reverse_charge_switch_summary">Așază un dispozitiv compatibil Qi pe spatele telefonului pentru a-l încărca</string>
+    <string name="reverse_charge_unsupported">Neacceptat pe acest dispozitiv</string>
+    <string name="reverse_charge_power_save">Indisponibil când Economisirea bateriei este activă</string>
+    <string name="reverse_charge_low_battery">Nivel baterie prea scăzut (sub 15%)</string>
+    <string name="reverse_charge_footer">Partajează energia bateriei cu alte dispozitive compatibile Qi. Indisponibil când Economisirea bateriei este activă sau sub 15%.</string>
 </resources>

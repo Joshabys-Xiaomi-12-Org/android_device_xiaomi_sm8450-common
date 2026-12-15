@@ -287,4 +287,13 @@
     <string name="bypass_charge_switch_summary">ارسال مستقیم انرژی به سیستم بدون شارژ کردن باتری</string>
     <string name="bypass_charge_unsupported">در این کرنل پشتیبانی نمی‌شود</string>
     <string name="bypass_charge_footer">در صورت فعال بودن هنگام اتصال به شارژر، برق به‌جای شارژ باتری مستقیماً به دستگاه می‌رسد. این کار گرما و استهلاک باتری را هنگام بازی یا استفاده سنگین کاهش می‌دهد.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">شارژ بی‌سیم معکوس</string>
+    <string name="reverse_charge_summary">اشتراک‌گذاری بی‌سیم باتری با دستگاه‌های دیگر</string>
+    <string name="reverse_charge_switch_summary">دستگاه سازگار با Qi را پشت گوشی قرار دهید تا شارژ شود</string>
+    <string name="reverse_charge_unsupported">در این دستگاه پشتیبانی نمی‌شود</string>
+    <string name="reverse_charge_power_save">در حالت ذخیره باتری در دسترس نیست</string>
+    <string name="reverse_charge_low_battery">سطح باتری بسیار پایین است (زیر 15%)</string>
+    <string name="reverse_charge_footer">انرژی باتری شما را با دستگاه‌های سازگار با Qi مانند هدفون یا گوشی به اشتراک می‌گذارد. هنگام فعال بودن ذخیره باتری یا زیر 15% در دسترس نیست.</string>
 </resources>

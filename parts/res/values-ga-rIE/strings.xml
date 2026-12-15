@@ -277,4 +277,13 @@
     <string name="bypass_charge_switch_summary">Seol cumhacht go díreach chuig an gcóras gan an ceallraí a mhuirearú</string>
     <string name="bypass_charge_unsupported">Ní thacaítear leis sa eithne seo</string>
     <string name="bypass_charge_footer">Nuair atá sé cumasaithe agus plugáilte isteach, soláthraítear cumhacht go díreach don ghléas in ionad an ceallraí a mhuirearú, rud a laghdaíonn teas agus caitheamh ceallraí.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Muirearú gan sreang droim ar ais</string>
+    <string name="reverse_charge_summary">Roinn ceallraí gan sreang le gléasanna eile</string>
+    <string name="reverse_charge_switch_summary">Cuir gléas comhoiriúnach le Qi ar chúl an fhóin chun é a mhuirearú</string>
+    <string name="reverse_charge_unsupported">Ní thacaítear leis ar an ngléas seo</string>
+    <string name="reverse_charge_power_save">Níl ar fáil le Coigilteoir Ceallraí air</string>
+    <string name="reverse_charge_low_battery">Leibhéal ceallraí ró-íseal (faoi bhun 15%)</string>
+    <string name="reverse_charge_footer">Roinneann cumhacht ó do cheallraí le gléasanna eile atá comhoiriúnach le Qi. Níl ar fáil le Coigilteoir Ceallraí air nó faoi bhun 15%.</string>
 </resources>

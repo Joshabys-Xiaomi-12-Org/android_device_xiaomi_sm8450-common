@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">Fournir l\'énergie directement au système sans charger la batterie</string>
     <string name="bypass_charge_unsupported">Non pris en charge par ce noyau</string>
     <string name="bypass_charge_footer">Une fois activé sur secteur, l\'énergie alimente directement l\'appareil au lieu de charger la batterie. Cela réduit la chauffe et l\'usure de la batterie pendant les jeux ou un usage intensif.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Charge sans fil inversée</string>
+    <string name="reverse_charge_summary">Partager la batterie sans fil avec d\'autres appareils</string>
+    <string name="reverse_charge_switch_summary">Placez un appareil compatible Qi au dos du téléphone pour le charger</string>
+    <string name="reverse_charge_unsupported">Non pris en charge sur cet appareil</string>
+    <string name="reverse_charge_power_save">Indisponible lorsque l\'économiseur de batterie est activé</string>
+    <string name="reverse_charge_low_battery">Niveau de batterie trop faible (moins de 15 %)</string>
+    <string name="reverse_charge_footer">Partage l\'énergie de votre batterie avec d\'autres appareils compatibles Qi. Indisponible lorsque l\'économiseur de batterie est actif ou sous 15 %.</string>
 </resources>

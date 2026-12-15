@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">Kieruj zasilanie bezpośrednio do systemu bez ładowania baterii</string>
     <string name="bypass_charge_unsupported">Nieobsługiwane przez to jądro</string>
     <string name="bypass_charge_footer">Po włączeniu z podłączoną ładowarką energia trafia bezpośrednio do urządzenia zamiast ładować baterię. Pomaga to zmniejszyć nagrzewanie i zużycie baterii podczas grania.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Bezprzewodowe ładowanie zwrotne</string>
+    <string name="reverse_charge_summary">Udostępniaj energię bezprzewodowo innym urządzeniom</string>
+    <string name="reverse_charge_switch_summary">Połóż urządzenie zgodne ze standardem Qi z tyłu telefonu, aby je naładować</string>
+    <string name="reverse_charge_unsupported">Nieobsługiwane na tym urządzeniu</string>
+    <string name="reverse_charge_power_save">Niedostępne przy włączonym oszczędzaniu baterii</string>
+    <string name="reverse_charge_low_battery">Zbyt niski poziom baterii (poniżej 15%)</string>
+    <string name="reverse_charge_footer">Udostępnia energię baterii innym urządzeniom zgodnym z Qi. Niedostępne przy włączonym oszczędzaniu baterii lub poniżej 15%.</string>
 </resources>

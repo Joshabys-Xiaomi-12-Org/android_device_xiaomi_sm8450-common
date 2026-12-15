@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">बैटरी चार्ज किए बिना सीधे सिस्टम को पावर भेजें</string>
     <string name="bypass_charge_unsupported">इस कर्नेल पर समर्थित नहीं है</string>
     <string name="bypass_charge_footer">प्लग-इन रहने पर इसे सक्षम करने से बैटरी चार्ज करने के बजाय सीधे डिवाइस को पावर मिलती है। इससे गेमिंग या भारी उपयोग के दौरान गर्मी और बैटरी घिसाव कम होता है।</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">रिवर्स वायरलेस चार्जिंग</string>
+    <string name="reverse_charge_summary">अन्य डिवाइस के साथ वायरलेस बैटरी साझा करें</string>
+    <string name="reverse_charge_switch_summary">चार्ज करने के लिए Qi-संगत डिवाइस को फ़ोन के पीछे रखें</string>
+    <string name="reverse_charge_unsupported">इस डिवाइस पर समर्थित नहीं है</string>
+    <string name="reverse_charge_power_save">बैटरी सेवर चालू होने पर अनुपलब्ध</string>
+    <string name="reverse_charge_low_battery">बैटरी स्तर बहुत कम है (15% से कम)</string>
+    <string name="reverse_charge_footer">आपकी बैटरी की ऊर्जा को अन्य Qi-संगत डिवाइस के साथ साझा करता है। बैटरी सेवर चालू होने या बैटरी 15% से कम होने पर अनुपलब्ध।</string>
 </resources>

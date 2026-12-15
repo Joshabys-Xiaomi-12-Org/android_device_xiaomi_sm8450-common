@@ -277,4 +277,13 @@
     <string name="bypass_charge_switch_summary">ناردنی وزە ڕاستەوخۆ بۆ سیستەم بەبێ بارگاویکردنی پاتری</string>
     <string name="bypass_charge_unsupported">لەسەر ئەم ناوکە پشتگیری ناکرێت</string>
     <string name="bypass_charge_footer">کاتێک چالاکە و بارگاویکەر پەیوەستە، وزە ڕاستەوخۆ دەدرێتە ئامێرەکە لەجیاتی بارگاویکردنی پاتری. ئەمە گەرمی و داخورانی پاتری کەم دەکاتەوە لە کاتی یاریکردن.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">بارگاویکردنی بێ‌تەلی پێچەوانە</string>
+    <string name="reverse_charge_summary">هاوبەشکردنی پاتری بەبێ تەل لەگەڵ ئامێرەکانی تر</string>
+    <string name="reverse_charge_switch_summary">ئامێرێکی گونجاو لەگەڵ Qi بخەرە سەر پشتی مۆبایلەکە بۆ بارگاویکردن</string>
+    <string name="reverse_charge_unsupported">لەسەر ئەم ئامێرە پشتگیری ناکرێت</string>
+    <string name="reverse_charge_power_save">بەردەست نییە کاتێک پارێزەری پاتری چالاکە</string>
+    <string name="reverse_charge_low_battery">ئاستی پاتری زۆر نزمە (لە خوار 15%)</string>
+    <string name="reverse_charge_footer">وزەی پاترییەکەت لەگەڵ ئامێرە گونجاوەکانی Qi هاوبەش دەکات. کاتێک پارێزەری پاتری چالاکە یان پاتری لە خوار 15% بێت بەردەست نییە.</string>
 </resources>

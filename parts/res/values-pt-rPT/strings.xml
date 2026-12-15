@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">Fornece energia diretamente ao sistema sem carregar a bateria</string>
     <string name="bypass_charge_unsupported">Não suportado neste kernel</string>
     <string name="bypass_charge_footer">Quando ativado com o carregador ligado, a energia é fornecida diretamente ao dispositivo em vez de carregar a bateria. Isto ajuda a reduzir o aquecimento e o desgaste da bateria durante jogos ou utilização intensa.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Carregamento sem fios inverso</string>
+    <string name="reverse_charge_summary">Partilhe bateria sem fios com outros dispositivos</string>
+    <string name="reverse_charge_switch_summary">Coloque um dispositivo compatível com Qi na traseira do telemóvel para o carregar</string>
+    <string name="reverse_charge_unsupported">Não suportado neste dispositivo</string>
+    <string name="reverse_charge_power_save">Indisponível com a Poupança de bateria ativa</string>
+    <string name="reverse_charge_low_battery">Bateria demasiado fraca (abaixo de 15%)</string>
+    <string name="reverse_charge_footer">Partilha energia da sua bateria com outros dispositivos compatíveis com Qi, como auriculares ou telemóveis. Indisponível com a Poupança de bateria ativa ou abaixo de 15%.</string>
 </resources>

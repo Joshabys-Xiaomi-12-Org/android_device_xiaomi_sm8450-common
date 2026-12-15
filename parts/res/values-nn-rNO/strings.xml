@@ -281,4 +281,13 @@
     <string name="bypass_charge_switch_summary">Send straum direkte til systemet utan å lada batteriet</string>
     <string name="bypass_charge_unsupported">Ikkje støtta på denne kjernen</string>
     <string name="bypass_charge_footer">Når på medan ladaren er kopla til, får eininga straum direkte i staden for å lada batteriet. Dette reduserer varme og batterislitasje under speling eller tung bruk.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Omvend trådlaus lading</string>
+    <string name="reverse_charge_summary">Del batteri trådlaust med andre einingar</string>
+    <string name="reverse_charge_switch_summary">Legg ei Qi-kompatibel eining på baksida av telefonen for å lada ho</string>
+    <string name="reverse_charge_unsupported">Ikkje støtta på denne eininga</string>
+    <string name="reverse_charge_power_save">Ikkje tilgjengeleg med batterisparar på</string>
+    <string name="reverse_charge_low_battery">Batterinivået er for lågt (under 15 %)</string>
+    <string name="reverse_charge_footer">Deler straum frå batteriet med andre Qi-kompatible einingar. Ikkje tilgjengeleg når batterisparar er på eller under 15 %.</string>
 </resources>

@@ -281,4 +281,13 @@
     <string name="bypass_charge_switch_summary">Usmeri napajanje neposredno v sistem brez polnjenja baterije</string>
     <string name="bypass_charge_unsupported">Ni podprto v tem jedru</string>
     <string name="bypass_charge_footer">Ko je omogočeno med priklopom na polnilnik, se naprava napaja neposredno namesto polnjenja baterije. To zmanjša segrevanje in obrabo baterije med igranjem.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Obratno brezžično polnjenje</string>
+    <string name="reverse_charge_summary">Brezžično deli baterijo z drugimi napravami</string>
+    <string name="reverse_charge_switch_summary">Položite napravo s podporo Qi na hrbtno stran telefona za polnjenje</string>
+    <string name="reverse_charge_unsupported">Ni podprto v tej napravi</string>
+    <string name="reverse_charge_power_save">Ni na voljo med varčevanjem z baterijo</string>
+    <string name="reverse_charge_low_battery">Baterija je prenizka (pod 15 %)</string>
+    <string name="reverse_charge_footer">Deli energijo baterije z drugimi napravami Qi. Ni na voljo, ko je vklopljeno varčevanje z baterijo ali pod 15 %.</string>
 </resources>

@@ -287,4 +287,13 @@
     <string name="bypass_charge_switch_summary">Energia közvetlen vezetése a rendszerhez az akkumulátor töltése nélkül</string>
     <string name="bypass_charge_unsupported">Nem támogatott ebben a kernelben</string>
     <string name="bypass_charge_footer">Bekapcsolva, töltőre csatlakoztatva a készülék az akkumulátor töltése helyett közvetlenül kap áramot. Ez csökkenti a melegedést és az akkumulátor kopását játék közben.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Fordított vezeték nélküli töltés</string>
+    <string name="reverse_charge_summary">Akkumulátor megosztása vezeték nélkül más eszközökkel</string>
+    <string name="reverse_charge_switch_summary">Helyezz egy Qi-kompatibilis eszközt a telefon hátlapjára a töltéshez</string>
+    <string name="reverse_charge_unsupported">Nem támogatott ezen az eszközön</string>
+    <string name="reverse_charge_power_save">Akkumulátorkímélő módban nem érhető el</string>
+    <string name="reverse_charge_low_battery">Túl alacsony akkumulátorszint (15% alatt)</string>
+    <string name="reverse_charge_footer">Megosztja az akkumulátor energiáját más Qi-kompatibilis eszközökkel. Akkumulátorkímélő módban vagy 15% alatt nem használható.</string>
 </resources>

@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">绕过电池直接向系统供电</string>
     <string name="bypass_charge_unsupported">当前内核不支持</string>
     <string name="bypass_charge_footer">连接充电器并启用后，电源将直接为设备供电而非为电池充电，有助于在游戏或高负载场景下减少发热和电池损耗。</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">无线反向充电</string>
+    <string name="reverse_charge_summary">向其他设备无线共享电量</string>
+    <string name="reverse_charge_switch_summary">将支持 Qi 协议的设备放在手机背面即可充电</string>
+    <string name="reverse_charge_unsupported">此设备不支持</string>
+    <string name="reverse_charge_power_save">省电模式下不可用</string>
+    <string name="reverse_charge_low_battery">电量过低（低于 15%）</string>
+    <string name="reverse_charge_footer">向耳机或手机等其他支持 Qi 协议的设备共享电量。开启省电模式或电量低于 15% 时不可用。</string>
 </resources>

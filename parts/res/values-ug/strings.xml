@@ -277,4 +277,13 @@
     <string name="bypass_charge_switch_summary">باتارېيەگە توك قاچىلىماي بىۋاسىتە سىستېمىغا توك يوللاش</string>
     <string name="bypass_charge_unsupported">بۇ يادرودا قوللىمايدۇ</string>
     <string name="bypass_charge_footer">توك قاچىلىغۇچ ئۇلانغاندا قوزغىتىلسا، باتارېيەگە توك قاچىلاش ئورنىغا ئۈسكۈنىگە بىۋاسىتە توك بېرىدۇ. بۇ ئويۇن ئوينىغاندا قىزىش ۋە باتارېيە ئۇپرىشىنى ئازايتىدۇ.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">تەتۈر سىمسىز توك قاچىلاش</string>
+    <string name="reverse_charge_summary">باتارېيەنى باشقا ئۈسكۈنىلەر بىلەن سىمسىز ھەمبەھىرلەش</string>
+    <string name="reverse_charge_switch_summary">توك قاچىلاش ئۈچۈن Qi ماس كېلىدىغان ئۈسكۈنىنى تېلېفوننىڭ ئارقىسىغا قويۇڭ</string>
+    <string name="reverse_charge_unsupported">بۇ ئۈسكۈنىدە قوللىمايدۇ</string>
+    <string name="reverse_charge_power_save">توك تېجەش ھالىتى ئوچۇق چاغدا ئىشلەتكىلى بولمايدۇ</string>
+    <string name="reverse_charge_low_battery">باتارېيە سەۋىيەسى بەك تۆۋەن (15% تىن تۆۋەن)</string>
+    <string name="reverse_charge_footer">باتارېيە توكىنى باشقا Qi ماس كېلىدىغان ئۈسكۈنىلەر بىلەن ھەمبەھىرلەيدۇ. توك تېجەش ئوچۇق ياكى باتارېيە 15% تىن تۆۋەن چاغدا ئىشلەتكىلى بولمايدۇ.</string>
 </resources>

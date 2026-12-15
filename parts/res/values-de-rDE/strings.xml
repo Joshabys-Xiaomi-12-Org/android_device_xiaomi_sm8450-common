@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">Strom direkt ans System leiten, ohne den Akku zu laden</string>
     <string name="bypass_charge_unsupported">Von diesem Kernel nicht unterstützt</string>
     <string name="bypass_charge_footer">Wenn aktiviert und angeschlossen, wird das Gerät direkt mit Strom versorgt, statt den Akku zu laden. Das reduziert Wärmeentwicklung und Akkuverschleiß beim Spielen oder intensiver Nutzung.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Umgekehrtes kabelloses Laden</string>
+    <string name="reverse_charge_summary">Akku kabellos mit anderen Geräten teilen</string>
+    <string name="reverse_charge_switch_summary">Lege ein Qi-kompatibles Gerät auf die Rückseite, um es zu laden</string>
+    <string name="reverse_charge_unsupported">Auf diesem Gerät nicht unterstützt</string>
+    <string name="reverse_charge_power_save">Bei aktiviertem Energiesparmodus nicht verfügbar</string>
+    <string name="reverse_charge_low_battery">Akkustand zu niedrig (unter 15 %)</string>
+    <string name="reverse_charge_footer">Teilt Akkuleistung mit anderen Qi-kompatiblen Geräten wie Kopfhörern oder Smartphones. Nicht verfügbar im Energiesparmodus oder unter 15 % Akku.</string>
 </resources>

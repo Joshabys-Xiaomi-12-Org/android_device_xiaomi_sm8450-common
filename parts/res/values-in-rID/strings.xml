@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">Salurkan daya langsung ke sistem tanpa mengisi baterai</string>
     <string name="bypass_charge_unsupported">Tidak didukung pada kernel ini</string>
     <string name="bypass_charge_footer">Saat diaktifkan sambil terhubung ke pengisi daya, daya dialirkan langsung ke perangkat alih-alih mengisi baterai. Ini membantu mengurangi panas dan keausan baterai saat bermain game.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Pengisian daya nirkabel terbalik</string>
+    <string name="reverse_charge_summary">Bagikan baterai secara nirkabel ke perangkat lain</string>
+    <string name="reverse_charge_switch_summary">Letakkan perangkat yang kompatibel dengan Qi di bagian belakang ponsel untuk mengisi daya</string>
+    <string name="reverse_charge_unsupported">Tidak didukung pada perangkat ini</string>
+    <string name="reverse_charge_power_save">Tidak tersedia saat Penghemat Baterai aktif</string>
+    <string name="reverse_charge_low_battery">Daya baterai terlalu rendah (di bawah 15%)</string>
+    <string name="reverse_charge_footer">Membagikan daya baterai ke perangkat lain yang kompatibel dengan Qi. Tidak tersedia saat Penghemat Baterai aktif atau baterai di bawah 15%.</string>
 </resources>

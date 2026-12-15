@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">Truyền điện trực tiếp vào hệ thống mà không sạc pin</string>
     <string name="bypass_charge_unsupported">Không được hỗ trợ trên nhân này</string>
     <string name="bypass_charge_footer">Khi bật lúc đang cắm sạc, nguồn điện được cấp trực tiếp cho thiết bị thay vì sạc pin. Điều này giúp giảm nhiệt và hạn chế chai pin khi chơi game hoặc sử dụng nặng.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Sạc ngược không dây</string>
+    <string name="reverse_charge_summary">Chia sẻ pin không dây cho các thiết bị khác</string>
+    <string name="reverse_charge_switch_summary">Đặt thiết bị hỗ trợ Qi vào mặt lưng điện thoại để sạc</string>
+    <string name="reverse_charge_unsupported">Không được hỗ trợ trên thiết bị này</string>
+    <string name="reverse_charge_power_save">Không khả dụng khi Trình tiết kiệm pin đang bật</string>
+    <string name="reverse_charge_low_battery">Mức pin quá thấp (dưới 15%)</string>
+    <string name="reverse_charge_footer">Chia sẻ năng lượng pin với các thiết bị hỗ trợ Qi khác như tai nghe hoặc điện thoại. Tự động không khả dụng khi bật Tiết kiệm pin hoặc pin dưới 15%.</string>
 </resources>

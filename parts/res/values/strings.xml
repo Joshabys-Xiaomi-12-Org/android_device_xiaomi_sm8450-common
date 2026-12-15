@@ -348,4 +348,13 @@
     <string name="bypass_charge_switch_summary">Route power directly to the system without charging the battery</string>
     <string name="bypass_charge_unsupported">Not supported on this kernel</string>
     <string name="bypass_charge_footer">When enabled while plugged in, power is supplied directly to the device instead of charging the battery. This helps reduce heat and battery wear during gaming or heavy use.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Reverse wireless charging</string>
+    <string name="reverse_charge_summary">Share battery wirelessly with other devices</string>
+    <string name="reverse_charge_switch_summary">Place a Qi-compatible device on the back of your phone to charge it</string>
+    <string name="reverse_charge_unsupported">Not supported on this device</string>
+    <string name="reverse_charge_power_save">Unavailable while Battery Saver is on</string>
+    <string name="reverse_charge_low_battery">Battery level too low (below 15%)</string>
+    <string name="reverse_charge_footer">Shares power from your battery with other Qi-compatible devices such as earbuds or phones. Automatically unavailable when Battery Saver is active or battery is below 15%.</string>
 </resources>

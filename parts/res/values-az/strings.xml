@@ -281,4 +281,13 @@
     <string name="bypass_charge_switch_summary">Batareyanı doldurmadan enerjini birbaşa sistemə ötür</string>
     <string name="bypass_charge_unsupported">Bu nüvədə dəstəklənmir</string>
     <string name="bypass_charge_footer">Şarj cihazına qoşulu ikən aktiv edildikdə enerji batareyanı doldurmaq əvəzinə birbaşa cihaza verilir. Bu, oyun və ya ağır istifadə zamanı istiliyi və batareya aşınmasını azaldır.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Əks simsiz şarj</string>
+    <string name="reverse_charge_summary">Batareyanı digər cihazlarla simsiz paylaşın</string>
+    <string name="reverse_charge_switch_summary">Şarj etmək üçün Qi uyğun cihazı telefonun arxasına qoyun</string>
+    <string name="reverse_charge_unsupported">Bu cihazda dəstəklənmir</string>
+    <string name="reverse_charge_power_save">Batareya qənaəti açıq ikən əlçatan deyil</string>
+    <string name="reverse_charge_low_battery">Batareya səviyyəsi çox aşağıdır (15%-dən az)</string>
+    <string name="reverse_charge_footer">Batareyanızın enerjisini qulaqlıq və ya telefon kimi Qi uyğun cihazlarla paylaşır. Batareya qənaəti aktiv olduqda və ya şarj 15%-dən aşağı olduqda əlçatan deyil.</string>
 </resources>

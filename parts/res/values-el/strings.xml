@@ -287,4 +287,13 @@
     <string name="bypass_charge_switch_summary">Παροχή ενέργειας απευθείας στο σύστημα χωρίς φόρτιση της μπαταρίας</string>
     <string name="bypass_charge_unsupported">Δεν υποστηρίζεται σε αυτόν τον πυρήνα</string>
     <string name="bypass_charge_footer">Όταν είναι ενεργοποιημένο κατά τη σύνδεση, η ενέργεια παρέχεται απευθείας στη συσκευή αντί να φορτίζει την μπαταρία, μειώνοντας τη θερμότητα και τη φθορά της μπαταρίας σε παιχνίδια.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Αντίστροφη ασύρματη φόρτιση</string>
+    <string name="reverse_charge_summary">Κοινοποίηση μπαταρίας ασύρματα σε άλλες συσκευές</string>
+    <string name="reverse_charge_switch_summary">Τοποθετήστε μια συσκευή συμβατή με Qi στο πίσω μέρος του τηλεφώνου</string>
+    <string name="reverse_charge_unsupported">Δεν υποστηρίζεται σε αυτήν τη συσκευή</string>
+    <string name="reverse_charge_power_save">Μη διαθέσιμο με ενεργή την Εξοικονόμηση μπαταρίας</string>
+    <string name="reverse_charge_low_battery">Πολύ χαμηλή μπαταρία (κάτω από 15%)</string>
+    <string name="reverse_charge_footer">Μοιράζεται ενέργεια από την μπαταρία σας με συσκευές συμβατές με Qi. Δεν διατίθεται με Εξοικονόμηση μπαταρίας ή κάτω από 15%.</string>
 </resources>

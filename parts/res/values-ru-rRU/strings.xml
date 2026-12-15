@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">Подавать питание напрямую в систему без зарядки батареи</string>
     <string name="bypass_charge_unsupported">Не поддерживается этим ядром</string>
     <string name="bypass_charge_footer">При включении во время подключения к сети питание подаётся напрямую на устройство вместо зарядки аккумулятора. Это снижает нагрев и износ батареи в играх и под нагрузкой.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Обратная беспроводная зарядка</string>
+    <string name="reverse_charge_summary">Делитесь зарядом с другими устройствами по беспроводной сети</string>
+    <string name="reverse_charge_switch_summary">Положите устройство с поддержкой Qi на заднюю панель телефона для зарядки</string>
+    <string name="reverse_charge_unsupported">Не поддерживается на этом устройстве</string>
+    <string name="reverse_charge_power_save">Недоступно при включённой экономии заряда</string>
+    <string name="reverse_charge_low_battery">Слишком низкий заряд батареи (ниже 15%)</string>
+    <string name="reverse_charge_footer">Передаёт заряд батареи другим устройствам с поддержкой Qi. Недоступно при включённой экономии заряда или уровне батареи ниже 15%.</string>
 </resources>

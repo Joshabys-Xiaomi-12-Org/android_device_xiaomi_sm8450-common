@@ -300,4 +300,13 @@
     <string name="bypass_charge_switch_summary">배터리를 충전하지 않고 시스템에 직접 전력을 공급합니다</string>
     <string name="bypass_charge_unsupported">이 커널에서는 지원되지 않음</string>
     <string name="bypass_charge_footer">충전기가 연결된 상태에서 활성화하면 배터리를 충전하는 대신 기기에 직접 전력이 공급됩니다. 게임이나 고부하 작업 시 발열과 배터리 수명 저하를 줄이는 데 도움이 됩니다.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">무선 배터리 공유</string>
+    <string name="reverse_charge_summary">다른 기기와 무선으로 배터리 공유</string>
+    <string name="reverse_charge_switch_summary">Qi 호환 기기를 휴대폰 뒷면에 올려 충전하세요</string>
+    <string name="reverse_charge_unsupported">이 기기에서는 지원되지 않음</string>
+    <string name="reverse_charge_power_save">배터리 절약 모드에서는 사용할 수 없음</string>
+    <string name="reverse_charge_low_battery">배터리 잔량이 너무 부족함 (15% 미만)</string>
+    <string name="reverse_charge_footer">이어폰이나 스마트폰 등 다른 Qi 호환 기기와 배터리를 공유합니다. 배터리 절약 모드가 켜져 있거나 잔량이 15% 미만이면 사용할 수 없습니다.</string>
 </resources>

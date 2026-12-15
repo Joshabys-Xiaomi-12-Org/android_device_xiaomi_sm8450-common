@@ -281,4 +281,13 @@
     <string name="bypass_charge_switch_summary">Dërgo energjinë direkt në sistem pa karikuar baterinë</string>
     <string name="bypass_charge_unsupported">Nuk mbështetet nga ky kernel</string>
     <string name="bypass_charge_footer">Kur aktivizohet me karikuesin të lidhur, energjia shkon direkt te pajisja në vend që të karikojë baterinë. Kjo ul nxehtësinë dhe konsumimin e baterisë gjatë lojërave.</string>
+
+    <!-- Reverse Wireless Charging -->
+    <string name="reverse_charge_title">Karikimi pa tel i kundërt</string>
+    <string name="reverse_charge_summary">Ndaj baterinë pa tel me pajisje të tjera</string>
+    <string name="reverse_charge_switch_summary">Vendos një pajisje të pajtueshme me Qi në pjesën e pasme të telefonit për ta karikuar</string>
+    <string name="reverse_charge_unsupported">Nuk mbështetet në këtë pajisje</string>
+    <string name="reverse_charge_power_save">I padisponueshëm kur Kursyesi i baterisë është aktiv</string>
+    <string name="reverse_charge_low_battery">Niveli i baterisë shumë i ulët (nën 15%)</string>
+    <string name="reverse_charge_footer">Ndan energjinë e baterisë me pajisje të tjera të pajtueshme me Qi. I padisponueshëm me Kursyesin e baterisë aktiv ose nën 15%.</string>
 </resources>
