@@ -270,4 +270,11 @@
     <string name="thermal_details_wired_charge">Laghdaítear cumhacht luchtaithe sreangaithe de réir a chéile idir %1$s agus %2$s chun an ceallraí a chosaint.</string>
     <string name="thermal_details_wireless_charge">Laghdaítear cumhacht luchtaithe gan sreang de réir a chéile idir %1$s agus %2$s chun an ceallraí a chosaint.</string>
     <string name="thermal_details_modem_5g">Féadfaidh sonraí 5G athrú go 4G go sealadach ó %1$s chun teas an mhóideim a laghdú.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Seachbhóthar Muirir</string>
+    <string name="bypass_charge_summary">Cumhachtaigh an gléas go díreach ón luchtaire</string>
+    <string name="bypass_charge_switch_summary">Seol cumhacht go díreach chuig an gcóras gan an ceallraí a mhuirearú</string>
+    <string name="bypass_charge_unsupported">Ní thacaítear leis sa eithne seo</string>
+    <string name="bypass_charge_footer">Nuair atá sé cumasaithe agus plugáilte isteach, soláthraítear cumhacht go díreach don ghléas in ionad an ceallraí a mhuirearú, rud a laghdaíonn teas agus caitheamh ceallraí.</string>
 </resources>

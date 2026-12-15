@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">बैटरी की सुरक्षा के लिए %1$s से %2$s के बीच वायर्ड चार्जिंग पावर धीरे-धीरे कम की जाती है।</string>
     <string name="thermal_details_wireless_charge">बैटरी की सुरक्षा के लिए %1$s से %2$s के बीच वायरलेस चार्जिंग पावर धीरे-धीरे कम की जाती है।</string>
     <string name="thermal_details_modem_5g">मॉडेम की गर्मी कम करने के लिए %1$s से 5G मोबाइल डेटा अस्थायी रूप से 4G पर जा सकता है।</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">बायपास चार्जिंग</string>
+    <string name="bypass_charge_summary">डिवाइस को सीधे चार्जर से पावर दें</string>
+    <string name="bypass_charge_switch_summary">बैटरी चार्ज किए बिना सीधे सिस्टम को पावर भेजें</string>
+    <string name="bypass_charge_unsupported">इस कर्नेल पर समर्थित नहीं है</string>
+    <string name="bypass_charge_footer">प्लग-इन रहने पर इसे सक्षम करने से बैटरी चार्ज करने के बजाय सीधे डिवाइस को पावर मिलती है। इससे गेमिंग या भारी उपयोग के दौरान गर्मी और बैटरी घिसाव कम होता है।</string>
 </resources>

@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">La puissance de charge filaire est réduite progressivement entre %1$s et %2$s pour protéger la batterie.</string>
     <string name="thermal_details_wireless_charge">La puissance de charge sans fil est réduite progressivement entre %1$s et %2$s pour protéger la batterie.</string>
     <string name="thermal_details_modem_5g">Les données mobiles 5G peuvent basculer temporairement en 4G à partir de %1$s pour réduire la chauffe du modem.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Charge directe (Bypass)</string>
+    <string name="bypass_charge_summary">Alimenter l\'appareil directement depuis le chargeur</string>
+    <string name="bypass_charge_switch_summary">Fournir l\'énergie directement au système sans charger la batterie</string>
+    <string name="bypass_charge_unsupported">Non pris en charge par ce noyau</string>
+    <string name="bypass_charge_footer">Une fois activé sur secteur, l\'énergie alimente directement l\'appareil au lieu de charger la batterie. Cela réduit la chauffe et l\'usure de la batterie pendant les jeux ou un usage intensif.</string>
 </resources>

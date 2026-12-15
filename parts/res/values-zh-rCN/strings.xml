@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">在 %1$s 至 %2$s 之间会逐步降低有线充电功率以保护电池。</string>
     <string name="thermal_details_wireless_charge">在 %1$s 至 %2$s 之间会逐步降低无线充电功率以保护电池。</string>
     <string name="thermal_details_modem_5g">自 %1$s 起，5G 移动网络可能会暂时回落至 4G 以降低基带发热。</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">旁路充电</string>
+    <string name="bypass_charge_summary">由充电器直接为设备供电</string>
+    <string name="bypass_charge_switch_summary">绕过电池直接向系统供电</string>
+    <string name="bypass_charge_unsupported">当前内核不支持</string>
+    <string name="bypass_charge_footer">连接充电器并启用后，电源将直接为设备供电而非为电池充电，有助于在游戏或高负载场景下减少发热和电池损耗。</string>
 </resources>

@@ -274,4 +274,11 @@
     <string name="thermal_details_wired_charge">Fuqia e karikimit me kabllo ulet gradualisht midis %1$s dhe %2$s për të mbrojtur baterinë.</string>
     <string name="thermal_details_wireless_charge">Fuqia e karikimit pa tel ulet gradualisht midis %1$s dhe %2$s për të mbrojtur baterinë.</string>
     <string name="thermal_details_modem_5g">Të dhënat celulare 5G mund të kalojnë përkohësisht në 4G nga %1$s për të ulur nxehtësinë e modemit.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Karikimi Bypass</string>
+    <string name="bypass_charge_summary">Furnizo pajisjen me energji direkt nga karikuesi</string>
+    <string name="bypass_charge_switch_summary">Dërgo energjinë direkt në sistem pa karikuar baterinë</string>
+    <string name="bypass_charge_unsupported">Nuk mbështetet nga ky kernel</string>
+    <string name="bypass_charge_footer">Kur aktivizohet me karikuesin të lidhur, energjia shkon direkt te pajisja në vend që të karikojë baterinë. Kjo ul nxehtësinë dhe konsumimin e baterisë gjatë lojërave.</string>
 </resources>

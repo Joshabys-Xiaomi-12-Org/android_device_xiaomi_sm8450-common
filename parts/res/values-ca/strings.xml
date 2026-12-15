@@ -280,4 +280,11 @@
     <string name="thermal_details_wired_charge">La potència de càrrega per cable es redueix gradualment entre %1$s i %2$s per protegir la bateria.</string>
     <string name="thermal_details_wireless_charge">La potència de càrrega sense fil es redueix gradualment entre %1$s i %2$s per protegir la bateria.</string>
     <string name="thermal_details_modem_5g">Les dades mòbils 5G poden passar temporalment a 4G a partir de %1$s per reduir la calor del mòdem.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Càrrega directa (Bypass)</string>
+    <string name="bypass_charge_summary">Alimenta el dispositiu directament des del carregador</string>
+    <string name="bypass_charge_switch_summary">Envia l\'energia directament al sistema sense carregar la bateria</string>
+    <string name="bypass_charge_unsupported">No compatible amb aquest nucli</string>
+    <string name="bypass_charge_footer">Quan està activat amb el carregador connectat, l\'energia arriba directament al dispositiu en lloc de carregar la bateria. Això redueix la calor i el desgast de la bateria jugant o amb ús intensiu.</string>
 </resources>

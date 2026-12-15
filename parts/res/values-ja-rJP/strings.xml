@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">バッテリー保護のため、%1$s〜%2$s の間で有線充電出力を段階的に下げます。</string>
     <string name="thermal_details_wireless_charge">バッテリー保護のため、%1$s〜%2$s の間でワイヤレス充電出力を段階的に下げます。</string>
     <string name="thermal_details_modem_5g">モデムの発熱を抑えるため、%1$s から 5G 通信が一時的に 4G へ切り替わる場合があります。</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">バイパス充電</string>
+    <string name="bypass_charge_summary">充電器から端末へ直接給電する</string>
+    <string name="bypass_charge_switch_summary">バッテリーを充電せずにシステムへ直接電力を供給します</string>
+    <string name="bypass_charge_unsupported">このカーネルではサポートされていません</string>
+    <string name="bypass_charge_footer">充電接続中に有効にすると、バッテリーを充電せず端末へ直接給電します。ゲームや高負荷時の発熱とバッテリー劣化を抑えるのに役立ちます。</string>
 </resources>

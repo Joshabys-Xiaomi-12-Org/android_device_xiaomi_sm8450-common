@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">Pili korumak için kablolu şarj gücü %1$s ile %2$s arasında kademeli olarak azaltılır.</string>
     <string name="thermal_details_wireless_charge">Pili korumak için kablosuz şarj gücü %1$s ile %2$s arasında kademeli olarak azaltılır.</string>
     <string name="thermal_details_modem_5g">Modem ısısını azaltmak için 5G mobil veri %1$s itibarıyla geçici olarak 4G\'ye düşebilir.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Bypass Şarj</string>
+    <string name="bypass_charge_summary">Cihazı doğrudan şarj cihazından besle</string>
+    <string name="bypass_charge_switch_summary">Pili şarj etmeden gücü doğrudan sisteme yönlendir</string>
+    <string name="bypass_charge_unsupported">Bu çekirdekte desteklenmiyor</string>
+    <string name="bypass_charge_footer">Şarj cihazına bağlıyken etkinleştirildiğinde güç pili şarj etmek yerine doğrudan cihaza verilir. Bu, oyun veya yoğun kullanımda ısınmayı ve pil aşınmasını azaltmaya yardımcı olur.</string>
 </resources>

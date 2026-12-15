@@ -341,4 +341,11 @@
     <string name="thermal_details_wired_charge">Wired charging power is gradually reduced between %1$s and %2$s to protect the battery.</string>
     <string name="thermal_details_wireless_charge">Wireless charging power is gradually reduced between %1$s and %2$s to protect the battery.</string>
     <string name="thermal_details_modem_5g">5G mobile data may temporarily fall back to 4G starting at %1$s to reduce modem heat.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Bypass Charging</string>
+    <string name="bypass_charge_summary">Power the device directly from the charger</string>
+    <string name="bypass_charge_switch_summary">Route power directly to the system without charging the battery</string>
+    <string name="bypass_charge_unsupported">Not supported on this kernel</string>
+    <string name="bypass_charge_footer">When enabled while plugged in, power is supplied directly to the device instead of charging the battery. This helps reduce heat and battery wear during gaming or heavy use.</string>
 </resources>

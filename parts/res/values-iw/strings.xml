@@ -280,4 +280,11 @@
     <string name="thermal_details_wired_charge">הספק הטעינה החוטית מופחת בהדרגה בין %1$s ל-%2$s כדי להגן על הסוללה.</string>
     <string name="thermal_details_wireless_charge">הספק הטעינה האלחוטית מופחת בהדרגה בין %1$s ל-%2$s כדי להגן על הסוללה.</string>
     <string name="thermal_details_modem_5g">נתוני 5G עשויים לעבור זמנית ל-4G החל מ-%1$s כדי להפחית את חום המודם.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">טעינת מעקף (Bypass)</string>
+    <string name="bypass_charge_summary">הזן את המכשיר ישירות מהמטען</string>
+    <string name="bypass_charge_switch_summary">העבר חשמל ישירות למערכת מבלי לטעון את הסוללה</string>
+    <string name="bypass_charge_unsupported">לא נתמך בליבה זו</string>
+    <string name="bypass_charge_footer">כאשר מופעל בזמן חיבור למטען, החשמל מוזרם ישירות למכשיר במקום לטעון את הסוללה. הדבר מפחית חום ובלאי סוללה בזמן משחק או שימוש כבד.</string>
 </resources>

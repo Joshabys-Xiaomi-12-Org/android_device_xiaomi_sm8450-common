@@ -274,4 +274,11 @@
     <string name="thermal_details_wired_charge">Batareyanı qorumaq üçün naqilli şarj gücü %1$s ilə %2$s arasında tədricən azaldılır.</string>
     <string name="thermal_details_wireless_charge">Batareyanı qorumaq üçün simsiz şarj gücü %1$s ilə %2$s arasında tədricən azaldılır.</string>
     <string name="thermal_details_modem_5g">Modem istiliyini azaltmaq üçün 5G mobil data %1$s-dən etibarən müvəqqəti 4G-yə keçə bilər.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Bypass Charging</string>
+    <string name="bypass_charge_summary">Cihazı birbaşa şarj cihazından qidalandır</string>
+    <string name="bypass_charge_switch_summary">Batareyanı doldurmadan enerjini birbaşa sistemə ötür</string>
+    <string name="bypass_charge_unsupported">Bu nüvədə dəstəklənmir</string>
+    <string name="bypass_charge_footer">Şarj cihazına qoşulu ikən aktiv edildikdə enerji batareyanı doldurmaq əvəzinə birbaşa cihaza verilir. Bu, oyun və ya ağır istifadə zamanı istiliyi və batareya aşınmasını azaldır.</string>
 </resources>

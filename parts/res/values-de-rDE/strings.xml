@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">Die kabelgebundene Ladeleistung wird zwischen %1$s und %2$s schrittweise reduziert, um den Akku zu schützen.</string>
     <string name="thermal_details_wireless_charge">Die kabellose Ladeleistung wird zwischen %1$s und %2$s schrittweise reduziert, um den Akku zu schützen.</string>
     <string name="thermal_details_modem_5g">Mobile 5G-Daten können ab %1$s vorübergehend auf 4G zurückfallen, um die Modemwärme zu reduzieren.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Bypass-Laden</string>
+    <string name="bypass_charge_summary">Gerät direkt über das Ladegerät versorgen</string>
+    <string name="bypass_charge_switch_summary">Strom direkt ans System leiten, ohne den Akku zu laden</string>
+    <string name="bypass_charge_unsupported">Von diesem Kernel nicht unterstützt</string>
+    <string name="bypass_charge_footer">Wenn aktiviert und angeschlossen, wird das Gerät direkt mit Strom versorgt, statt den Akku zu laden. Das reduziert Wärmeentwicklung und Akkuverschleiß beim Spielen oder intensiver Nutzung.</string>
 </resources>

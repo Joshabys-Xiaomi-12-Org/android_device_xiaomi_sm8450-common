@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">Daya pengisian kabel diturunkan bertahap antara %1$s dan %2$s untuk melindungi baterai.</string>
     <string name="thermal_details_wireless_charge">Daya pengisian nirkabel diturunkan bertahap antara %1$s dan %2$s untuk melindungi baterai.</string>
     <string name="thermal_details_modem_5g">Data seluler 5G dapat turun sementara ke 4G mulai %1$s untuk mengurangi panas modem.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Bypass Charging</string>
+    <string name="bypass_charge_summary">Alirkan daya langsung dari pengisi daya ke perangkat</string>
+    <string name="bypass_charge_switch_summary">Salurkan daya langsung ke sistem tanpa mengisi baterai</string>
+    <string name="bypass_charge_unsupported">Tidak didukung pada kernel ini</string>
+    <string name="bypass_charge_footer">Saat diaktifkan sambil terhubung ke pengisi daya, daya dialirkan langsung ke perangkat alih-alih mengisi baterai. Ini membantu mengurangi panas dan keausan baterai saat bermain game.</string>
 </resources>

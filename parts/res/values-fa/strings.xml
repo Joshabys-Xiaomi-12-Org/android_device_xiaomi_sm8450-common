@@ -280,4 +280,11 @@
     <string name="thermal_details_wired_charge">توان شارژ سیمی بین %1$s تا %2$s به‌تدریج کاهش می‌یابد تا از باتری محافظت شود.</string>
     <string name="thermal_details_wireless_charge">توان شارژ بی‌سیم بین %1$s تا %2$s به‌تدریج کاهش می‌یابد تا از باتری محافظت شود.</string>
     <string name="thermal_details_modem_5g">داده همراه 5G ممکن است از %1$s به‌طور موقت به 4G برگردد تا گرمای مودم کاهش یابد.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">شارژ مستقیم (Bypass)</string>
+    <string name="bypass_charge_summary">تأمین برق دستگاه مستقیماً از شارژر</string>
+    <string name="bypass_charge_switch_summary">ارسال مستقیم انرژی به سیستم بدون شارژ کردن باتری</string>
+    <string name="bypass_charge_unsupported">در این کرنل پشتیبانی نمی‌شود</string>
+    <string name="bypass_charge_footer">در صورت فعال بودن هنگام اتصال به شارژر، برق به‌جای شارژ باتری مستقیماً به دستگاه می‌رسد. این کار گرما و استهلاک باتری را هنگام بازی یا استفاده سنگین کاهش می‌دهد.</string>
 </resources>

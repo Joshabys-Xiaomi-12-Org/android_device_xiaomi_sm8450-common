@@ -280,4 +280,11 @@
     <string name="thermal_details_wired_charge">Η ισχύς ενσύρματης φόρτισης μειώνεται σταδιακά μεταξύ %1$s και %2$s για προστασία της μπαταρίας.</string>
     <string name="thermal_details_wireless_charge">Η ισχύς ασύρματης φόρτισης μειώνεται σταδιακά μεταξύ %1$s και %2$s για προστασία της μπαταρίας.</string>
     <string name="thermal_details_modem_5g">Τα δεδομένα 5G ενδέχεται να μεταβούν προσωρινά σε 4G από %1$s για μείωση της θερμότητας του μόντεμ.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Παράκαμψη φόρτισης (Bypass)</string>
+    <string name="bypass_charge_summary">Τροφοδοσία της συσκευής απευθείας από τον φορτιστή</string>
+    <string name="bypass_charge_switch_summary">Παροχή ενέργειας απευθείας στο σύστημα χωρίς φόρτιση της μπαταρίας</string>
+    <string name="bypass_charge_unsupported">Δεν υποστηρίζεται σε αυτόν τον πυρήνα</string>
+    <string name="bypass_charge_footer">Όταν είναι ενεργοποιημένο κατά τη σύνδεση, η ενέργεια παρέχεται απευθείας στη συσκευή αντί να φορτίζει την μπαταρία, μειώνοντας τη θερμότητα και τη φθορά της μπαταρίας σε παιχνίδια.</string>
 </resources>

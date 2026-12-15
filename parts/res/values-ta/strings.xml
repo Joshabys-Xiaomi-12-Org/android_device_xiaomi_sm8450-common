@@ -272,4 +272,11 @@
     <string name="thermal_details_wired_charge">பேட்டரியைப் பாதுகாக்க %1$s முதல் %2$s வரை கம்பி சார்ஜிங் சக்தி படிப்படியாகக் குறைக்கப்படும்.</string>
     <string name="thermal_details_wireless_charge">பேட்டரியைப் பாதுகாக்க %1$s முதல் %2$s வரை வயர்லெஸ் சார்ஜிங் சக்தி படிப்படியாகக் குறைக்கப்படும்.</string>
     <string name="thermal_details_modem_5g">மோடம் வெப்பத்தைக் குறைக்க %1$s முதல் 5G தற்காலிகமாக 4G ஆக மாறக்கூடும்.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">பைபாஸ் சார்ஜிங்</string>
+    <string name="bypass_charge_summary">சார்ஜரிலிருந்து நேரடியாக சாதனத்திற்கு மின்சாரம் வழங்கவும்</string>
+    <string name="bypass_charge_switch_summary">பேட்டரியை சார்ஜ் செய்யாமல் நேரடியாக அமைப்பிற்கு மின்சாரம் அனுப்பவும்</string>
+    <string name="bypass_charge_unsupported">இந்த கெர்னலில் ஆதரிக்கப்படவில்லை</string>
+    <string name="bypass_charge_footer">சார்ஜர் இணைக்கப்பட்டிருக்கும்போது இயக்கினால், பேட்டரியை சார்ஜ் செய்வதற்குப் பதிலாக நேரடியாக சாதனத்திற்கு மின்சாரம் வழங்கப்படும். இது விளையாட்டின்போது வெப்பத்தையும் பேட்டரி தேய்மானத்தையும் குறைக்கும்.</string>
 </resources>

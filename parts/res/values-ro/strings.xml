@@ -280,4 +280,11 @@
     <string name="thermal_details_wired_charge">Puterea de încărcare prin cablu scade treptat între %1$s și %2$s pentru a proteja bateria.</string>
     <string name="thermal_details_wireless_charge">Puterea de încărcare wireless scade treptat între %1$s și %2$s pentru a proteja bateria.</string>
     <string name="thermal_details_modem_5g">Datele mobile 5G pot trece temporar la 4G de la %1$s pentru a reduce încălzirea modemului.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Încărcare Bypass</string>
+    <string name="bypass_charge_summary">Alimentează dispozitivul direct de la încărcător</string>
+    <string name="bypass_charge_switch_summary">Direcționează energia direct către sistem fără a încărca bateria</string>
+    <string name="bypass_charge_unsupported">Neacceptat de acest kernel</string>
+    <string name="bypass_charge_footer">Când este activat cu încărcătorul conectat, energia alimentează direct dispozitivul în loc să încarce bateria. Aceasta reduce încălzirea și uzura bateriei în jocuri sau utilizare intensă.</string>
 </resources>

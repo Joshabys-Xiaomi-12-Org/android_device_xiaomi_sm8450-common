@@ -270,4 +270,11 @@
     <string name="thermal_details_wired_charge">هێزی بارگاویکردنی وایەردار لە نێوان %1$s و %2$s پلە بە پلە کەم دەکرێتەوە بۆ پاراستنی پاتری.</string>
     <string name="thermal_details_wireless_charge">هێزی بارگاویکردنی بێوایەر لە نێوان %1$s و %2$s پلە بە پلە کەم دەکرێتەوە بۆ پاراستنی پاتری.</string>
     <string name="thermal_details_modem_5g">ئینتەرنێتی 5G لەوانەیە لە %1$s بە شێوەی کاتی بگەڕێتەوە بۆ 4G بۆ کەمکردنەوەی گەرمی مۆدێم.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">بارگاویکردنی ڕاستەوخۆ (Bypass)</string>
+    <string name="bypass_charge_summary">دابینکردنی وزە ڕاستەوخۆ لە بارگاویکەرەوە بۆ ئامێرەکە</string>
+    <string name="bypass_charge_switch_summary">ناردنی وزە ڕاستەوخۆ بۆ سیستەم بەبێ بارگاویکردنی پاتری</string>
+    <string name="bypass_charge_unsupported">لەسەر ئەم ناوکە پشتگیری ناکرێت</string>
+    <string name="bypass_charge_footer">کاتێک چالاکە و بارگاویکەر پەیوەستە، وزە ڕاستەوخۆ دەدرێتە ئامێرەکە لەجیاتی بارگاویکردنی پاتری. ئەمە گەرمی و داخورانی پاتری کەم دەکاتەوە لە کاتی یاریکردن.</string>
 </resources>

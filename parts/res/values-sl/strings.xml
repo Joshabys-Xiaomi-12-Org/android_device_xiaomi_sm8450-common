@@ -274,4 +274,11 @@
     <string name="thermal_details_wired_charge">Moč žičnega polnjenja se za zaščito baterije postopoma zmanjšuje med %1$s in %2$s.</string>
     <string name="thermal_details_wireless_charge">Moč brezžičnega polnjenja se za zaščito baterije postopoma zmanjšuje med %1$s in %2$s.</string>
     <string name="thermal_details_modem_5g">Mobilni podatki 5G lahko od %1$s začasno preklopijo na 4G za zmanjšanje segrevanja modema.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Obvodno polnjenje (Bypass)</string>
+    <string name="bypass_charge_summary">Napajaj napravo neposredno iz polnilnika</string>
+    <string name="bypass_charge_switch_summary">Usmeri napajanje neposredno v sistem brez polnjenja baterije</string>
+    <string name="bypass_charge_unsupported">Ni podprto v tem jedru</string>
+    <string name="bypass_charge_footer">Ko je omogočeno med priklopom na polnilnik, se naprava napaja neposredno namesto polnjenja baterije. To zmanjša segrevanje in obrabo baterije med igranjem.</string>
 </resources>

@@ -280,4 +280,11 @@
     <string name="thermal_details_wired_charge">A vezetékes töltési teljesítmény %1$s és %2$s között fokozatosan csökken az akkumulátor védelme érdekében.</string>
     <string name="thermal_details_wireless_charge">A vezeték nélküli töltési teljesítmény %1$s és %2$s között fokozatosan csökken az akkumulátor védelme érdekében.</string>
     <string name="thermal_details_modem_5g">Az 5G mobilhálózat %1$s-tól ideiglenesen 4G-re válthat a modem hűtése érdekében.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Bypass töltés</string>
+    <string name="bypass_charge_summary">A készülék közvetlen táplálása a töltőről</string>
+    <string name="bypass_charge_switch_summary">Energia közvetlen vezetése a rendszerhez az akkumulátor töltése nélkül</string>
+    <string name="bypass_charge_unsupported">Nem támogatott ebben a kernelben</string>
+    <string name="bypass_charge_footer">Bekapcsolva, töltőre csatlakoztatva a készülék az akkumulátor töltése helyett közvetlenül kap áramot. Ez csökkenti a melegedést és az akkumulátor kopását játék közben.</string>
 </resources>

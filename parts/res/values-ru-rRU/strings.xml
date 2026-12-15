@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">Мощность проводной зарядки плавно снижается в диапазоне от %1$s до %2$s для защиты батареи.</string>
     <string name="thermal_details_wireless_charge">Мощность беспроводной зарядки плавно снижается в диапазоне от %1$s до %2$s для защиты батареи.</string>
     <string name="thermal_details_modem_5g">Мобильная сеть 5G может временно переключаться на 4G начиная с %1$s для снижения нагрева модема.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Обходная зарядка (Bypass)</string>
+    <string name="bypass_charge_summary">Питание устройства напрямую от зарядного устройства</string>
+    <string name="bypass_charge_switch_summary">Подавать питание напрямую в систему без зарядки батареи</string>
+    <string name="bypass_charge_unsupported">Не поддерживается этим ядром</string>
+    <string name="bypass_charge_footer">При включении во время подключения к сети питание подаётся напрямую на устройство вместо зарядки аккумулятора. Это снижает нагрев и износ батареи в играх и под нагрузкой.</string>
 </resources>

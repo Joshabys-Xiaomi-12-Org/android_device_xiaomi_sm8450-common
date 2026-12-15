@@ -13,6 +13,7 @@ import android.net.Uri;
 import android.os.Bundle;
 
 import org.lineageos.settings.auxcamera.AuxCameraUtils;
+import org.lineageos.settings.charge.BypassChargeUtils;
 import org.lineageos.settings.charge.ChargeBoostUtils;
 import org.lineageos.settings.display.ThermalBrightnessUtils;
 import org.lineageos.settings.saturation.SaturationUtils;
@@ -25,6 +26,7 @@ public class SummaryProvider extends ContentProvider {
     private static final String METHOD_SATURATION = "saturationSummary";
     private static final String METHOD_CHARGE_BOOST = "chargeBoostSummary";
     private static final String METHOD_THERMAL_BRIGHTNESS = "thermalBrightnessSummary";
+    private static final String METHOD_BYPASS_CHARGE = "bypassChargeSummary";
 
     @Override
     public boolean onCreate() {
@@ -56,6 +58,11 @@ public class SummaryProvider extends ContentProvider {
             case METHOD_THERMAL_BRIGHTNESS:
                 summary = context.getString(
                         ThermalBrightnessUtils.isEnabled(context)
+                                ? R.string.tile_on : R.string.tile_off);
+                break;
+            case METHOD_BYPASS_CHARGE:
+                summary = context.getString(
+                        BypassChargeUtils.isEnabled(context)
                                 ? R.string.tile_on : R.string.tile_off);
                 break;
             default:

@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">A potência do carregamento com fios é reduzida gradualmente entre %1$s e %2$s para proteger a bateria.</string>
     <string name="thermal_details_wireless_charge">A potência do carregamento sem fios é reduzida gradualmente entre %1$s e %2$s para proteger a bateria.</string>
     <string name="thermal_details_modem_5g">Os dados móveis em 5G podem mudar temporariamente para 4G a partir de %1$s para reduzir o calor do modem.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Bypass Charging</string>
+    <string name="bypass_charge_summary">Alimenta o dispositivo diretamente pelo carregador</string>
+    <string name="bypass_charge_switch_summary">Fornece energia diretamente ao sistema sem carregar a bateria</string>
+    <string name="bypass_charge_unsupported">Não suportado neste kernel</string>
+    <string name="bypass_charge_footer">Quando ativado com o carregador ligado, a energia é fornecida diretamente ao dispositivo em vez de carregar a bateria. Isto ajuda a reduzir o aquecimento e o desgaste da bateria durante jogos ou utilização intensa.</string>
 </resources>

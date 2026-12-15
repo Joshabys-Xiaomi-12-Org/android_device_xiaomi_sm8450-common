@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">배터리 보호를 위해 %1$s에서 %2$s 사이에 유선 충전 전력이 점진적으로 감소합니다.</string>
     <string name="thermal_details_wireless_charge">배터리 보호를 위해 %1$s에서 %2$s 사이에 무선 충전 전력이 점진적으로 감소합니다.</string>
     <string name="thermal_details_modem_5g">모뎀 발열을 줄이기 위해 %1$s부터 5G 모바일 데이터가 일시적으로 4G로 전환될 수 있습니다.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">바이패스 충전</string>
+    <string name="bypass_charge_summary">충전기에서 기기로 직접 전력 공급</string>
+    <string name="bypass_charge_switch_summary">배터리를 충전하지 않고 시스템에 직접 전력을 공급합니다</string>
+    <string name="bypass_charge_unsupported">이 커널에서는 지원되지 않음</string>
+    <string name="bypass_charge_footer">충전기가 연결된 상태에서 활성화하면 배터리를 충전하는 대신 기기에 직접 전력이 공급됩니다. 게임이나 고부하 작업 시 발열과 배터리 수명 저하를 줄이는 데 도움이 됩니다.</string>
 </resources>

@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">Công suất sạc có dây giảm dần từ %1$s đến %2$s để bảo vệ pin.</string>
     <string name="thermal_details_wireless_charge">Công suất sạc không dây giảm dần từ %1$s đến %2$s để bảo vệ pin.</string>
     <string name="thermal_details_modem_5g">Dữ liệu di động 5G có thể tạm thời chuyển về 4G từ %1$s để giảm nhiệt modem.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Sạc nhánh (Bypass)</string>
+    <string name="bypass_charge_summary">Cấp nguồn trực tiếp cho thiết bị từ bộ sạc</string>
+    <string name="bypass_charge_switch_summary">Truyền điện trực tiếp vào hệ thống mà không sạc pin</string>
+    <string name="bypass_charge_unsupported">Không được hỗ trợ trên nhân này</string>
+    <string name="bypass_charge_footer">Khi bật lúc đang cắm sạc, nguồn điện được cấp trực tiếp cho thiết bị thay vì sạc pin. Điều này giúp giảm nhiệt và hạn chế chai pin khi chơi game hoặc sử dụng nặng.</string>
 </resources>

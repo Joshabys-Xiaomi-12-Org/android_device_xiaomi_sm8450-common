@@ -270,4 +270,11 @@
     <string name="thermal_details_wired_charge">باتارېيەنى قوغداش ئۈچۈن سىملىق توك قاچىلاش قۇۋۋىتى %1$s بىلەن %2$s ئارىلىقىدا تەدرىجىي ئازىيىدۇ.</string>
     <string name="thermal_details_wireless_charge">باتارېيەنى قوغداش ئۈچۈن سىمسىز توك قاچىلاش قۇۋۋىتى %1$s بىلەن %2$s ئارىلىقىدا تەدرىجىي ئازىيىدۇ.</string>
     <string name="thermal_details_modem_5g">مودېم ئىسسىقلىقىنى ئازايتىش ئۈچۈن 5G تورى %1$s دىن باشلاپ ۋاقىتلىق 4G قا چۈشۈشى مۇمكىن.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">بىۋاسىتە توك تەمىنلەش (Bypass)</string>
+    <string name="bypass_charge_summary">توك قاچىلىغۇچتىن ئۈسكۈنىگە بىۋاسىتە توك بېرىش</string>
+    <string name="bypass_charge_switch_summary">باتارېيەگە توك قاچىلىماي بىۋاسىتە سىستېمىغا توك يوللاش</string>
+    <string name="bypass_charge_unsupported">بۇ يادرودا قوللىمايدۇ</string>
+    <string name="bypass_charge_footer">توك قاچىلىغۇچ ئۇلانغاندا قوزغىتىلسا، باتارېيەگە توك قاچىلاش ئورنىغا ئۈسكۈنىگە بىۋاسىتە توك بېرىدۇ. بۇ ئويۇن ئوينىغاندا قىزىش ۋە باتارېيە ئۇپرىشىنى ئازايتىدۇ.</string>
 </resources>

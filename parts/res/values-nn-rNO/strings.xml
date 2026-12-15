@@ -274,4 +274,11 @@
     <string name="thermal_details_wired_charge">Kabel-ladeeffekten vert gradvis redusert mellom %1$s og %2$s for å verna batteriet.</string>
     <string name="thermal_details_wireless_charge">Trådlaus ladeeffekt vert gradvis redusert mellom %1$s og %2$s for å verna batteriet.</string>
     <string name="thermal_details_modem_5g">5G-mobildata kan mellombels falla tilbake til 4G frå %1$s for å redusera modemvarme.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Bypass-lading</string>
+    <string name="bypass_charge_summary">Gje eininga straum direkte frå ladaren</string>
+    <string name="bypass_charge_switch_summary">Send straum direkte til systemet utan å lada batteriet</string>
+    <string name="bypass_charge_unsupported">Ikkje støtta på denne kjernen</string>
+    <string name="bypass_charge_footer">Når på medan ladaren er kopla til, får eininga straum direkte i staden for å lada batteriet. Dette reduserer varme og batterislitasje under speling eller tung bruk.</string>
 </resources>

@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">تنخفض قدرة الشحن السلكي تدريجياً بين %1$s و%2$s لحماية البطارية.</string>
     <string name="thermal_details_wireless_charge">تنخفض قدرة الشحن اللاسلكي تدريجياً بين %1$s و%2$s لحماية البطارية.</string>
     <string name="thermal_details_modem_5g">قد تتحول بيانات 5G مؤقتاً إلى 4G بدءاً من %1$s لتقليل حرارة المودم.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">الشحن التمريري (Bypass)</string>
+    <string name="bypass_charge_summary">تزويد الجهاز بالطاقة مباشرة من الشاحن</string>
+    <string name="bypass_charge_switch_summary">توجيه الطاقة مباشرة إلى النظام دون شحن البطارية</string>
+    <string name="bypass_charge_unsupported">غير مدعوم في هذه النواة</string>
+    <string name="bypass_charge_footer">عند التفعيل أثناء التوصيل بالشاحن، يتم تزويد الجهاز بالطاقة مباشرة بدلاً من شحن البطارية، مما يقلل الحرارة وتآكل البطارية أثناء الألعاب أو الاستخدام المكثف.</string>
 </resources>

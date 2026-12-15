@@ -293,4 +293,11 @@
     <string name="thermal_details_wired_charge">Moc ładowania przewodowego jest stopniowo obniżana między %1$s a %2$s w celu ochrony baterii.</string>
     <string name="thermal_details_wireless_charge">Moc ładowania bezprzewodowego jest stopniowo obniżana między %1$s a %2$s w celu ochrony baterii.</string>
     <string name="thermal_details_modem_5g">Sieć komórkowa 5G może tymczasowo przełączyć się na 4G od %1$s, aby zmniejszyć nagrzewanie modemu.</string>
+
+    <!-- Bypass Charging -->
+    <string name="bypass_charge_title">Ładowanie obejściowe (Bypass)</string>
+    <string name="bypass_charge_summary">Zasilaj urządzenie bezpośrednio z ładowarki</string>
+    <string name="bypass_charge_switch_summary">Kieruj zasilanie bezpośrednio do systemu bez ładowania baterii</string>
+    <string name="bypass_charge_unsupported">Nieobsługiwane przez to jądro</string>
+    <string name="bypass_charge_footer">Po włączeniu z podłączoną ładowarką energia trafia bezpośrednio do urządzenia zamiast ładować baterię. Pomaga to zmniejszyć nagrzewanie i zużycie baterii podczas grania.</string>
 </resources>
