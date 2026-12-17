@@ -40,6 +40,20 @@
             android:summary="@string/powertools_limit_prime_summary"
             android:defaultValue="false" />
 
+        <SwitchPreferenceCompat
+            android:key="cpu_prime_offline"
+            android:title="@string/powertools_cpu_prime_offline_title"
+            android:summary="@string/powertools_cpu_prime_offline_summary"
+            android:defaultValue="false" />
+
+        <ListPreference
+            android:key="cpu_bg_cpuset"
+            android:title="@string/powertools_cpu_bg_cpuset_title"
+            android:entries="@array/powertools_cpu_bg_cpuset_entries"
+            android:entryValues="@array/powertools_cpu_bg_cpuset_values"
+            android:defaultValue="0-3"
+            android:summary="%s" />
+
         <ListPreference
             android:key="cpu_uclamp_profile"
             android:title="@string/powertools_uclamp_title"

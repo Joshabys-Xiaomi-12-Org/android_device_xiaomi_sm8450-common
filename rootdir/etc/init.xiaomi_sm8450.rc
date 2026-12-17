@@ -446,3 +446,59 @@ on property:sys.parts.io.read_ahead_kb=*
 
 on property:sys.parts.net.tcp_congestion=*
     write /proc/sys/net/ipv4/tcp_congestion_control ${sys.parts.net.tcp_congestion}
+
+on property:sys.parts.net.qdisc=*
+    write /proc/sys/net/core/default_qdisc ${sys.parts.net.qdisc}
+
+on property:sys.parts.net.tcp_fastopen=*
+    write /proc/sys/net/ipv4/tcp_fastopen ${sys.parts.net.tcp_fastopen}
+
+on property:sys.parts.net.tcp_ecn=*
+    write /proc/sys/net/ipv4/tcp_ecn ${sys.parts.net.tcp_ecn}
+
+# Powertools Extended GPU / CPU / VM / I/O Tuning
+on property:sys.parts.gpu.no_nap=1
+    write /sys/class/kgsl/kgsl-3d0/force_no_nap 1
+    write /sys/class/kgsl/kgsl-3d0/force_clk_on 1
+    write /sys/class/kgsl/kgsl-3d0/force_bus_on 1
+
+on property:sys.parts.gpu.no_nap=0
+    write /sys/class/kgsl/kgsl-3d0/force_no_nap 0
+    write /sys/class/kgsl/kgsl-3d0/force_clk_on 0
+    write /sys/class/kgsl/kgsl-3d0/force_bus_on 0
+
+on property:sys.parts.gpu.bus_split=*
+    write /sys/class/kgsl/kgsl-3d0/bus_split ${sys.parts.gpu.bus_split}
+
+on property:sys.parts.gpu.throttling=*
+    write /sys/class/kgsl/kgsl-3d0/throttling ${sys.parts.gpu.throttling}
+
+on property:sys.parts.cpu.prime_online=*
+    write /sys/devices/system/cpu/cpu7/online ${sys.parts.cpu.prime_online}
+
+on property:sys.parts.cpu.bg_cpuset=*
+    write /dev/cpuset/background/cpus ${sys.parts.cpu.bg_cpuset}
+
+on property:sys.parts.vm.drop_caches=1
+    write /proc/sys/vm/drop_caches 3
+    setprop sys.parts.vm.drop_caches 0
+
+on property:sys.parts.vm.watermark_scale=*
+    write /proc/sys/vm/watermark_scale_factor ${sys.parts.vm.watermark_scale}
+
+on property:sys.parts.io.iostats=*
+    write /sys/block/sda/queue/iostats ${sys.parts.io.iostats}
+    write /sys/block/sdb/queue/iostats ${sys.parts.io.iostats}
+    write /sys/block/sdc/queue/iostats ${sys.parts.io.iostats}
+    write /sys/block/sde/queue/iostats ${sys.parts.io.iostats}
+    write /sys/block/sdf/queue/iostats ${sys.parts.io.iostats}
+
+on property:sys.parts.io.add_random=*
+    write /sys/block/sda/queue/add_random ${sys.parts.io.add_random}
+    write /sys/block/sdb/queue/add_random ${sys.parts.io.add_random}
+    write /sys/block/sdc/queue/add_random ${sys.parts.io.add_random}
+    write /sys/block/sde/queue/add_random ${sys.parts.io.add_random}
+    write /sys/block/sdf/queue/add_random ${sys.parts.io.add_random}
+
+on property:sys.parts.io.ufs_clkscale=*
+    write /sys/bus/platform/devices/1d84000.ufshc/clkscale_enable ${sys.parts.io.ufs_clkscale}

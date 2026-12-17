@@ -17,6 +17,12 @@
         android:key="zram_config_category"
         android:title="@string/powertools_zram_config_category">
 
+        <Preference
+            android:key="zram_live_stats"
+            android:title="@string/powertools_zram_live_stats_title"
+            android:summary="@string/powertools_live_reading"
+            android:selectable="false" />
+
         <ListPreference
             android:key="zram_size"
             android:title="@string/powertools_zram_size_title"
@@ -56,6 +62,19 @@
             android:entries="@array/powertools_vm_dirty_profile_entries"
             android:entryValues="@array/powertools_vm_dirty_profile_values"
             android:summary="%s" />
+
+        <ListPreference
+            android:key="vm_watermark_scale"
+            android:title="@string/powertools_vm_watermark_title"
+            android:entries="@array/powertools_vm_watermark_entries"
+            android:entryValues="@array/powertools_vm_watermark_values"
+            android:defaultValue="10"
+            android:summary="%s" />
+
+        <Preference
+            android:key="vm_drop_caches"
+            android:title="@string/powertools_vm_drop_caches_title"
+            android:summary="@string/powertools_vm_drop_caches_summary" />
 
     </PreferenceCategory>
 

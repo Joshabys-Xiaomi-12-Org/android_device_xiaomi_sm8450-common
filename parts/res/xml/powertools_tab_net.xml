@@ -22,6 +22,26 @@
             android:title="@string/powertools_net_tcp_title"
             android:summary="%s" />
 
+        <ListPreference
+            android:key="net_qdisc"
+            android:title="@string/powertools_net_qdisc_title"
+            android:entries="@array/powertools_net_qdisc_entries"
+            android:entryValues="@array/powertools_net_qdisc_values"
+            android:defaultValue="fq_codel"
+            android:summary="%s" />
+
+        <SwitchPreferenceCompat
+            android:key="net_tcp_fastopen"
+            android:title="@string/powertools_net_tcp_fastopen_title"
+            android:summary="@string/powertools_net_tcp_fastopen_summary"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="net_tcp_ecn"
+            android:title="@string/powertools_net_tcp_ecn_title"
+            android:summary="@string/powertools_net_tcp_ecn_summary"
+            android:defaultValue="false" />
+
     </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference

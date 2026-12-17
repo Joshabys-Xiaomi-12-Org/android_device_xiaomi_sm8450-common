@@ -395,4 +395,44 @@
         <item>1024</item>
         <item>2048</item>
     </string-array>
+    <!-- Powertools Extended Arrays -->
+    <string-array name="powertools_net_qdisc_entries" translatable="false">
+        <item>cake (Anti-bufferbloat)</item>
+        <item>fq (BBR)</item>
+        <item>fq_codel</item>
+        <item>pfifo_fast</item>
+    </string-array>
+    <string-array name="powertools_net_qdisc_values" translatable="false">
+        <item>cake</item>
+        <item>fq</item>
+        <item>fq_codel</item>
+        <item>pfifo_fast</item>
+    </string-array>
+
+    <string-array name="powertools_cpu_bg_cpuset_entries" translatable="false">
+        <item>0-3 (Little)</item>
+        <item>0-2 (Ultra Battery)</item>
+        <item>0-1 (Strict)</item>
+    </string-array>
+    <string-array name="powertools_cpu_bg_cpuset_values" translatable="false">
+        <item>0-3</item>
+        <item>0-2</item>
+        <item>0-1</item>
+    </string-array>
+
+    <string-array name="powertools_vm_watermark_entries" translatable="false">
+        <item>10 (Stock)</item>
+        <item>25</item>
+        <item>50</item>
+        <item>100</item>
+        <item>150 (Aggressive)</item>
+    </string-array>
+    <string-array name="powertools_vm_watermark_values" translatable="false">
+        <item>10</item>
+        <item>25</item>
+        <item>50</item>
+        <item>100</item>
+        <item>150</item>
+    </string-array>
+
 </resources>

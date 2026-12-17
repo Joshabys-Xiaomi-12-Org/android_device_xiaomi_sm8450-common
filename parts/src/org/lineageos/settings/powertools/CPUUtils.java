@@ -168,4 +168,24 @@ public final class CPUUtils {
             SystemProperties.set("sys.parts.cpu.uclamp", profile);
         }
     }
+
+    public static boolean isPrimeCoreOnline() {
+        String raw = FileUtils.readOneLine("/sys/devices/system/cpu/cpu7/online");
+        return raw == null || !"0".equals(raw.trim());
+    }
+
+    public static void setPrimeCoreOnline(boolean online) {
+        SystemProperties.set("sys.parts.cpu.prime_online", online ? "1" : "0");
+    }
+
+    public static String getBackgroundCpuset() {
+        String raw = FileUtils.readOneLine("/dev/cpuset/background/cpus");
+        return raw != null ? raw.trim() : null;
+    }
+
+    public static void setBackgroundCpuset(String cpus) {
+        if (!TextUtils.isEmpty(cpus)) {
+            SystemProperties.set("sys.parts.cpu.bg_cpuset", cpus);
+        }
+    }
 }

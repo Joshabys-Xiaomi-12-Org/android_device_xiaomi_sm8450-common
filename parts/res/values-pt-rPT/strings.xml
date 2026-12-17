@@ -226,12 +226,12 @@
     <string name="powertools_net_enable_title">Ativar otimizador de rede</string>
     <string name="powertools_net_enable_summary">Alternar afinações de rede TCP</string>
     <string name="powertools_net_config_category">Configurar rede</string>
-    <string name="powertools_help_general">A Predefinição de energia alterna rapidamente entre o original (Predefinido), poupança (Bateria) e desempenho máximo (Jogos). Ative Aplicar ao arrancar apenas após confirmar que as definições são estáveis. Utilize Repor predefinições a qualquer momento para voltar aos valores de fábrica.</string>
-    <string name="powertools_help_cpu">Input Boost aumenta brevemente a frequência ao tocar no ecrã (mais alto = deslocação mais fluida, maior consumo). Perfil WALT controla a rapidez de subida e descida das frequências. Limitar núcleo Prime limita o Cortex-X2 para reduzir aquecimento. Top-App Uclamp define a reserva de CPU para a app em primeiro plano.</string>
-    <string name="powertools_help_gpu">Reduzir a frequência máxima da GPU diminui o calor e poupa bateria; aumentar a mínima reduz quebras de FPS com maior consumo. msm-adreno-tz é o governador predefinido equilibrado. Adreno Idler reduz o relógio mais depressa em repouso. Idle Timer menor poupa energia; valores maiores (80–100 ms) estabilizam jogos.</string>
-    <string name="powertools_help_zram">ZRAM comprime RAM inativa para manter mais apps em memória (0 desativa). lz4 e lzo-rle são os mais rápidos; zstd comprime mais usando mais CPU. Swappiness maior move páginas ociosas mais cedo. Pressão VFS menor mantém a cache de ficheiros mais tempo. Page Cluster 0 é recomendado para ZRAM. Dirty Writeback equilibra latência (10/5) e débito (40/20).</string>
-    <string name="powertools_help_io">O Escalonador de I/O organiza pedidos ao armazenamento: mq-deadline e none oferecem menor latência em UFS, kyber equilibra latência e bfq favorece multitarefa. Read-Ahead (read_ahead_kb) controla os dados pré-carregados: 128–256 KB é mais rápido para leituras aleatórias e abertura de apps; 512–2048 KB melhora leituras sequenciais grandes.</string>
-    <string name="powertools_help_net">O Controlo de congestionamento TCP gere a adaptação dos pacotes à largura de banda e perdas. bbr reduz normalmente a latência e melhora a velocidade em redes móveis ou instáveis; cubic é o padrão equilibrado do Linux; reno é mais conservador.</string>
+    <string name="powertools_help_general">O Monitor ao Vivo mostra em tempo real os clocks da CPU, clock/uso da GPU, temperatura da bateria e uso de RAM/ZRAM. Os presets ajustam todos os módulos de uma vez; o Modo Bateria automático reduz o consumo abaixo da porcentagem escolhida. Use Exportar/Importar (JSON) para backup ou compartilhamento, e o menu superior para adicionar o QS Tile de Perfil de Energia.</string>
+    <string name="powertools_help_cpu">Little (CPU 0–3) cuida de tarefas leves, Big (CPU 4–6) do uso diário e Prime (CPU 7 / Cortex-X2) dos picos de desempenho. Desligar o núcleo Prime ou limitar segundo plano aos núcleos Little (0–2/0–3) reduz bastante o calor e o gasto em standby no Snapdragon 8 Gen 1. WALT, UCLAMP e Input Boost equilibram resposta e bateria.</string>
+    <string name="powertools_help_gpu">Ajuste frequências mín./máx., governor e Idle Timer da Adreno 730. Desativar o cochilo da GPU (No Nap) mantém clock e barramento acordados para evitar micro-stutters em jogos competitivos, com maior gasto de bateria. O Bus Split melhora a eficiência separando GPU e DDR; mantenha o throttling térmico ativado no uso diário.</string>
+    <string name="powertools_help_zram">O ZRAM comprime páginas inativas na própria RAM; a linha ao vivo mostra o tamanho real comprimido e a taxa de compressão. Swappiness maior mantém mais apps em cache, o Watermark Scale controla a antecipação do kswapd (evitando engasgos em jogos pesados) e Limpar Cache libera RAM recuperável sem fechar apps.</string>
+    <string name="powertools_help_io">O escalonador de I/O e o Read-ahead controlam as filas do UFS 3.1 (128–512 KB é ideal para flash). Desativar estatísticas de I/O e add_random (seguro pois o kernel já usa LRNG) reduz o overhead de CPU em leituras pesadas. Desativar o escalonamento de clock UFS trava o barramento no máximo.</string>
+    <string name="powertools_help_net">O Controle de Congestionamento TCP define a recuperação de banda (BBR brilha em 4G/5G e latência alta; Cubic é o padrão). A disciplina de fila (qdisc) organiza pacotes: CAKE reduz bufferbloat em jogos online e chamadas, FQ combina melhor com BBR e fq_codel é o padrão equilibrado. TCP Fast Open e ECN ajudam a reduzir latência.</string>
 
     <!-- Charge Boost -->
     <string name="charge_boost_title">Acelerador de carregamento</string>
@@ -333,4 +333,42 @@
     <string name="refresh_rate_search_hint">Pesquisar aplicações</string>
     <string name="refresh_rate_filter_modified">Apenas personalizados</string>
     <string name="refresh_rate_reset_all">Repor todos para predefinido</string>
+
+    <!-- PowerTools Extended Controls -->
+    <string name="powertools_auto_battery_title">Modo Bateria automático</string>
+    <string name="powertools_auto_battery_summary">Aplica limites de economia de CPU/GPU automaticamente fora da tomada abaixo do limite</string>
+    <string name="powertools_auto_battery_level_title">Limite para Modo Bateria</string>
+    <string name="powertools_export_title">Exportar perfil (JSON)</string>
+    <string name="powertools_export_summary">Salva sua configuração atual do PowerTools em um arquivo JSON</string>
+    <string name="powertools_export_done">Perfil exportado</string>
+    <string name="powertools_export_failed">Falha ao exportar perfil</string>
+    <string name="powertools_import_title">Importar perfil (JSON)</string>
+    <string name="powertools_import_summary">Carrega e aplica um perfil JSON salvo do PowerTools</string>
+    <string name="powertools_import_done">Perfil importado e aplicado</string>
+    <string name="powertools_import_failed">Falha ao importar perfil</string>
+    <string name="powertools_gpu_no_nap_title">Desativar cochilo da GPU (No Nap)</string>
+    <string name="powertools_gpu_no_nap_summary">Mantém clock e barramento do Adreno ativos para reduzir engasgos em jogos (consome mais bateria)</string>
+    <string name="powertools_gpu_bus_split_title">Bus Split da GPU</string>
+    <string name="powertools_gpu_bus_split_summary">Permite escalonamento independente entre GPU e barramento de memória para maior eficiência</string>
+    <string name="powertools_gpu_throttling_title">Throttling térmico da GPU</string>
+    <string name="powertools_gpu_throttling_summary">Permite que o driver Adreno reduza o clock sob aquecimento prolongado</string>
+    <string name="powertools_cpu_prime_offline_title">Desligar núcleo Prime (Cortex-X2)</string>
+    <string name="powertools_cpu_prime_offline_summary">Coloca o CPU7 offline para máxima economia de bateria e menos calor no Snapdragon 8 Gen 1</string>
+    <string name="powertools_cpu_bg_cpuset_title">Limite de CPU para segundo plano</string>
+    <string name="powertools_zram_live_stats_title">Compressão ZRAM ao vivo</string>
+    <string name="powertools_vm_watermark_title">Fator de escala de Watermark</string>
+    <string name="powertools_vm_drop_caches_title">Limpar cache de memória</string>
+    <string name="powertools_vm_drop_caches_summary">Libera caches de sistema recuperáveis sem fechar os apps abertos</string>
+    <string name="powertools_vm_drop_caches_done">Cache de memória limpo</string>
+    <string name="powertools_io_stats_title">Estatísticas de I/O</string>
+    <string name="powertools_io_stats_summary">Desativar reduz overhead de CPU em leituras e escritas intensas</string>
+    <string name="powertools_io_add_random_title">Entropia de disco (add_random)</string>
+    <string name="powertools_io_add_random_summary">Pode ser desativado com segurança usando o LRNG do kernel para reduzir overhead no UFS</string>
+    <string name="powertools_io_ufs_clkscale_title">Escalonamento de clock UFS</string>
+    <string name="powertools_io_ufs_clkscale_summary">Desative para travar o barramento UFS 3.1 em velocidade máxima sob carga pesada</string>
+    <string name="powertools_net_qdisc_title">Disciplina de fila (qdisc)</string>
+    <string name="powertools_net_tcp_fastopen_title">TCP Fast Open</string>
+    <string name="powertools_net_tcp_fastopen_summary">Acelera conexões TCP repetidas enviando dados já durante o handshake</string>
+    <string name="powertools_net_tcp_ecn_title">TCP ECN</string>
+    <string name="powertools_net_tcp_ecn_summary">Sinaliza congestionamento antes de perder pacotes em redes ocupadas</string>
 </resources>

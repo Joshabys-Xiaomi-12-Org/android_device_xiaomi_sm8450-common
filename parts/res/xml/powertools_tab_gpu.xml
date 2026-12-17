@@ -46,6 +46,24 @@
             android:defaultValue="40"
             android:summary="%s" />
 
+        <SwitchPreferenceCompat
+            android:key="gpu_no_nap"
+            android:title="@string/powertools_gpu_no_nap_title"
+            android:summary="@string/powertools_gpu_no_nap_summary"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="gpu_bus_split"
+            android:title="@string/powertools_gpu_bus_split_title"
+            android:summary="@string/powertools_gpu_bus_split_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="gpu_throttling"
+            android:title="@string/powertools_gpu_throttling_title"
+            android:summary="@string/powertools_gpu_throttling_summary"
+            android:defaultValue="true" />
+
     </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference

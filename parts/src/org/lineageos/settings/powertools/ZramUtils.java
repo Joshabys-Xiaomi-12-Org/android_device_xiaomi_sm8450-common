@@ -31,10 +31,12 @@ public final class ZramUtils {
 
     private static final String ZRAM_COMP_ALGO_PATH = "/sys/block/zram0/comp_algorithm";
     private static final String ZRAM_DISKSIZE_PATH = "/sys/block/zram0/disksize";
+    private static final String ZRAM_MM_STAT_PATH = "/sys/block/zram0/mm_stat";
     private static final String VM_SWAPPINESS_PATH = "/proc/sys/vm/swappiness";
     private static final String VM_VFS_CACHE_PRESSURE_PATH = "/proc/sys/vm/vfs_cache_pressure";
     private static final String VM_PAGE_CLUSTER_PATH = "/proc/sys/vm/page-cluster";
     private static final String VM_DIRTY_RATIO_PATH = "/proc/sys/vm/dirty_ratio";
+    private static final String VM_WATERMARK_SCALE_PATH = "/proc/sys/vm/watermark_scale_factor";
 
     private static final String[] FALLBACK_ALGORITHMS = {
             "lzo-rle", "lzo", "lz4", "lz4hc", "zstd", "deflate"
@@ -171,6 +173,58 @@ public final class ZramUtils {
                 SystemProperties.set("sys.parts.vm.dirty_ratio", "20");
                 SystemProperties.set("sys.parts.vm.dirty_background_ratio", "10");
             }
+        }
+    }
+
+    public static String getCurrentWatermarkScale() {
+        String raw = FileUtils.readOneLine(VM_WATERMARK_SCALE_PATH);
+        return raw != null ? raw.trim() : null;
+    }
+
+    public static void setWatermarkScale(String value) {
+        if (!TextUtils.isEmpty(value)) {
+            SystemProperties.set("sys.parts.vm.watermark_scale", value);
+        }
+    }
+
+    public static void dropCaches() {
+        SystemProperties.set("sys.parts.vm.drop_caches", "1");
+    }
+
+    public static final class ZramStats {
+        public final long origMb;
+        public final long compMb;
+        public final long diskMb;
+        public final float ratio;
+
+        ZramStats(long origMb, long compMb, long diskMb, float ratio) {
+            this.origMb = origMb;
+            this.compMb = compMb;
+            this.diskMb = diskMb;
+            this.ratio = ratio;
+        }
+    }
+
+    public static ZramStats readLiveStats() {
+        String raw = FileUtils.readOneLine(ZRAM_MM_STAT_PATH);
+        if (TextUtils.isEmpty(raw)) {
+            return null;
+        }
+        String[] parts = raw.trim().split("\\s+");
+        if (parts.length < 2) {
+            return null;
+        }
+        try {
+            long origBytes = Long.parseLong(parts[0]);
+            long compBytes = Long.parseLong(parts[1]);
+            long origMb = origBytes / (1024L * 1024L);
+            long compMb = compBytes / (1024L * 1024L);
+            String diskStr = getCurrentSizeMb();
+            long diskMb = !TextUtils.isEmpty(diskStr) ? Long.parseLong(diskStr) : 0L;
+            float ratio = compBytes > 0 ? (float) origBytes / (float) compBytes : 0f;
+            return new ZramStats(origMb, compMb, diskMb, ratio);
+        } catch (NumberFormatException ignored) {
+            return null;
         }
     }
 }

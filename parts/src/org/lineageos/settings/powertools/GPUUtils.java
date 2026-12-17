@@ -46,6 +46,14 @@ public final class GPUUtils {
             "/sys/class/kgsl/kgsl-3d0/gpuclk";
     private static final String GPU_CUR_CLK_MHZ_PATH =
             "/sys/class/kgsl/kgsl-3d0/clock_mhz";
+    private static final String GPU_BUSY_PERCENT_PATH =
+            "/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage";
+    private static final String GPU_FORCE_NO_NAP_PATH =
+            "/sys/class/kgsl/kgsl-3d0/force_no_nap";
+    private static final String GPU_BUS_SPLIT_PATH =
+            "/sys/class/kgsl/kgsl-3d0/bus_split";
+    private static final String GPU_THROTTLING_PATH =
+            "/sys/class/kgsl/kgsl-3d0/throttling";
     private static final String ADRENO_IDLER_KGSL_PATH =
             "/sys/module/msm_kgsl/parameters/adreno_idler_active";
     private static final String ADRENO_IDLER_STANDALONE_PATH =
@@ -200,5 +208,45 @@ public final class GPUUtils {
         if (!TextUtils.isEmpty(timerMs)) {
             SystemProperties.set("sys.parts.gpu.idle_timer", timerMs);
         }
+    }
+
+    public static int getBusyPercentage() {
+        String raw = FileUtils.readOneLine(GPU_BUSY_PERCENT_PATH);
+        if (TextUtils.isEmpty(raw)) {
+            return -1;
+        }
+        String clean = raw.replace("%", "").trim();
+        try {
+            return Math.max(0, Math.min(100, Integer.parseInt(clean)));
+        } catch (NumberFormatException ignored) {
+            return -1;
+        }
+    }
+
+    public static boolean isNoNapEnabled() {
+        String raw = FileUtils.readOneLine(GPU_FORCE_NO_NAP_PATH);
+        return raw != null && "1".equals(raw.trim());
+    }
+
+    public static void setNoNap(boolean enabled) {
+        SystemProperties.set("sys.parts.gpu.no_nap", enabled ? "1" : "0");
+    }
+
+    public static boolean isBusSplitEnabled() {
+        String raw = FileUtils.readOneLine(GPU_BUS_SPLIT_PATH);
+        return raw == null || !"0".equals(raw.trim());
+    }
+
+    public static void setBusSplit(boolean enabled) {
+        SystemProperties.set("sys.parts.gpu.bus_split", enabled ? "1" : "0");
+    }
+
+    public static boolean isThrottlingEnabled() {
+        String raw = FileUtils.readOneLine(GPU_THROTTLING_PATH);
+        return raw == null || !"0".equals(raw.trim());
+    }
+
+    public static void setThrottling(boolean enabled) {
+        SystemProperties.set("sys.parts.gpu.throttling", enabled ? "1" : "0");
     }
 }

@@ -18,7 +18,9 @@
 package org.lineageos.settings.powertools;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.UserHandle;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -32,11 +34,21 @@ public final class PowertoolsBootHelper {
 
     public static void applyOnBoot(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        if (prefs.getBoolean(PowertoolsSettingsFragment.KEY_AUTO_BATTERY, false)) {
+            context.startServiceAsUser(
+                    new Intent(context, PowertoolsAutoBatteryService.class),
+                    UserHandle.CURRENT);
+        }
         if (!prefs.getBoolean(PowertoolsSettingsFragment.KEY_APPLY_ON_BOOT, false)) {
             return;
         }
 
         Log.i(TAG, "Reapplying saved Powertools settings on boot");
+        applySavedSettings(context);
+    }
+
+    public static void applySavedSettings(Context context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
 
         if (prefs.getBoolean(PowertoolsSettingsFragment.KEY_GPU_ENABLE, false)) {
             String gpuMin = prefs.getString(PowertoolsSettingsFragment.KEY_GPU_MIN_FREQ, null);
@@ -60,6 +72,12 @@ public final class PowertoolsBootHelper {
             if (!TextUtils.isEmpty(idleTimer)) {
                 GPUUtils.setGPUIdleTimer(idleTimer);
             }
+            GPUUtils.setNoNap(
+                    prefs.getBoolean(PowertoolsSettingsFragment.KEY_GPU_NO_NAP, false));
+            GPUUtils.setBusSplit(
+                    prefs.getBoolean(PowertoolsSettingsFragment.KEY_GPU_BUS_SPLIT, true));
+            GPUUtils.setThrottling(
+                    prefs.getBoolean(PowertoolsSettingsFragment.KEY_GPU_THROTTLING, true));
         }
 
         if (prefs.getBoolean(PowertoolsSettingsFragment.KEY_CPU_ENABLE, false)) {
@@ -69,6 +87,8 @@ public final class PowertoolsBootHelper {
                     PowertoolsSettingsFragment.KEY_CPU_WALT_PROFILE, null);
             String uclampProfile = prefs.getString(
                     PowertoolsSettingsFragment.KEY_CPU_UCLAMP_PROFILE, null);
+            String bgCpuset = prefs.getString(
+                    PowertoolsSettingsFragment.KEY_CPU_BG_CPUSET, null);
 
             if (!TextUtils.isEmpty(inputBoost)) {
                 CPUUtils.setInputBoost(inputBoost);
@@ -78,6 +98,9 @@ public final class PowertoolsBootHelper {
             }
             if (!TextUtils.isEmpty(uclampProfile)) {
                 CPUUtils.setUclampProfile(uclampProfile);
+            }
+            if (!TextUtils.isEmpty(bgCpuset)) {
+                CPUUtils.setBackgroundCpuset(bgCpuset);
             }
 
             CPUUtils.setCPULittleFreq(
@@ -90,14 +113,19 @@ public final class PowertoolsBootHelper {
                     prefs.getString(PowertoolsSettingsFragment.KEY_CPU_BIG_MAX_FREQ, null),
                     prefs.getString(PowertoolsSettingsFragment.KEY_CPU_BIG_GOVERNOR, null));
 
-            String primeMax = prefs.getBoolean(
-                    PowertoolsSettingsFragment.KEY_CPU_LIMIT_PRIME, false)
-                    ? CPUUtils.getCappedMaxFrequency(CPUUtils.POLICY_PRIME, 55)
-                    : prefs.getString(PowertoolsSettingsFragment.KEY_CPU_PRIME_MAX_FREQ, null);
-            CPUUtils.setCPUPrimeFreq(
-                    prefs.getString(PowertoolsSettingsFragment.KEY_CPU_PRIME_MIN_FREQ, null),
-                    primeMax,
-                    prefs.getString(PowertoolsSettingsFragment.KEY_CPU_PRIME_GOVERNOR, null));
+            boolean primeOffline = prefs.getBoolean(
+                    PowertoolsSettingsFragment.KEY_CPU_PRIME_OFFLINE, false);
+            CPUUtils.setPrimeCoreOnline(!primeOffline);
+            if (!primeOffline) {
+                String primeMax = prefs.getBoolean(
+                        PowertoolsSettingsFragment.KEY_CPU_LIMIT_PRIME, false)
+                        ? CPUUtils.getCappedMaxFrequency(CPUUtils.POLICY_PRIME, 55)
+                        : prefs.getString(PowertoolsSettingsFragment.KEY_CPU_PRIME_MAX_FREQ, null);
+                CPUUtils.setCPUPrimeFreq(
+                        prefs.getString(PowertoolsSettingsFragment.KEY_CPU_PRIME_MIN_FREQ, null),
+                        primeMax,
+                        prefs.getString(PowertoolsSettingsFragment.KEY_CPU_PRIME_GOVERNOR, null));
+            }
         }
 
         if (prefs.getBoolean(PowertoolsSettingsFragment.KEY_ZRAM_ENABLE, false)) {
@@ -114,6 +142,8 @@ public final class PowertoolsBootHelper {
                     prefs.getString(PowertoolsSettingsFragment.KEY_VM_PAGE_CLUSTER, null));
             ZramUtils.setDirtyProfile(
                     prefs.getString(PowertoolsSettingsFragment.KEY_VM_DIRTY_PROFILE, null));
+            ZramUtils.setWatermarkScale(
+                    prefs.getString(PowertoolsSettingsFragment.KEY_VM_WATERMARK_SCALE, null));
         }
 
         if (prefs.getBoolean(PowertoolsSettingsFragment.KEY_IO_ENABLE, false)) {
@@ -121,11 +151,25 @@ public final class PowertoolsBootHelper {
                     prefs.getString(PowertoolsSettingsFragment.KEY_IO_SCHEDULER, null));
             IoNetUtils.setReadAheadKb(
                     prefs.getString(PowertoolsSettingsFragment.KEY_IO_READ_AHEAD, null));
+            IoNetUtils.setIoStats(
+                    prefs.getBoolean(PowertoolsSettingsFragment.KEY_IO_STATS, true));
+            IoNetUtils.setAddRandom(
+                    prefs.getBoolean(PowertoolsSettingsFragment.KEY_IO_ADD_RANDOM, true));
+            if (IoNetUtils.isUfsClkScaleAvailable()) {
+                IoNetUtils.setUfsClkScale(
+                        prefs.getBoolean(PowertoolsSettingsFragment.KEY_IO_UFS_CLKSCALE, true));
+            }
         }
 
         if (prefs.getBoolean(PowertoolsSettingsFragment.KEY_NET_ENABLE, false)) {
             IoNetUtils.setTcpCongestion(
                     prefs.getString(PowertoolsSettingsFragment.KEY_NET_TCP_CONGESTION, null));
+            IoNetUtils.setQdisc(
+                    prefs.getString(PowertoolsSettingsFragment.KEY_NET_QDISC, null));
+            IoNetUtils.setTcpFastOpen(
+                    prefs.getBoolean(PowertoolsSettingsFragment.KEY_NET_TCP_FASTOPEN, false));
+            IoNetUtils.setTcpEcn(
+                    prefs.getBoolean(PowertoolsSettingsFragment.KEY_NET_TCP_ECN, false));
         }
     }
 }

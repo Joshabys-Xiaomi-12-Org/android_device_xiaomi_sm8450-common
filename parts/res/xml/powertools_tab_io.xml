@@ -29,6 +29,24 @@
             android:entryValues="@array/powertools_io_read_ahead_values"
             android:summary="%s" />
 
+        <SwitchPreferenceCompat
+            android:key="io_stats"
+            android:title="@string/powertools_io_stats_title"
+            android:summary="@string/powertools_io_stats_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="io_add_random"
+            android:title="@string/powertools_io_add_random_title"
+            android:summary="@string/powertools_io_add_random_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="io_ufs_clkscale"
+            android:title="@string/powertools_io_ufs_clkscale_title"
+            android:summary="@string/powertools_io_ufs_clkscale_summary"
+            android:defaultValue="true" />
+
     </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference

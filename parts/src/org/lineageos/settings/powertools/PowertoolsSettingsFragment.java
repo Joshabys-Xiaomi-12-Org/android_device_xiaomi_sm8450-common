@@ -17,6 +17,7 @@
 
 package org.lineageos.settings.powertools;
 
+import android.app.ActivityManager;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
@@ -24,17 +25,27 @@ import android.os.BatteryManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.UserHandle;
 import android.text.TextUtils;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceManager;
 import androidx.preference.SwitchPreferenceCompat;
 
+import com.android.settingslib.widget.LayoutPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
+import org.lineageos.settings.CustomSeekBarPreference;
 import org.lineageos.settings.R;
+import org.lineageos.settings.utils.TileUtils;
 
 import java.util.Locale;
 
@@ -60,6 +71,10 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
     // General keys
     static final String KEY_POWER_PRESET = "power_preset";
     static final String KEY_APPLY_ON_BOOT = "apply_on_boot";
+    static final String KEY_AUTO_BATTERY = "powertools_auto_battery";
+    static final String KEY_AUTO_BATTERY_LEVEL = "powertools_auto_battery_level";
+    static final String KEY_EXPORT_PROFILE = "powertools_export_profile";
+    static final String KEY_IMPORT_PROFILE = "powertools_import_profile";
     static final String KEY_RESET_DEFAULTS = "reset_defaults";
 
     // Hub navigation keys
@@ -76,12 +91,17 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
     static final String KEY_GPU_GOVERNOR = "gpu_governor";
     static final String KEY_GPU_ADRENO_IDLER = "gpu_adreno_idler";
     static final String KEY_GPU_IDLE_TIMER = "gpu_idle_timer";
+    static final String KEY_GPU_NO_NAP = "gpu_no_nap";
+    static final String KEY_GPU_BUS_SPLIT = "gpu_bus_split";
+    static final String KEY_GPU_THROTTLING = "gpu_throttling";
 
     // CPU keys
     static final String KEY_CPU_ENABLE = "cpu_enable";
     static final String KEY_CPU_INPUT_BOOST = "cpu_input_boost";
     static final String KEY_CPU_WALT_PROFILE = "cpu_walt_profile";
     static final String KEY_CPU_LIMIT_PRIME = "cpu_limit_prime";
+    static final String KEY_CPU_PRIME_OFFLINE = "cpu_prime_offline";
+    static final String KEY_CPU_BG_CPUSET = "cpu_bg_cpuset";
     static final String KEY_CPU_UCLAMP_PROFILE = "cpu_uclamp_profile";
     static final String KEY_CPU_LITTLE_MIN_FREQ = "cpu_little_min_frequency";
     static final String KEY_CPU_LITTLE_MAX_FREQ = "cpu_little_max_frequency";
@@ -95,19 +115,28 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
 
     // ZRAM & VM keys
     static final String KEY_ZRAM_ENABLE = "zram_enable";
+    static final String KEY_ZRAM_LIVE_STATS = "zram_live_stats";
     static final String KEY_ZRAM_SIZE = "zram_size";
     static final String KEY_ZRAM_ALGO = "zram_algorithm";
     static final String KEY_VM_SWAPPINESS = "vm_swappiness";
     static final String KEY_VM_VFS_PRESSURE = "vm_vfs_cache_pressure";
     static final String KEY_VM_PAGE_CLUSTER = "vm_page_cluster";
     static final String KEY_VM_DIRTY_PROFILE = "vm_dirty_profile";
+    static final String KEY_VM_WATERMARK_SCALE = "vm_watermark_scale";
+    static final String KEY_VM_DROP_CACHES = "vm_drop_caches";
 
     // I/O & Network keys
     static final String KEY_IO_ENABLE = "io_enable";
     static final String KEY_IO_SCHEDULER = "io_scheduler";
     static final String KEY_IO_READ_AHEAD = "io_read_ahead";
+    static final String KEY_IO_STATS = "io_stats";
+    static final String KEY_IO_ADD_RANDOM = "io_add_random";
+    static final String KEY_IO_UFS_CLKSCALE = "io_ufs_clkscale";
     static final String KEY_NET_ENABLE = "net_enable";
     static final String KEY_NET_TCP_CONGESTION = "net_tcp_congestion";
+    static final String KEY_NET_QDISC = "net_qdisc";
+    static final String KEY_NET_TCP_FASTOPEN = "net_tcp_fastopen";
+    static final String KEY_NET_TCP_ECN = "net_tcp_ecn";
 
     // Persisted stock ZRAM/VM/IO/Net defaults
     private static final String KEY_STOCK_ZRAM_SIZE = "stock_zram_size";
@@ -130,6 +159,10 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
     // Live monitor
     private Preference mLiveCpuClocksPref;
     private Preference mLiveGpuTempPref;
+    private TextView mLiveTempText;
+    private TextView mLiveCpuText;
+    private TextView mLiveGpuText;
+    private TextView mLiveMemText;
     private final Handler mLiveHandler = new Handler(Looper.getMainLooper());
     private final Runnable mLiveUpdater = new Runnable() {
         @Override
@@ -141,12 +174,39 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
 
     // General preferences
     private ListPreference mPowerPresetPref;
+    private SwitchPreferenceCompat mAutoBatteryPref;
+    private CustomSeekBarPreference mAutoBatteryLevelPref;
+    private Preference mExportProfilePref;
+    private Preference mImportProfilePref;
     private Preference mResetDefaultsPref;
     private Preference mNavCpuPref;
     private Preference mNavGpuPref;
     private Preference mNavZramPref;
     private Preference mNavIoPref;
     private Preference mNavNetPref;
+
+    private final ActivityResultLauncher<String> mExportLauncher =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"),
+                    uri -> {
+                        if (uri == null || getContext() == null) return;
+                        boolean ok = PowertoolsProfileIO.exportToUri(requireContext(), uri);
+                        Toast.makeText(requireContext(),
+                                ok ? R.string.powertools_export_done : R.string.powertools_export_failed,
+                                Toast.LENGTH_SHORT).show();
+                    });
+
+    private final ActivityResultLauncher<String[]> mImportLauncher =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(),
+                    uri -> {
+                        if (uri == null || getContext() == null) return;
+                        boolean ok = PowertoolsProfileIO.importFromUri(requireContext(), uri);
+                        Toast.makeText(requireContext(),
+                                ok ? R.string.powertools_import_done : R.string.powertools_import_failed,
+                                Toast.LENGTH_SHORT).show();
+                        if (ok) {
+                            updateUI();
+                        }
+                    });
 
     // GPU preferences
     private SwitchPreferenceCompat mGpuEnablePref;
@@ -155,9 +215,25 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
     private ListPreference mGpuGovernorPref;
     private SwitchPreferenceCompat mGpuAdrenoIdlerPref;
     private ListPreference mGpuIdleTimerPref;
+    private SwitchPreferenceCompat mGpuNoNapPref;
+    private SwitchPreferenceCompat mGpuBusSplitPref;
+    private SwitchPreferenceCompat mGpuThrottlingPref;
 
     // CPU preferences
     private SwitchPreferenceCompat mCpuEnablePref;
+    private SwitchPreferenceCompat mCpuPrimeOfflinePref;
+    private ListPreference mCpuBgCpusetPref;
+
+    // ZRAM / IO / Net extended preferences
+    private Preference mZramLiveStatsPref;
+    private ListPreference mVmWatermarkScalePref;
+    private Preference mVmDropCachesPref;
+    private SwitchPreferenceCompat mIoStatsPref;
+    private SwitchPreferenceCompat mIoAddRandomPref;
+    private SwitchPreferenceCompat mIoUfsClkScalePref;
+    private ListPreference mNetQdiscPref;
+    private SwitchPreferenceCompat mNetTcpFastOpenPref;
+    private SwitchPreferenceCompat mNetTcpEcnPref;
     private ListPreference mCpuInputBoostPref;
     private ListPreference mCpuWaltProfilePref;
     private SwitchPreferenceCompat mCpuLimitPrimePref;
@@ -360,12 +436,41 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
     }
 
     private void setupGeneralTab() {
+        setHasOptionsMenu(true);
+        LayoutPreference liveCard = findPreference("live_monitor_card");
+        if (liveCard != null) {
+            mLiveTempText = liveCard.findViewById(R.id.pt_live_temp);
+            mLiveCpuText = liveCard.findViewById(R.id.pt_live_cpu);
+            mLiveGpuText = liveCard.findViewById(R.id.pt_live_gpu);
+            mLiveMemText = liveCard.findViewById(R.id.pt_live_mem);
+        }
         mLiveCpuClocksPref = findPreference(KEY_LIVE_CPU_CLOCKS);
         mLiveGpuTempPref = findPreference(KEY_LIVE_GPU_TEMP);
 
         mPowerPresetPref = findPreference(KEY_POWER_PRESET);
         if (mPowerPresetPref != null) {
             mPowerPresetPref.setOnPreferenceChangeListener(this);
+        }
+        mAutoBatteryPref = findPreference(KEY_AUTO_BATTERY);
+        mAutoBatteryLevelPref = findPreference(KEY_AUTO_BATTERY_LEVEL);
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
+        boolean autoBatt = prefs.getBoolean(KEY_AUTO_BATTERY, false);
+        if (mAutoBatteryPref != null) {
+            mAutoBatteryPref.setChecked(autoBatt);
+            mAutoBatteryPref.setOnPreferenceChangeListener(this);
+        }
+        if (mAutoBatteryLevelPref != null) {
+            mAutoBatteryLevelPref.setValue(prefs.getInt(KEY_AUTO_BATTERY_LEVEL, 20));
+            mAutoBatteryLevelPref.setEnabled(autoBatt);
+            mAutoBatteryLevelPref.setOnPreferenceChangeListener(this);
+        }
+        mExportProfilePref = findPreference(KEY_EXPORT_PROFILE);
+        if (mExportProfilePref != null) {
+            mExportProfilePref.setOnPreferenceClickListener(this);
+        }
+        mImportProfilePref = findPreference(KEY_IMPORT_PROFILE);
+        if (mImportProfilePref != null) {
+            mImportProfilePref.setOnPreferenceClickListener(this);
         }
         mResetDefaultsPref = findPreference(KEY_RESET_DEFAULTS);
         if (mResetDefaultsPref != null) {
@@ -433,6 +538,30 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
                 mGpuIdleTimerPref.setValue(curTimer);
             }
         }
+
+        SharedPreferences gpuPrefs =
+                PreferenceManager.getDefaultSharedPreferences(requireContext());
+        mGpuNoNapPref = findPreference(KEY_GPU_NO_NAP);
+        if (mGpuNoNapPref != null) {
+            if (!gpuPrefs.contains(KEY_GPU_NO_NAP)) {
+                mGpuNoNapPref.setChecked(GPUUtils.isNoNapEnabled());
+            }
+            mGpuNoNapPref.setOnPreferenceChangeListener(this);
+        }
+        mGpuBusSplitPref = findPreference(KEY_GPU_BUS_SPLIT);
+        if (mGpuBusSplitPref != null) {
+            if (!gpuPrefs.contains(KEY_GPU_BUS_SPLIT)) {
+                mGpuBusSplitPref.setChecked(GPUUtils.isBusSplitEnabled());
+            }
+            mGpuBusSplitPref.setOnPreferenceChangeListener(this);
+        }
+        mGpuThrottlingPref = findPreference(KEY_GPU_THROTTLING);
+        if (mGpuThrottlingPref != null) {
+            if (!gpuPrefs.contains(KEY_GPU_THROTTLING)) {
+                mGpuThrottlingPref.setChecked(GPUUtils.isThrottlingEnabled());
+            }
+            mGpuThrottlingPref.setOnPreferenceChangeListener(this);
+        }
     }
 
     private void setupCpuTab() {
@@ -451,6 +580,20 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
         mCpuLimitPrimePref = findPreference(KEY_CPU_LIMIT_PRIME);
         if (mCpuLimitPrimePref != null) {
             mCpuLimitPrimePref.setOnPreferenceChangeListener(this);
+        }
+        mCpuPrimeOfflinePref = findPreference(KEY_CPU_PRIME_OFFLINE);
+        if (mCpuPrimeOfflinePref != null) {
+            SharedPreferences cpuPrefs =
+                    PreferenceManager.getDefaultSharedPreferences(requireContext());
+            if (!cpuPrefs.contains(KEY_CPU_PRIME_OFFLINE)) {
+                mCpuPrimeOfflinePref.setChecked(!CPUUtils.isPrimeCoreOnline());
+            }
+            mCpuPrimeOfflinePref.setOnPreferenceChangeListener(this);
+        }
+        mCpuBgCpusetPref = findPreference(KEY_CPU_BG_CPUSET);
+        if (mCpuBgCpusetPref != null) {
+            String curBg = CPUUtils.getBackgroundCpuset();
+            initStaticListPref(mCpuBgCpusetPref, !TextUtils.isEmpty(curBg) ? curBg : "0-3");
         }
         mCpuUclampProfilePref = findPreference(KEY_CPU_UCLAMP_PROFILE);
         if (mCpuUclampProfilePref != null) {
@@ -481,12 +624,18 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
 
     private void setupZramTab() {
         mZramEnablePref = findPreference(KEY_ZRAM_ENABLE);
+        mZramLiveStatsPref = findPreference(KEY_ZRAM_LIVE_STATS);
         mZramSizePref = findPreference(KEY_ZRAM_SIZE);
         mZramAlgoPref = findPreference(KEY_ZRAM_ALGO);
         mVmSwappinessPref = findPreference(KEY_VM_SWAPPINESS);
         mVmVfsPressurePref = findPreference(KEY_VM_VFS_PRESSURE);
         mVmPageClusterPref = findPreference(KEY_VM_PAGE_CLUSTER);
         mVmDirtyProfilePref = findPreference(KEY_VM_DIRTY_PROFILE);
+        mVmWatermarkScalePref = findPreference(KEY_VM_WATERMARK_SCALE);
+        mVmDropCachesPref = findPreference(KEY_VM_DROP_CACHES);
+        if (mVmDropCachesPref != null) {
+            mVmDropCachesPref.setOnPreferenceClickListener(this);
+        }
 
         if (mZramEnablePref != null) {
             mZramEnablePref.setOnPreferenceChangeListener(this);
@@ -511,12 +660,17 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
                 !TextUtils.isEmpty(curCluster) ? curCluster : mVmDefaultPageCluster);
         initStaticListPref(mVmDirtyProfilePref,
                 !TextUtils.isEmpty(curDirty) ? curDirty : mVmDefaultDirtyProfile);
+        String curWm = ZramUtils.getCurrentWatermarkScale();
+        initStaticListPref(mVmWatermarkScalePref, !TextUtils.isEmpty(curWm) ? curWm : "10");
     }
 
     private void setupIoTab() {
         mIoEnablePref = findPreference(KEY_IO_ENABLE);
         mIoSchedulerPref = findPreference(KEY_IO_SCHEDULER);
         mIoReadAheadPref = findPreference(KEY_IO_READ_AHEAD);
+        mIoStatsPref = findPreference(KEY_IO_STATS);
+        mIoAddRandomPref = findPreference(KEY_IO_ADD_RANDOM);
+        mIoUfsClkScalePref = findPreference(KEY_IO_UFS_CLKSCALE);
 
         if (mIoEnablePref != null) {
             mIoEnablePref.setOnPreferenceChangeListener(this);
@@ -530,11 +684,39 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
         String curRa = IoNetUtils.getCurrentReadAheadKb();
         initStaticListPref(mIoReadAheadPref,
                 !TextUtils.isEmpty(curRa) ? curRa : mIoDefaultReadAhead);
+
+        SharedPreferences ioPrefs =
+                PreferenceManager.getDefaultSharedPreferences(requireContext());
+        if (mIoStatsPref != null) {
+            if (!ioPrefs.contains(KEY_IO_STATS)) {
+                mIoStatsPref.setChecked(IoNetUtils.isIoStatsEnabled());
+            }
+            mIoStatsPref.setOnPreferenceChangeListener(this);
+        }
+        if (mIoAddRandomPref != null) {
+            if (!ioPrefs.contains(KEY_IO_ADD_RANDOM)) {
+                mIoAddRandomPref.setChecked(IoNetUtils.isAddRandomEnabled());
+            }
+            mIoAddRandomPref.setOnPreferenceChangeListener(this);
+        }
+        if (mIoUfsClkScalePref != null) {
+            boolean ufsAvail = IoNetUtils.isUfsClkScaleAvailable();
+            mIoUfsClkScalePref.setVisible(ufsAvail);
+            if (ufsAvail) {
+                if (!ioPrefs.contains(KEY_IO_UFS_CLKSCALE)) {
+                    mIoUfsClkScalePref.setChecked(IoNetUtils.isUfsClkScaleEnabled());
+                }
+                mIoUfsClkScalePref.setOnPreferenceChangeListener(this);
+            }
+        }
     }
 
     private void setupNetTab() {
         mNetEnablePref = findPreference(KEY_NET_ENABLE);
         mNetTcpPref = findPreference(KEY_NET_TCP_CONGESTION);
+        mNetQdiscPref = findPreference(KEY_NET_QDISC);
+        mNetTcpFastOpenPref = findPreference(KEY_NET_TCP_FASTOPEN);
+        mNetTcpEcnPref = findPreference(KEY_NET_TCP_ECN);
 
         if (mNetEnablePref != null) {
             mNetEnablePref.setOnPreferenceChangeListener(this);
@@ -544,6 +726,24 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
         String curTcp = IoNetUtils.getCurrentTcpAlgorithm();
         configureListPref(mNetTcpPref, tcps, tcps,
                 !TextUtils.isEmpty(curTcp) ? curTcp : mNetDefaultTcp);
+
+        String curQdisc = IoNetUtils.getCurrentQdisc();
+        initStaticListPref(mNetQdiscPref, !TextUtils.isEmpty(curQdisc) ? curQdisc : "fq_codel");
+
+        SharedPreferences netPrefs =
+                PreferenceManager.getDefaultSharedPreferences(requireContext());
+        if (mNetTcpFastOpenPref != null) {
+            if (!netPrefs.contains(KEY_NET_TCP_FASTOPEN)) {
+                mNetTcpFastOpenPref.setChecked(IoNetUtils.isTcpFastOpenEnabled());
+            }
+            mNetTcpFastOpenPref.setOnPreferenceChangeListener(this);
+        }
+        if (mNetTcpEcnPref != null) {
+            if (!netPrefs.contains(KEY_NET_TCP_ECN)) {
+                mNetTcpEcnPref.setChecked(IoNetUtils.isTcpEcnEnabled());
+            }
+            mNetTcpEcnPref.setOnPreferenceChangeListener(this);
+        }
     }
 
     private interface StringConsumer {
@@ -612,7 +812,7 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
         PreferenceManager.getDefaultSharedPreferences(requireContext())
                 .registerOnSharedPreferenceChangeListener(this);
         updateUI();
-        if (mCurrentTab == TAB_GENERAL) {
+        if (mCurrentTab == TAB_GENERAL || mCurrentTab == TAB_ZRAM) {
             mLiveHandler.removeCallbacks(mLiveUpdater);
             mLiveHandler.post(mLiveUpdater);
         }
@@ -626,35 +826,93 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
                 .unregisterOnSharedPreferenceChangeListener(this);
     }
 
+    @Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        if (mCurrentTab == TAB_GENERAL) {
+            inflater.inflate(R.menu.saturation_menu, menu);
+        }
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (mCurrentTab == TAB_GENERAL && item.getItemId() == R.id.add_tile) {
+            TileUtils.requestAddTileService(
+                    requireContext(),
+                    PowerProfileTileService.class,
+                    R.string.powerprofile_tile_label,
+                    R.drawable.ic_thermal_balance);
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
     private void updateLiveMonitor() {
         if (!isAdded() || getContext() == null) {
             return;
         }
+        int little = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_LITTLE);
+        int big = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_BIG);
+        int prime = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_PRIME);
+        String lStr = little > 0 ? little + " MHz" : "--";
+        String bStr = big > 0 ? big + " MHz" : "--";
+        String pStr = CPUUtils.isPrimeCoreOnline()
+                ? (prime > 0 ? prime + " MHz" : "--") : "OFF";
+        String cpuLine = "CPU  L: " + lStr + "  •  B: " + bStr + "  •  P: " + pStr;
+
+        int gpuMhz = GPUUtils.getCurrentClockMhz();
+        int gpuBusy = GPUUtils.getBusyPercentage();
+        String gpuStr = gpuMhz > 0 ? gpuMhz + " MHz" : "--";
+        String gpuLine = "GPU  " + gpuStr + (gpuBusy >= 0 ? " (" + gpuBusy + "%)" : "");
+
+        String tempStr = "--";
+        Intent battery = requireContext().registerReceiver(
+                null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        if (battery != null) {
+            int tempTenths = battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1);
+            if (tempTenths > 0) {
+                tempStr = String.format(Locale.getDefault(), "%.1f °C", tempTenths / 10.0f);
+            }
+        }
+
+        if (mLiveCpuText != null) mLiveCpuText.setText(cpuLine);
+        if (mLiveGpuText != null) mLiveGpuText.setText(gpuLine);
+        if (mLiveTempText != null) mLiveTempText.setText(tempStr);
+
+        if (mLiveMemText != null) {
+            ActivityManager am = requireContext().getSystemService(ActivityManager.class);
+            StringBuilder memSb = new StringBuilder();
+            if (am != null) {
+                ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
+                am.getMemoryInfo(mi);
+                long usedMb = (mi.totalMem - mi.availMem) / (1024L * 1024L);
+                long totalMb = mi.totalMem / (1024L * 1024L);
+                memSb.append("RAM  ").append(usedMb).append("/").append(totalMb).append(" MB");
+            }
+            ZramUtils.ZramStats zs = ZramUtils.readLiveStats();
+            if (zs != null) {
+                if (memSb.length() > 0) memSb.append("  •  ");
+                memSb.append(String.format(Locale.getDefault(),
+                        "ZRAM %d/%d MB (%.1fx)", zs.origMb, zs.diskMb, zs.ratio));
+            }
+            mLiveMemText.setText(memSb.length() > 0 ? memSb.toString() : "--");
+        }
+
+        if (mZramLiveStatsPref != null) {
+            ZramUtils.ZramStats zs = ZramUtils.readLiveStats();
+            if (zs != null) {
+                mZramLiveStatsPref.setSummary(String.format(Locale.getDefault(),
+                        "%d MB → %d MB (%.2fx) • %d MB max",
+                        zs.origMb, zs.compMb, zs.ratio, zs.diskMb));
+            } else {
+                mZramLiveStatsPref.setSummary(R.string.battery_health_unavailable);
+            }
+        }
+
         if (mLiveCpuClocksPref != null) {
-            int little = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_LITTLE);
-            int big = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_BIG);
-            int prime = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_PRIME);
-            String lStr = little > 0 ? little + " MHz" : "--";
-            String bStr = big > 0 ? big + " MHz" : "--";
-            String pStr = prime > 0 ? prime + " MHz" : "--";
-            mLiveCpuClocksPref.setSummary(
-                    "Little: " + lStr + "  •  Big: " + bStr + "  •  Prime: " + pStr);
+            mLiveCpuClocksPref.setSummary(cpuLine);
         }
         if (mLiveGpuTempPref != null) {
-            int gpuMhz = GPUUtils.getCurrentClockMhz();
-            String gpuStr = gpuMhz > 0 ? gpuMhz + " MHz" : "--";
-            String tempStr = "--";
-            Intent battery = requireContext().registerReceiver(
-                    null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-            if (battery != null) {
-                int tempTenths = battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1);
-                if (tempTenths > 0) {
-                    tempStr = String.format(Locale.getDefault(), "%.1f °C", tempTenths / 10.0f);
-                }
-            }
-            mLiveGpuTempPref.setSummary(
-                    "GPU: " + gpuStr + "  •  " + getString(R.string.battery_health_temp_title)
-                            + ": " + tempStr);
+            mLiveGpuTempPref.setSummary(gpuLine + "  •  " + tempStr);
         }
     }
 
@@ -810,24 +1068,30 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
         if (mGpuIdleTimerPref != null) {
             mGpuIdleTimerPref.setEnabled(enabled);
         }
+        if (mGpuNoNapPref != null) mGpuNoNapPref.setEnabled(enabled);
+        if (mGpuBusSplitPref != null) mGpuBusSplitPref.setEnabled(enabled);
+        if (mGpuThrottlingPref != null) mGpuThrottlingPref.setEnabled(enabled);
     }
 
     private void setCpuPrefsEnabled(boolean enabled) {
         if (mCpuInputBoostPref != null) mCpuInputBoostPref.setEnabled(enabled);
         if (mCpuWaltProfilePref != null) mCpuWaltProfilePref.setEnabled(enabled);
         if (mCpuLimitPrimePref != null) mCpuLimitPrimePref.setEnabled(enabled);
+        if (mCpuPrimeOfflinePref != null) mCpuPrimeOfflinePref.setEnabled(enabled);
+        if (mCpuBgCpusetPref != null) mCpuBgCpusetPref.setEnabled(enabled);
         if (mCpuUclampProfilePref != null) mCpuUclampProfilePref.setEnabled(enabled);
 
         boolean primeLimited = mCpuLimitPrimePref != null && mCpuLimitPrimePref.isChecked();
+        boolean primeOffline = mCpuPrimeOfflinePref != null && mCpuPrimeOfflinePref.isChecked();
         setListPrefEnabled(mCpuLittleMinFreqPref, enabled);
         setListPrefEnabled(mCpuLittleMaxFreqPref, enabled);
         setListPrefEnabled(mCpuLittleGovernorPref, enabled);
         setListPrefEnabled(mCpuBigMinFreqPref, enabled);
         setListPrefEnabled(mCpuBigMaxFreqPref, enabled);
         setListPrefEnabled(mCpuBigGovernorPref, enabled);
-        setListPrefEnabled(mCpuPrimeMinFreqPref, enabled);
-        setListPrefEnabled(mCpuPrimeMaxFreqPref, enabled && !primeLimited);
-        setListPrefEnabled(mCpuPrimeGovernorPref, enabled);
+        setListPrefEnabled(mCpuPrimeMinFreqPref, enabled && !primeOffline);
+        setListPrefEnabled(mCpuPrimeMaxFreqPref, enabled && !primeLimited && !primeOffline);
+        setListPrefEnabled(mCpuPrimeGovernorPref, enabled && !primeOffline);
     }
 
     private void setZramPrefsEnabled(boolean enabled) {
@@ -837,15 +1101,24 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
         if (mVmVfsPressurePref != null) mVmVfsPressurePref.setEnabled(enabled);
         if (mVmPageClusterPref != null) mVmPageClusterPref.setEnabled(enabled);
         if (mVmDirtyProfilePref != null) mVmDirtyProfilePref.setEnabled(enabled);
+        if (mVmWatermarkScalePref != null) mVmWatermarkScalePref.setEnabled(enabled);
     }
 
     private void setIoPrefsEnabled(boolean enabled) {
         setListPrefEnabled(mIoSchedulerPref, enabled);
         if (mIoReadAheadPref != null) mIoReadAheadPref.setEnabled(enabled);
+        if (mIoStatsPref != null) mIoStatsPref.setEnabled(enabled);
+        if (mIoAddRandomPref != null) mIoAddRandomPref.setEnabled(enabled);
+        if (mIoUfsClkScalePref != null && mIoUfsClkScalePref.isVisible()) {
+            mIoUfsClkScalePref.setEnabled(enabled);
+        }
     }
 
     private void setNetPrefsEnabled(boolean enabled) {
         setListPrefEnabled(mNetTcpPref, enabled);
+        if (mNetQdiscPref != null) mNetQdiscPref.setEnabled(enabled);
+        if (mNetTcpFastOpenPref != null) mNetTcpFastOpenPref.setEnabled(enabled);
+        if (mNetTcpEcnPref != null) mNetTcpEcnPref.setEnabled(enabled);
     }
 
     private void setListPrefEnabled(ListPreference pref, boolean enabled) {
@@ -1186,6 +1459,20 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
             openSection(TAB_NET, R.string.powertools_net_category);
             return true;
         }
+        if (preference == mExportProfilePref) {
+            mExportLauncher.launch("powertools_profile.json");
+            return true;
+        }
+        if (preference == mImportProfilePref) {
+            mImportLauncher.launch(new String[] { "application/json", "text/plain", "*/*" });
+            return true;
+        }
+        if (preference == mVmDropCachesPref) {
+            ZramUtils.dropCaches();
+            Toast.makeText(getActivity(),
+                    R.string.powertools_vm_drop_caches_done, Toast.LENGTH_SHORT).show();
+            return true;
+        }
         if (preference == mResetDefaultsPref) {
             restoreGpuDefaults();
             restoreCpuDefaults();
@@ -1213,6 +1500,27 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mPowerPresetPref) {
             applyPreset(newValue.toString());
+            return true;
+        }
+        if (preference == mAutoBatteryPref) {
+            boolean enabled = (Boolean) newValue;
+            PreferenceManager.getDefaultSharedPreferences(requireContext()).edit()
+                    .putBoolean(KEY_AUTO_BATTERY, enabled).apply();
+            if (mAutoBatteryLevelPref != null) {
+                mAutoBatteryLevelPref.setEnabled(enabled);
+            }
+            Intent svc = new Intent(requireContext(), PowertoolsAutoBatteryService.class);
+            if (enabled) {
+                requireContext().startServiceAsUser(svc, UserHandle.CURRENT);
+            } else {
+                requireContext().stopServiceAsUser(svc, UserHandle.CURRENT);
+            }
+            return true;
+        }
+        if (preference == mAutoBatteryLevelPref) {
+            int level = (Integer) newValue;
+            PreferenceManager.getDefaultSharedPreferences(requireContext()).edit()
+                    .putInt(KEY_AUTO_BATTERY_LEVEL, level).apply();
             return true;
         }
 
@@ -1468,6 +1776,68 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
         }
         if (preference == mNetTcpPref) {
             IoNetUtils.setTcpCongestion(newValue.toString());
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mNetQdiscPref) {
+            IoNetUtils.setQdisc(newValue.toString());
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mNetTcpFastOpenPref) {
+            IoNetUtils.setTcpFastOpen((Boolean) newValue);
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mNetTcpEcnPref) {
+            IoNetUtils.setTcpEcn((Boolean) newValue);
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mGpuNoNapPref) {
+            GPUUtils.setNoNap((Boolean) newValue);
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mGpuBusSplitPref) {
+            GPUUtils.setBusSplit((Boolean) newValue);
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mGpuThrottlingPref) {
+            GPUUtils.setThrottling((Boolean) newValue);
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mCpuPrimeOfflinePref) {
+            boolean offline = (Boolean) newValue;
+            CPUUtils.setPrimeCoreOnline(!offline);
+            setCpuPrefsEnabled(mCpuEnablePref == null || mCpuEnablePref.isChecked());
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mCpuBgCpusetPref) {
+            CPUUtils.setBackgroundCpuset(newValue.toString());
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mVmWatermarkScalePref) {
+            ZramUtils.setWatermarkScale(newValue.toString());
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mIoStatsPref) {
+            IoNetUtils.setIoStats((Boolean) newValue);
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mIoAddRandomPref) {
+            IoNetUtils.setAddRandom((Boolean) newValue);
+            markCustomPreset();
+            return true;
+        }
+        if (preference == mIoUfsClkScalePref) {
+            IoNetUtils.setUfsClkScale((Boolean) newValue);
             markCustomPreset();
             return true;
         }

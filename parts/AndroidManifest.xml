@@ -457,6 +457,10 @@
 
         <!-- Powertools Quick Settings Tile Service -->
         <service
+            android:name=".powertools.PowertoolsAutoBatteryService"
+            android:exported="false" />
+
+        <service
             android:name=".powertools.PowerProfileTileService"
             android:label="@string/powerprofile_tile_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"

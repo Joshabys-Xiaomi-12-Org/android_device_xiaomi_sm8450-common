@@ -28,10 +28,17 @@ public final class IoNetUtils {
 
     private static final String IO_SCHEDULER_PATH = "/sys/block/sda/queue/scheduler";
     private static final String IO_READ_AHEAD_PATH = "/sys/block/sda/queue/read_ahead_kb";
+    private static final String IO_STATS_PATH = "/sys/block/sda/queue/iostats";
+    private static final String IO_ADD_RANDOM_PATH = "/sys/block/sda/queue/add_random";
+    private static final String UFS_CLKSCALE_PATH =
+            "/sys/bus/platform/devices/1d84000.ufshc/clkscale_enable";
     private static final String TCP_AVAILABLE_PATH =
             "/proc/sys/net/ipv4/tcp_available_congestion_control";
     private static final String TCP_CURRENT_PATH =
             "/proc/sys/net/ipv4/tcp_congestion_control";
+    private static final String NET_QDISC_PATH = "/proc/sys/net/core/default_qdisc";
+    private static final String NET_TCP_FASTOPEN_PATH = "/proc/sys/net/ipv4/tcp_fastopen";
+    private static final String NET_TCP_ECN_PATH = "/proc/sys/net/ipv4/tcp_ecn";
 
     private static final String[] FALLBACK_SCHEDULERS = {
             "mq-deadline", "kyber", "bfq", "none"
@@ -111,5 +118,72 @@ public final class IoNetUtils {
         if (!TextUtils.isEmpty(algo)) {
             SystemProperties.set("sys.parts.net.tcp_congestion", algo);
         }
+    }
+
+    public static String getCurrentQdisc() {
+        String raw = FileUtils.readOneLine(NET_QDISC_PATH);
+        return raw != null ? raw.trim() : null;
+    }
+
+    public static void setQdisc(String qdisc) {
+        if (!TextUtils.isEmpty(qdisc)) {
+            SystemProperties.set("sys.parts.net.qdisc", qdisc);
+        }
+    }
+
+    public static boolean isTcpFastOpenEnabled() {
+        String raw = FileUtils.readOneLine(NET_TCP_FASTOPEN_PATH);
+        if (TextUtils.isEmpty(raw)) {
+            return false;
+        }
+        try {
+            return Integer.parseInt(raw.trim()) >= 3;
+        } catch (NumberFormatException ignored) {
+            return false;
+        }
+    }
+
+    public static void setTcpFastOpen(boolean enabled) {
+        SystemProperties.set("sys.parts.net.tcp_fastopen", enabled ? "3" : "1");
+    }
+
+    public static boolean isTcpEcnEnabled() {
+        String raw = FileUtils.readOneLine(NET_TCP_ECN_PATH);
+        return raw != null && "1".equals(raw.trim());
+    }
+
+    public static void setTcpEcn(boolean enabled) {
+        SystemProperties.set("sys.parts.net.tcp_ecn", enabled ? "1" : "2");
+    }
+
+    public static boolean isIoStatsEnabled() {
+        String raw = FileUtils.readOneLine(IO_STATS_PATH);
+        return raw == null || !"0".equals(raw.trim());
+    }
+
+    public static void setIoStats(boolean enabled) {
+        SystemProperties.set("sys.parts.io.iostats", enabled ? "1" : "0");
+    }
+
+    public static boolean isAddRandomEnabled() {
+        String raw = FileUtils.readOneLine(IO_ADD_RANDOM_PATH);
+        return raw == null || !"0".equals(raw.trim());
+    }
+
+    public static void setAddRandom(boolean enabled) {
+        SystemProperties.set("sys.parts.io.add_random", enabled ? "1" : "0");
+    }
+
+    public static boolean isUfsClkScaleAvailable() {
+        return FileUtils.fileExists(UFS_CLKSCALE_PATH);
+    }
+
+    public static boolean isUfsClkScaleEnabled() {
+        String raw = FileUtils.readOneLine(UFS_CLKSCALE_PATH);
+        return raw == null || !"0".equals(raw.trim());
+    }
+
+    public static void setUfsClkScale(boolean enabled) {
+        SystemProperties.set("sys.parts.io.ufs_clkscale", enabled ? "1" : "0");
     }
 }
