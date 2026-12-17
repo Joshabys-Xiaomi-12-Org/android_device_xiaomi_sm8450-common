@@ -5,6 +5,7 @@
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/thermal_brightness_title">
 
     <com.android.settingslib.widget.MainSwitchPreference
@@ -12,6 +13,27 @@
         android:title="@string/thermal_brightness_title"
         android:summary="@string/thermal_brightness_switch_summary"
         android:defaultValue="false" />
+
+    <PreferenceCategory
+        android:title="@string/thermal_brightness_safety_category">
+
+        <SwitchPreferenceCompat
+            android:key="thermal_brightness_cutoff_enabled"
+            android:title="@string/thermal_brightness_cutoff_title"
+            android:summary="@string/thermal_brightness_cutoff_summary"
+            android:defaultValue="false" />
+
+        <org.lineageos.settings.CustomSeekBarPreference
+            android:key="thermal_brightness_cutoff_temp"
+            android:title="@string/thermal_brightness_cutoff_temp_title"
+            android:min="40"
+            android:max="50"
+            android:defaultValue="45"
+            android:persistent="false"
+            app:interval="1"
+            app:units="°C"
+            app:continuousUpdates="true" />
+    </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference
         android:key="thermal_brightness_footer"

@@ -215,11 +215,6 @@
     <string name="thermal_disable_title">Désactiver le contrôle thermique (mi_thermald)</string>
     <string name="thermal_disable_summary">Arrête complètement mi_thermald jusqu\'au prochain redémarrage</string>
     <string name="thermal_disable_warning">L\'arrêt de mi_thermald désactive la régulation thermique de Xiaomi, y compris les limites de batterie et de charge rapide. Tant qu\'il est désactivé, les profils globaux, automatiques et par application, la tuile des paramètres rapides et l\'Éditeur Thermique seront indisponibles. L\'appareil peut surchauffer. Il est automatiquement rétabli au redémarrage. Continuer ?</string>
-    <string name="powertools_tab_ionet">I/O &amp; Réseau</string>
-    <string name="powertools_ionet_category">I/O et Réseau</string>
-    <string name="powertools_ionet_enable_title">Activer l\'optimiseur I/O et réseau</string>
-    <string name="powertools_ionet_enable_summary">Activer ou désactiver le réglage du stockage I/O et réseau TCP</string>
-    <string name="powertools_ionet_config_category">Configurer I/O et Réseau</string>
     <string name="powertools_io_scheduler_title">Ordonnanceur I/O</string>
     <string name="powertools_io_read_ahead_title">Lecture anticipée (Read-Ahead)</string>
     <string name="powertools_net_tcp_title">Contrôle de congestion TCP</string>

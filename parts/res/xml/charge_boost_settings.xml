@@ -14,6 +14,12 @@
         android:summary="@string/charge_boost_switch_summary"
         android:defaultValue="true" />
 
+    <Preference
+        android:key="charge_boost_live_status"
+        android:title="@string/charge_boost_live_status_title"
+        android:summary="@string/battery_health_unavailable"
+        android:selectable="false" />
+
     <SwitchPreferenceCompat
         android:key="charge_boost_force_auth"
         android:title="@string/charge_boost_force_auth_title"

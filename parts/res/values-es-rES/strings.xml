@@ -215,11 +215,6 @@
     <string name="thermal_disable_title">Desactivar control térmico (mi_thermald)</string>
     <string name="thermal_disable_summary">Detiene mi_thermald por completo hasta el próximo reinicio</string>
     <string name="thermal_disable_warning">Detener mi_thermald desactiva la limitación térmica de Xiaomi, incluidos los límites de batería y carga rápida. Mientras esté desactivado, no estarán disponibles los perfiles térmicos globales, automáticos ni por app, el ajuste rápido ni el Editor Térmico. El dispositivo puede sobrecalentarse. Se restaura automáticamente al reiniciar. ¿Continuar?</string>
-    <string name="powertools_tab_ionet">I/O y Red</string>
-    <string name="powertools_ionet_category">I/O y Red</string>
-    <string name="powertools_ionet_enable_title">Activar optimizador de I/O y red</string>
-    <string name="powertools_ionet_enable_summary">Activar o desactivar ajustes de almacenamiento I/O y red TCP</string>
-    <string name="powertools_ionet_config_category">Configurar I/O y Red</string>
     <string name="powertools_io_scheduler_title">Planificador de I/O</string>
     <string name="powertools_io_read_ahead_title">Lectura anticipada (Read-Ahead)</string>
     <string name="powertools_net_tcp_title">Control de congestión TCP</string>
@@ -309,4 +304,33 @@
     <string name="reverse_charge_power_save">No disponible con el Ahorro de batería activado</string>
     <string name="reverse_charge_low_battery">Nivel de batería demasiado bajo (menos del 15%)</string>
     <string name="reverse_charge_footer">Comparte energía de tu batería con otros dispositivos compatibles con Qi como auriculares o teléfonos. No está disponible con el Ahorro de batería activo o por debajo del 15%.</string>
+
+    <!-- XiaomiParts Enhancements -->
+    <string name="bypass_charge_auto_category">Automatización</string>
+    <string name="bypass_charge_auto_limit_title">Bypass automático al límite de carga</string>
+    <string name="bypass_charge_auto_limit_summary">Cambia a alimentación directa al alcanzar el porcentaje configurado</string>
+    <string name="bypass_charge_limit_title">Límite de carga</string>
+    <string name="bypass_charge_auto_games_title">Bypass automático en juegos</string>
+    <string name="bypass_charge_auto_games_summary">Activa el bypass automáticamente al cargar en apps con perfil térmico de juegos</string>
+    <string name="charge_boost_live_status_title">Estado de carga en vivo</string>
+    <string name="charge_boost_stage_fast">Nivel térmico del kernel: Carga rápida activa (&lt; 44 °C)</string>
+    <string name="charge_boost_stage_moderate">Nivel térmico del kernel: Carga moderada (44–46 °C)</string>
+    <string name="charge_boost_stage_throttled">Nivel térmico del kernel: Protección térmica activa (≥ 46 °C)</string>
+    <string name="reverse_charge_min_battery_title">Nivel mínimo de batería</string>
+    <string name="reverse_charge_low_battery_dynamic">La batería debe tener al menos %1$d%% para activar la carga inversa</string>
+    <string name="battery_health_charger_title">Protocolo del cargador</string>
+    <string name="battery_health_charger_unplugged">Desconectado</string>
+    <string name="battery_health_bypass_active">Bypass activo</string>
+    <string name="thermal_brightness_safety_category">Protección térmica</string>
+    <string name="thermal_brightness_cutoff_title">Corte automático por temperatura</string>
+    <string name="thermal_brightness_cutoff_summary">Reactiva temporalmente el límite térmico de brillo si la batería se calienta demasiado</string>
+    <string name="thermal_brightness_cutoff_temp_title">Temperatura de corte</string>
+    <string name="clear_speaker_countdown">Limpiando altavoz… %1$ds restantes (toca para detener)</string>
+    <string name="saturation_preset_natural">Natural</string>
+    <string name="saturation_preset_default">Predeterminado</string>
+    <string name="saturation_preset_vibrant">Vibrante</string>
+    <string name="saturation_preset_cinema">Cine</string>
+    <string name="refresh_rate_search_hint">Buscar aplicaciones</string>
+    <string name="refresh_rate_filter_modified">Solo modificadas</string>
+    <string name="refresh_rate_reset_all">Restablecer todo a predeterminado</string>
 </resources>

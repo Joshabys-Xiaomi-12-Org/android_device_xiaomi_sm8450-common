@@ -35,6 +35,7 @@ import android.view.Display.HdrCapabilities;
 import org.lineageos.settings.auxcamera.AuxCameraUtils;
 import org.lineageos.settings.charge.BypassChargeUtils;
 import org.lineageos.settings.charge.ChargeBoostUtils;
+import org.lineageos.settings.charge.ReverseChargeUtils;
 import org.lineageos.settings.display.ThermalBrightnessUtils;
 import org.lineageos.settings.powertools.PowerProfileTileService;
 import org.lineageos.settings.powertools.PowertoolsBootHelper;
@@ -100,6 +101,9 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
         // Restore bypass charging state
         BypassChargeUtils.restore(context);
+
+        // Ensure reverse wireless charging starts disabled on boot
+        ReverseChargeUtils.ensureDisabledOnBoot(context);
     }
 
     private void overrideHdrTypes(Context context) {

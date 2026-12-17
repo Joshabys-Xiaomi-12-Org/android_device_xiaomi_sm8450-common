@@ -80,6 +80,17 @@ public final class RefreshUtils {
         editor.apply();
     }
 
+    public void resetAllAppRates() {
+        SharedPreferences.Editor editor = mPrefs.edit();
+        for (String key : mPrefs.getAll().keySet()) {
+            if (key.startsWith(KEY_APP_PREFIX)) {
+                editor.remove(key);
+            }
+        }
+        editor.apply();
+        restoreSystemRefreshRate();
+    }
+
     public void applyForPackage(String packageName) {
         if (!isEnabled()) {
             restoreSystemRefreshRate();

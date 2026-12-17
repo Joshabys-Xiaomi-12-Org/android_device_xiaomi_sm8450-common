@@ -202,11 +202,6 @@
     <string name="thermal_disable_summary">עוצר לחלוטין את mi_thermald עד להפעלה מחדש הבאה</string>
     <string name="thermal_disable_warning">עצירת mi_thermald משביתה את ההגבלה התרמית של שיאומי, כולל מגבלות לסוללה ולטעינה מהירה. בזמן ההשבתה לא יהיו זמינים פרופילים גלובליים, אוטומטיים ולכל אפליקציה, אריח ההגדרות המהירות ועורך התרמיות. המכשיר עלול להתחמם יתר על המידה. הבקרה חוזרת אוטומטית בהפעלה מחדש. להמשיך?</string>
     <string name="Powertools_title">PowerTools</string>
-    <string name="powertools_tab_ionet">I/O ורשת</string>
-    <string name="powertools_ionet_category">I/O ורשת</string>
-    <string name="powertools_ionet_enable_title">הפעל ממטב I/O ורשת</string>
-    <string name="powertools_ionet_enable_summary">הפעל או כבה כוונון אחסון I/O ורשת TCP</string>
-    <string name="powertools_ionet_config_category">הגדרת I/O ורשת</string>
     <string name="powertools_io_scheduler_title">מתזמן I/O לאחסון</string>
     <string name="powertools_io_read_ahead_title">קריאה מראש (Read-Ahead)</string>
     <string name="powertools_net_tcp_title">בקרת עומס TCP</string>

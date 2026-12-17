@@ -32,6 +32,8 @@ import android.os.IBinder;
 import android.os.RemoteException;
 import android.util.Log;
 
+import org.lineageos.settings.charge.BypassChargeUtils;
+
 public class ThermalService extends Service {
 
     private static final String TAG = "ThermalService";
@@ -95,8 +97,10 @@ public class ThermalService extends Service {
     private void setThermalProfile() {
         if (mScreenOn) {
             mThermalUtils.setThermalProfile(mCurrentApp);
+            BypassChargeUtils.onForegroundAppChanged(this, mCurrentApp);
         } else {
             mThermalUtils.setDefaultThermalProfile();
+            BypassChargeUtils.onForegroundAppChanged(this, "");
         }
     }
 

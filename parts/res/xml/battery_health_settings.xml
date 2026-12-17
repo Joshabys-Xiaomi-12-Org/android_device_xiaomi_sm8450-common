@@ -1,5 +1,10 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="battery_health_header"
+        android:layout="@layout/battery_health_header"
+        android:selectable="false" />
+
     <PreferenceCategory
         android:key="battery_overview_category"
         android:title="@string/battery_health_overview_category">
@@ -39,6 +44,12 @@
     <PreferenceCategory
         android:key="battery_live_category"
         android:title="@string/battery_health_live_category">
+
+        <Preference
+            android:key="battery_charger_type"
+            android:title="@string/battery_health_charger_title"
+            android:summary="@string/powertools_live_reading"
+            android:selectable="false" />
 
         <Preference
             android:key="battery_current"

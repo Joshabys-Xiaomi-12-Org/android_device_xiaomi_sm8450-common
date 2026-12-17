@@ -22,12 +22,17 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
+import android.view.View;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import androidx.preference.Preference;
 
+import com.android.settingslib.widget.LayoutPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.settings.R;
+import org.lineageos.settings.charge.BypassChargeUtils;
 
 import java.util.Locale;
 
@@ -40,10 +45,17 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
     private Preference mCycleCountPref;
     private Preference mStatusPref;
     private Preference mTechPref;
+    private Preference mChargerTypePref;
     private Preference mCurrentPref;
     private Preference mPowerPref;
     private Preference mVoltagePref;
     private Preference mTempPref;
+
+    private TextView mHeaderHealth;
+    private TextView mHeaderPower;
+    private TextView mHeaderTemp;
+    private TextView mHeaderBadge;
+    private ProgressBar mHeaderProgress;
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mUpdater = new Runnable() {
@@ -58,11 +70,21 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.battery_health_settings, rootKey);
 
+        LayoutPreference header = findPreference("battery_health_header");
+        if (header != null) {
+            mHeaderHealth = header.findViewById(R.id.battery_header_health);
+            mHeaderPower = header.findViewById(R.id.battery_header_power);
+            mHeaderTemp = header.findViewById(R.id.battery_header_temp);
+            mHeaderBadge = header.findViewById(R.id.battery_header_badge);
+            mHeaderProgress = header.findViewById(R.id.battery_header_progress);
+        }
+
         mHealthPref = findPreference("battery_estimated_health");
         mCapacityPref = findPreference("battery_capacity");
         mCycleCountPref = findPreference("battery_cycle_count");
         mStatusPref = findPreference("battery_status");
         mTechPref = findPreference("battery_technology");
+        mChargerTypePref = findPreference("battery_charger_type");
         mCurrentPref = findPreference("battery_current");
         mPowerPref = findPreference("battery_power");
         mVoltagePref = findPreference("battery_voltage");
@@ -92,13 +114,18 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
         int fullMah = BatteryHealthUtils.getChargeFullMah();
         int designMah = BatteryHealthUtils.getChargeFullDesignMah();
 
+        int estimatedPct = -1;
+        if (fullMah > 0 && designMah > 0) {
+            estimatedPct = Math.min(100, Math.round((fullMah * 100.0f) / designMah));
+        }
         if (mHealthPref != null) {
-            if (fullMah > 0 && designMah > 0) {
-                int pct = Math.min(100, Math.round((fullMah * 100.0f) / designMah));
-                mHealthPref.setSummary(pct + "%");
-            } else {
-                mHealthPref.setSummary(unavailable);
-            }
+            mHealthPref.setSummary(estimatedPct >= 0 ? estimatedPct + "%" : unavailable);
+        }
+        if (mHeaderHealth != null) {
+            mHeaderHealth.setText(estimatedPct >= 0 ? estimatedPct + "%" : "--%");
+        }
+        if (mHeaderProgress != null) {
+            mHeaderProgress.setProgress(Math.max(0, estimatedPct));
         }
 
         if (mCapacityPref != null) {
@@ -123,6 +150,16 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
         int scale = battery != null ? battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100) : 100;
         int pctLevel = (level >= 0 && scale > 0) ? (level * 100 / scale) : -1;
 
+        boolean bypassActive = BypassChargeUtils.isHardwareActive();
+        if (mHeaderBadge != null) {
+            if (bypassActive) {
+                mHeaderBadge.setText(R.string.battery_health_bypass_active);
+                mHeaderBadge.setVisibility(View.VISIBLE);
+            } else {
+                mHeaderBadge.setVisibility(View.GONE);
+            }
+        }
+
         if (mStatusPref != null) {
             String statusLabel = switch (status) {
                 case BatteryManager.BATTERY_STATUS_CHARGING ->
@@ -135,7 +172,17 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
                         getString(R.string.battery_health_status_not_charging);
                 default -> unavailable;
             };
-            mStatusPref.setSummary(pctLevel >= 0 ? statusLabel + " (" + pctLevel + "%)" : statusLabel);
+            String summary = pctLevel >= 0 ? statusLabel + " (" + pctLevel + "%)" : statusLabel;
+            if (bypassActive) {
+                summary += " · " + getString(R.string.battery_health_bypass_active);
+            }
+            mStatusPref.setSummary(summary);
+        }
+
+        if (mChargerTypePref != null) {
+            String protocol = BatteryHealthUtils.getChargerProtocol(battery);
+            mChargerTypePref.setSummary(protocol != null
+                    ? protocol : getString(R.string.battery_health_charger_unplugged));
         }
 
         if (mTechPref != null) {
@@ -165,14 +212,17 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
             }
         }
 
+        String powerText = unavailable;
+        if (displayCurrentMa != Integer.MIN_VALUE && voltageV > 0.0f) {
+            float watts = (displayCurrentMa / 1000.0f) * voltageV;
+            String sign = watts > 0.0f ? "+" : "";
+            powerText = String.format(Locale.getDefault(), "%s%.2f W", sign, watts);
+        }
         if (mPowerPref != null) {
-            if (displayCurrentMa != Integer.MIN_VALUE && voltageV > 0.0f) {
-                float watts = (displayCurrentMa / 1000.0f) * voltageV;
-                String sign = watts > 0.0f ? "+" : "";
-                mPowerPref.setSummary(String.format(Locale.getDefault(), "%s%.2f W", sign, watts));
-            } else {
-                mPowerPref.setSummary(unavailable);
-            }
+            mPowerPref.setSummary(powerText);
+        }
+        if (mHeaderPower != null) {
+            mHeaderPower.setText(powerText);
         }
 
         if (mVoltagePref != null) {
@@ -183,15 +233,16 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
             }
         }
 
+        int tempTenths = battery != null
+                ? battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1) : -1;
+        String tempText = tempTenths > 0
+                ? String.format(Locale.getDefault(), "%.1f °C", tempTenths / 10.0f)
+                : unavailable;
         if (mTempPref != null) {
-            int tempTenths = battery != null
-                    ? battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1) : -1;
-            if (tempTenths > 0) {
-                mTempPref.setSummary(
-                        String.format(Locale.getDefault(), "%.1f °C", tempTenths / 10.0f));
-            } else {
-                mTempPref.setSummary(unavailable);
-            }
+            mTempPref.setSummary(tempText);
+        }
+        if (mHeaderTemp != null) {
+            mHeaderTemp.setText(tempText);
         }
     }
 }

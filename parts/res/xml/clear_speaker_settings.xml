@@ -3,11 +3,11 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/clear_speaker_title">
 
-    <SwitchPreferenceCompat
+    <com.android.settingslib.widget.MainSwitchPreference
         android:key="clear_speaker_pref"
         android:title="@string/clear_speaker_title"
-        android:icon="@drawable/ic_clear_speaker"
-        android:summary="@string/clear_speaker_summary"/>
+        android:summary="@string/clear_speaker_summary"
+        android:defaultValue="false" />
 
     <com.android.settingslib.widget.FooterPreference
         android:key="footer_preference"

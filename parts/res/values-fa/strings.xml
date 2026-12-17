@@ -202,11 +202,6 @@
     <string name="thermal_disable_summary">سرویس mi_thermald را تا راه‌اندازی مجدد بعدی کاملاً متوقف می‌کند</string>
     <string name="thermal_disable_warning">توقف mi_thermald محدودیت دمایی شیائومی از جمله محدودیت دمای باتری و شارژ سریع را غیرفعال می‌کند. در زمان غیرفعال بودن، پروفایل‌های سراسری، خودکار، هر برنامه، کاشی تنظیمات سریع و ویرایشگر حرارتی در دسترس نخواهند بود. دستگاه ممکن است بیش از حد داغ شود. پس از راه‌اندازی مجدد خودکار فعال می‌شود. ادامه می‌دهید؟</string>
     <string name="Powertools_title">PowerTools</string>
-    <string name="powertools_tab_ionet">I/O و شبکه</string>
-    <string name="powertools_ionet_category">I/O و شبکه</string>
-    <string name="powertools_ionet_enable_title">فعال‌سازی بهینه‌ساز I/O و شبکه</string>
-    <string name="powertools_ionet_enable_summary">تغییر وضعیت تنظیمات ذخیره‌سازی I/O و شبکه TCP</string>
-    <string name="powertools_ionet_config_category">پیکربندی I/O و شبکه</string>
     <string name="powertools_io_scheduler_title">زمان‌بند I/O ذخیره‌سازی</string>
     <string name="powertools_io_read_ahead_title">پیش‌خوانی ذخیره‌سازی (Read-Ahead)</string>
     <string name="powertools_net_tcp_title">کنترل ازدحام TCP</string>

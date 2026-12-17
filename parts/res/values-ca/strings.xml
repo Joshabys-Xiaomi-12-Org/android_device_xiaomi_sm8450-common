@@ -202,11 +202,6 @@
     <string name="thermal_disable_summary">Atura mi_thermald completament fins al proper reinici</string>
     <string name="thermal_disable_warning">Aturar mi_thermald desactiva la limitació tèrmica de Xiaomi, inclosos els límits de bateria i càrrega ràpida. Mentre estigui desactivat, no estaran disponibles els perfils tèrmics globals, automàtics i per aplicació, el botó d\'ajustos ràpids ni l\'Editor Tèrmic. El dispositiu es pot sobreescalfar. Es restaura automàticament en reiniciar. Voleu continuar?</string>
     <string name="Powertools_title">PowerTools</string>
-    <string name="powertools_tab_ionet">I/O i Xarxa</string>
-    <string name="powertools_ionet_category">I/O i Xarxa</string>
-    <string name="powertools_ionet_enable_title">Activa l\'optimitzador d\'I/O i xarxa</string>
-    <string name="powertools_ionet_enable_summary">Activa o desactiva l\'ajust d\'emmagatzematge I/O i xarxa TCP</string>
-    <string name="powertools_ionet_config_category">Configura I/O i Xarxa</string>
     <string name="powertools_io_scheduler_title">Planificador I/O d\'emmagatzematge</string>
     <string name="powertools_io_read_ahead_title">Lectura anticipada (Read-Ahead)</string>
     <string name="powertools_net_tcp_title">Control de congestió TCP</string>

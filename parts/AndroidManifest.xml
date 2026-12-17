@@ -203,6 +203,24 @@
                 android:value="content://org.lineageos.settings.summary/thermalBrightnessSummary" />
         </activity>
 
+        <service
+            android:name=".display.ThermalBrightnessService"
+            android:exported="false" />
+
+        <service
+            android:name=".display.ThermalBrightnessTileService"
+            android:label="@string/thermal_brightness_title"
+            android:icon="@drawable/ic_thermal_brightness_tile"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
         <!-- Display Saturation tile service -->
         <service
             android:name=".saturation.SaturationTileService"
@@ -288,6 +306,20 @@
             android:name=".charge.ChargeBoostService"
             android:exported="false" />
 
+        <service
+            android:name=".charge.ChargeBoostTileService"
+            android:label="@string/charge_boost_title"
+            android:icon="@drawable/ic_charge_boost_tile"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
         <!-- Bypass Charging -->
         <activity
             android:name=".charge.BypassChargeActivity"
@@ -310,6 +342,10 @@
                 android:name="com.android.settings.summary_uri"
                 android:value="content://org.lineageos.settings.summary/bypassChargeSummary" />
         </activity>
+
+        <service
+            android:name=".charge.BypassChargeService"
+            android:exported="false" />
 
         <service
             android:name=".charge.BypassChargeTileService"
@@ -347,6 +383,10 @@
                 android:name="com.android.settings.summary_uri"
                 android:value="content://org.lineageos.settings.summary/reverseChargeSummary" />
         </activity>
+
+        <service
+            android:name=".charge.ReverseChargeService"
+            android:exported="false" />
 
         <service
             android:name=".charge.ReverseChargeTileService"

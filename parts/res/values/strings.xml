@@ -357,4 +357,33 @@
     <string name="reverse_charge_power_save">Unavailable while Battery Saver is on</string>
     <string name="reverse_charge_low_battery">Battery level too low (below 15%)</string>
     <string name="reverse_charge_footer">Shares power from your battery with other Qi-compatible devices such as earbuds or phones. Automatically unavailable when Battery Saver is active or battery is below 15%.</string>
+
+    <!-- XiaomiParts Enhancements -->
+    <string name="bypass_charge_auto_category">Automation</string>
+    <string name="bypass_charge_auto_limit_title">Auto-bypass at battery limit</string>
+    <string name="bypass_charge_auto_limit_summary">Automatically switch to direct power when battery reaches the configured limit</string>
+    <string name="bypass_charge_limit_title">Charge limit</string>
+    <string name="bypass_charge_auto_games_title">Auto-bypass in games</string>
+    <string name="bypass_charge_auto_games_summary">Enable bypass automatically while plugged in and running apps with a gaming thermal profile</string>
+    <string name="charge_boost_live_status_title">Live charging status</string>
+    <string name="charge_boost_stage_fast">Kernel thermal stage: Fast charging allowed (&lt; 44 °C)</string>
+    <string name="charge_boost_stage_moderate">Kernel thermal stage: Moderate charging (44–46 °C)</string>
+    <string name="charge_boost_stage_throttled">Kernel thermal stage: Thermal protection active (≥ 46 °C)</string>
+    <string name="reverse_charge_min_battery_title">Minimum battery threshold</string>
+    <string name="reverse_charge_low_battery_dynamic">Battery must be at least %1$d%% to enable reverse wireless charging</string>
+    <string name="battery_health_charger_title">Charger protocol</string>
+    <string name="battery_health_charger_unplugged">Unplugged</string>
+    <string name="battery_health_bypass_active">Bypass active</string>
+    <string name="thermal_brightness_safety_category">Thermal safety</string>
+    <string name="thermal_brightness_cutoff_title">Safety temperature cutoff</string>
+    <string name="thermal_brightness_cutoff_summary">Temporarily re-enable thermal brightness throttling if battery gets too hot</string>
+    <string name="thermal_brightness_cutoff_temp_title">Cutoff temperature</string>
+    <string name="clear_speaker_countdown">Cleaning speaker… %1$ds remaining (tap to stop)</string>
+    <string name="saturation_preset_natural">Natural</string>
+    <string name="saturation_preset_default">Default</string>
+    <string name="saturation_preset_vibrant">Vibrant</string>
+    <string name="saturation_preset_cinema">Cinema</string>
+    <string name="refresh_rate_search_hint">Search apps</string>
+    <string name="refresh_rate_filter_modified">Modified only</string>
+    <string name="refresh_rate_reset_all">Reset all to default</string>
 </resources>

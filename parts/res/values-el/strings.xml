@@ -202,11 +202,6 @@
     <string name="thermal_disable_summary">Σταματά πλήρως το mi_thermald μέχρι την επόμενη επανεκκίνηση</string>
     <string name="thermal_disable_warning">Η διακοπή του mi_thermald απενεργοποιεί τον θερμικό περιορισμό της Xiaomi, συμπεριλαμβανομένων των ορίων μπαταρίας και γρήγορης φόρτισης. Όσο είναι απενεργοποιημένο, τα καθολικά, αυτόματα και ανά εφαρμογή προφίλ, το πλακίδιο γρήγορων ρυθμίσεων και ο Επεξεργαστής Θερμικών δεν θα είναι διαθέσιμα. Η συσκευή μπορεί να υπερθερμανθεί. Επανέρχεται αυτόματα με επανεκκίνηση. Συνέχεια;</string>
     <string name="Powertools_title">PowerTools</string>
-    <string name="powertools_tab_ionet">I/O &amp; Δίκτυο</string>
-    <string name="powertools_ionet_category">I/O &amp; Δίκτυο</string>
-    <string name="powertools_ionet_enable_title">Ενεργοποίηση βελτιστοποίησης I/O &amp; δικτύου</string>
-    <string name="powertools_ionet_enable_summary">Εναλλαγή ρυθμίσεων αποθήκευσης I/O και δικτύου TCP</string>
-    <string name="powertools_ionet_config_category">Ρύθμιση I/O &amp; δικτύου</string>
     <string name="powertools_io_scheduler_title">Χρονοπρογραμματιστής I/O</string>
     <string name="powertools_io_read_ahead_title">Προανάγνωση αποθήκευσης (Read-Ahead)</string>
     <string name="powertools_net_tcp_title">Έλεγχος συμφόρησης TCP</string>

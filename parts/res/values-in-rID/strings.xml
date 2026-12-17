@@ -215,11 +215,6 @@
     <string name="thermal_disable_title">Nonaktifkan kontrol termal (mi_thermald)</string>
     <string name="thermal_disable_summary">Menghentikan mi_thermald sepenuhnya hingga mulai ulang berikutnya</string>
     <string name="thermal_disable_warning">Menghentikan mi_thermald menonaktifkan pembatasan termal Xiaomi, termasuk batas suhu baterai dan pengisian cepat. Saat dinonaktifkan, profil termal global, otomatis, per aplikasi, ubin Pengaturan Cepat, dan Editor Termal tidak akan tersedia. Perangkat dapat terlalu panas. Otomatis aktif kembali setelah mulai ulang. Lanjutkan?</string>
-    <string name="powertools_tab_ionet">I/O &amp; Jaringan</string>
-    <string name="powertools_ionet_category">I/O &amp; Jaringan</string>
-    <string name="powertools_ionet_enable_title">Aktifkan Pengoptimal I/O &amp; Jaringan</string>
-    <string name="powertools_ionet_enable_summary">Alihkan penyetelan I/O penyimpanan dan jaringan TCP</string>
-    <string name="powertools_ionet_config_category">Konfigurasi I/O &amp; Jaringan</string>
     <string name="powertools_io_scheduler_title">Penjadwal I/O Penyimpanan</string>
     <string name="powertools_io_read_ahead_title">Read-Ahead Penyimpanan</string>
     <string name="powertools_net_tcp_title">Kontrol Kemacetan TCP</string>

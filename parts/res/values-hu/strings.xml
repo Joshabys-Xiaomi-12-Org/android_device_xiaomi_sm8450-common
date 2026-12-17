@@ -202,11 +202,6 @@
     <string name="thermal_disable_summary">Teljesen leállítja a mi_thermald szolgáltatást a következő újraindításig</string>
     <string name="thermal_disable_warning">A mi_thermald leállítása kikapcsolja a Xiaomi hőkorlátozását, beleértve az akkumulátor és a gyorstöltés határait. Letiltás alatt a globális, automatikus és alkalmazásonkénti profilok, a gyorsbeállítások csempe és a hőprofil-szerkesztő nem érhető el. A készülék túlmelegedhet. Újraindítás után automatikusan visszaáll. Folytatja?</string>
     <string name="Powertools_title">PowerTools</string>
-    <string name="powertools_tab_ionet">I/O &amp; Hálózat</string>
-    <string name="powertools_ionet_category">I/O és hálózat</string>
-    <string name="powertools_ionet_enable_title">I/O és hálózat optimalizáló engedélyezése</string>
-    <string name="powertools_ionet_enable_summary">Tárhely I/O és TCP hálózati hangolás kapcsolása</string>
-    <string name="powertools_ionet_config_category">I/O és hálózat beállítása</string>
     <string name="powertools_io_scheduler_title">Tárhely I/O ütemező</string>
     <string name="powertools_io_read_ahead_title">Előolvasás (Read-Ahead)</string>
     <string name="powertools_net_tcp_title">TCP torlódásvezérlés</string>

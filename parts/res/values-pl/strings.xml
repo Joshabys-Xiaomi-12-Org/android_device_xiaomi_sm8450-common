@@ -215,11 +215,6 @@
     <string name="thermal_disable_title">Wyłącz kontrolę termiczną (mi_thermald)</string>
     <string name="thermal_disable_summary">Całkowicie zatrzymuje mi_thermald do następnego uruchomienia</string>
     <string name="thermal_disable_warning">Zatrzymanie mi_thermald wyłącza ograniczanie termiczne Xiaomi, w tym limity temperatury baterii i szybkiego ładowania. Gdy jest wyłączone, profile globalne, automatyczne i dla aplikacji, kafelek Szybkich ustawień oraz Edytor termiczny będą niedostępne. Urządzenie może się przegrzewać. Przywracane automatycznie po restarcie. Kontynuować?</string>
-    <string name="powertools_tab_ionet">I/O i Sieć</string>
-    <string name="powertools_ionet_category">I/O i Sieć</string>
-    <string name="powertools_ionet_enable_title">Włącz optymalizator I/O i sieci</string>
-    <string name="powertools_ionet_enable_summary">Przełącz strojenie pamięci I/O i sieci TCP</string>
-    <string name="powertools_ionet_config_category">Konfiguruj I/O i Sieć</string>
     <string name="powertools_io_scheduler_title">Planista I/O pamięci</string>
     <string name="powertools_io_read_ahead_title">Wyprzedzenie odczytu (Read-Ahead)</string>
     <string name="powertools_net_tcp_title">Kontrola przeciążenia TCP</string>

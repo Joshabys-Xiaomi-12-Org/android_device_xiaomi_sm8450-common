@@ -192,11 +192,6 @@
     <string name="thermal_disable_summary">mi_thermald بەتەواوی دەوەستێنێت تا داگیرساندنەوەی داهاتوو</string>
     <string name="thermal_disable_warning">وەستاندنی mi_thermald سنووردارکردنی گەرمی شاومی ناچالاک دەکات. لەکاتی ناچالاکبووندا پڕۆفایلە گشتییەکان، خۆکارەکان، تایبەت بە بەرنامەکان، دوگمەی خێرا و دەستکاریکەری گەرمی بەردەست نابن. لەوانەیە ئامێرەکە زۆر گەرم بێت. دوای داگیرساندنەوە بە خۆکاری دەگەڕێتەوە. بەردەوام بیت؟</string>
     <string name="Powertools_title">PowerTools</string>
-    <string name="powertools_tab_ionet">I/O و تۆڕ</string>
-    <string name="powertools_ionet_category">I/O و تۆڕ</string>
-    <string name="powertools_ionet_enable_title">چالاککردنی باشترکەری I/O و تۆڕ</string>
-    <string name="powertools_ionet_enable_summary">گۆڕینی ڕێکخستنی بیرگەی I/O و تۆڕی TCP</string>
-    <string name="powertools_ionet_config_category">ڕێکخستنی I/O و تۆڕ</string>
     <string name="powertools_io_scheduler_title">پلاندانەری I/O</string>
     <string name="powertools_io_read_ahead_title">پێشخوێندنەوەی بیرگە (Read-Ahead)</string>
     <string name="powertools_net_tcp_title">کۆنترۆڵی قەرەباڵغی TCP</string>

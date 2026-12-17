@@ -178,11 +178,6 @@
     <string name="thermal_disable_summary">Stops mi_thermald completely until next reboot</string>
     <string name="thermal_disable_warning">Stopping mi_thermald disables Xiaomi\'s thermal throttling, including battery and fast-charging temperature limits. While disabled, global, automatic, and per-app thermal profiles, the Quick Settings tile, and the Thermal Editor will be unavailable. The device may overheat, especially while charging or gaming. Thermal control is automatically restored after a reboot. Continue?</string>
     <string name="Powertools_title">PowerTools</string>
-    <string name="powertools_tab_ionet">I/O &amp; Net</string>
-    <string name="powertools_ionet_category">I/O &amp; Network</string>
-    <string name="powertools_ionet_enable_title">Enable I/O &amp; Network Optimizer</string>
-    <string name="powertools_ionet_enable_summary">Toggle storage I/O and TCP network tuning</string>
-    <string name="powertools_ionet_config_category">Configure I/O &amp; Network</string>
     <string name="powertools_io_scheduler_title">Storage I/O Scheduler</string>
     <string name="powertools_io_read_ahead_title">Storage Read-Ahead</string>
     <string name="powertools_net_tcp_title">TCP Congestion Control</string>

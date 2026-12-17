@@ -73,6 +73,30 @@ public class SaturationFragment extends SettingsBasePreferenceFragment
         mSaturationPreference.setOnPreferenceChangeListener(this);
         int seekBarValue = sharedPrefs.getInt(Constants.KEY_SATURATION, 100);
         updateSaturation(seekBarValue);
+
+        LayoutPreference presets = findPreference("saturation_presets");
+        if (presets != null) {
+            bindPresetButton(presets, R.id.saturation_preset_natural, 90);
+            bindPresetButton(presets, R.id.saturation_preset_default, 100);
+            bindPresetButton(presets, R.id.saturation_preset_vibrant, 115);
+            bindPresetButton(presets, R.id.saturation_preset_cinema, 130);
+        }
+    }
+
+    private void bindPresetButton(LayoutPreference presets, int viewId, int value) {
+        View btn = presets.findViewById(viewId);
+        if (btn != null) {
+            btn.setOnClickListener(v -> {
+                if (mSaturationPreference != null) {
+                    mSaturationPreference.refresh(value);
+                }
+                PreferenceManager.getDefaultSharedPreferences(requireContext())
+                        .edit()
+                        .putInt(Constants.KEY_SATURATION, value)
+                        .apply();
+                updateSaturation(value);
+            });
+        }
     }
 
     @Override

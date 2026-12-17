@@ -32,6 +32,8 @@ public final class BatteryHealthUtils {
             "/sys/class/power_supply/battery/charge_full_design";
     private static final String PATH_CURRENT_NOW = "/sys/class/power_supply/battery/current_now";
     private static final String PATH_VOLTAGE_NOW = "/sys/class/power_supply/battery/voltage_now";
+    private static final String PATH_USB_REAL_TYPE = "/sys/class/power_supply/usb/real_type";
+    private static final String PATH_QUICK_CHARGE_TYPE = "/sys/class/qcom-battery/quick_charge_type";
 
     private BatteryHealthUtils() {}
 
@@ -104,6 +106,33 @@ public final class BatteryHealthUtils {
             return uv > 100_000L ? uv / 1_000_000.0f : uv / 1_000.0f;
         }
         return -1.0f;
+    }
+
+    public static String getChargerProtocol(Intent batteryIntent) {
+        int plugged = batteryIntent != null
+                ? batteryIntent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) : 0;
+        if (plugged == 0) {
+            return null;
+        }
+        if (plugged == BatteryManager.BATTERY_PLUGGED_WIRELESS) {
+            return "Wireless";
+        }
+        String realType = FileUtils.readOneLine(PATH_USB_REAL_TYPE);
+        long qcType = readLong(PATH_QUICK_CHARGE_TYPE);
+        String base = !TextUtils.isEmpty(realType) ? realType.trim() : null;
+        if ("Unknown".equalsIgnoreCase(base) || "0".equals(base)) {
+            base = null;
+        }
+        if (qcType >= 3) {
+            return base != null ? base + " (Turbo)" : "Turbo Charge";
+        }
+        if (qcType >= 1) {
+            return base != null ? base + " (Fast)" : "Fast Charge";
+        }
+        if (base != null) {
+            return base;
+        }
+        return plugged == BatteryManager.BATTERY_PLUGGED_USB ? "USB" : "AC";
     }
 
     public static Intent getBatteryIntent(Context context) {

@@ -7,21 +7,31 @@ package org.lineageos.settings.charge;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 
 import com.android.settingslib.widget.MainSwitchPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
+import org.lineageos.settings.CustomSeekBarPreference;
 import org.lineageos.settings.R;
+import org.lineageos.settings.utils.TileUtils;
 
 public class ReverseChargeFragment extends SettingsBasePreferenceFragment {
 
     private MainSwitchPreference mReverseSwitch;
+    private CustomSeekBarPreference mMinBatterySeekBar;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         addPreferencesFromResource(R.xml.reverse_charge_settings);
+        setHasOptionsMenu(true);
 
+        Context context = requireContext();
         mReverseSwitch = findPreference(ReverseChargeUtils.KEY_REVERSE);
+        mMinBatterySeekBar = findPreference(ReverseChargeUtils.KEY_MIN_BATTERY);
+
         if (mReverseSwitch != null) {
             mReverseSwitch.setOnPreferenceChangeListener((pref, newValue) -> {
                 boolean ok = ReverseChargeUtils.setEnabled(requireContext(), (Boolean) newValue);
@@ -31,6 +41,16 @@ public class ReverseChargeFragment extends SettingsBasePreferenceFragment {
                 return ok;
             });
         }
+
+        if (mMinBatterySeekBar != null) {
+            mMinBatterySeekBar.setValue(ReverseChargeUtils.getMinBatteryLevel(context));
+            mMinBatterySeekBar.setEnabled(ReverseChargeUtils.isSupported());
+            mMinBatterySeekBar.setOnPreferenceChangeListener((pref, newValue) -> {
+                ReverseChargeUtils.setMinBatteryLevel(requireContext(), (Integer) newValue);
+                refreshState();
+                return true;
+            });
+        }
         refreshState();
     }
 
@@ -38,6 +58,24 @@ public class ReverseChargeFragment extends SettingsBasePreferenceFragment {
     public void onResume() {
         super.onResume();
         refreshState();
+    }
+
+    @Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        inflater.inflate(R.menu.saturation_menu, menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.add_tile) {
+            TileUtils.requestAddTileService(
+                    requireContext(),
+                    ReverseChargeTileService.class,
+                    R.string.reverse_charge_title,
+                    R.drawable.ic_reverse_charge_tile);
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     private void refreshState() {
@@ -61,7 +99,8 @@ public class ReverseChargeFragment extends SettingsBasePreferenceFragment {
         if (ReverseChargeUtils.isPowerSaveMode(context)) {
             mReverseSwitch.setSummary(R.string.reverse_charge_power_save);
         } else if (ReverseChargeUtils.isBatteryTooLow(context)) {
-            mReverseSwitch.setSummary(R.string.reverse_charge_low_battery);
+            mReverseSwitch.setSummary(getString(R.string.reverse_charge_low_battery_dynamic,
+                    ReverseChargeUtils.getMinBatteryLevel(context)));
         } else {
             mReverseSwitch.setSummary(R.string.reverse_charge_switch_summary);
         }

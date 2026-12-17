@@ -16,6 +16,7 @@
 
 package org.lineageos.settings.speaker;
 
+import android.content.Context;
 import android.content.res.AssetFileDescriptor;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
@@ -26,8 +27,9 @@ import android.os.Looper;
 import android.util.Log;
 
 import androidx.preference.Preference;
+
+import com.android.settingslib.widget.MainSwitchPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
-import androidx.preference.SwitchPreferenceCompat;
 
 import org.lineageos.settings.R;
 
@@ -38,27 +40,51 @@ public class ClearSpeakerFragment extends SettingsBasePreferenceFragment impleme
 
     private static final String TAG = "ClearSpeakerFragment";
     private static final String PREF_CLEAR_SPEAKER = "clear_speaker_pref";
-    private static final int PLAY_DURATION_MS = 30000;
+    private static final int PLAY_DURATION_SEC = 30;
 
-    private Handler mHandler = new Handler(Looper.getMainLooper());
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
     private MediaPlayer mMediaPlayer;
-    private SwitchPreferenceCompat mClearSpeakerPref;
+    private MainSwitchPreference mClearSpeakerPref;
+    private AudioManager mAudioManager;
+    private int mSavedVolume = -1;
+    private int mSecondsLeft = 0;
+
+    private final Runnable mCountdownTick = new Runnable() {
+        @Override
+        public void run() {
+            mSecondsLeft--;
+            if (mSecondsLeft <= 0) {
+                stopPlaying();
+                return;
+            }
+            if (isAdded() && mClearSpeakerPref != null) {
+                mClearSpeakerPref.setSummary(
+                        getString(R.string.clear_speaker_countdown, mSecondsLeft));
+            }
+            mHandler.postDelayed(this, 1000L);
+        }
+    };
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         addPreferencesFromResource(R.xml.clear_speaker_settings);
 
+        mAudioManager = requireContext().getSystemService(AudioManager.class);
         mClearSpeakerPref = findPreference(PREF_CLEAR_SPEAKER);
-        mClearSpeakerPref.setOnPreferenceChangeListener(this);
+        if (mClearSpeakerPref != null) {
+            mClearSpeakerPref.setChecked(false);
+            mClearSpeakerPref.setOnPreferenceChangeListener(this);
+        }
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mClearSpeakerPref) {
             boolean value = (Boolean) newValue;
-            if (value && startPlaying()) {
-                mHandler.removeCallbacksAndMessages(null);
-                mHandler.postDelayed(this::stopPlaying, PLAY_DURATION_MS);
+            if (value) {
+                return startPlaying();
+            } else {
+                stopPlaying();
                 return true;
             }
         }
@@ -72,7 +98,16 @@ public class ClearSpeakerFragment extends SettingsBasePreferenceFragment impleme
     }
 
     public boolean startPlaying() {
-        getActivity().setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        stopPlaying();
+        if (getActivity() != null) {
+            getActivity().setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        }
+        if (mAudioManager != null) {
+            mSavedVolume = mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+            int maxVol = mAudioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+            mAudioManager.setStreamVolume(AudioManager.STREAM_MUSIC, maxVol, 0);
+        }
+
         mMediaPlayer = new MediaPlayer();
         mMediaPlayer.setAudioAttributes(new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -85,27 +120,42 @@ public class ClearSpeakerFragment extends SettingsBasePreferenceFragment impleme
             mMediaPlayer.setVolume(1.0f, 1.0f);
             mMediaPlayer.prepare();
             mMediaPlayer.start();
-            mClearSpeakerPref.setEnabled(false);
+            mSecondsLeft = PLAY_DURATION_SEC;
+            if (mClearSpeakerPref != null) {
+                mClearSpeakerPref.setSummary(
+                        getString(R.string.clear_speaker_countdown, mSecondsLeft));
+            }
+            mHandler.removeCallbacks(mCountdownTick);
+            mHandler.postDelayed(mCountdownTick, 1000L);
+            return true;
         } catch (IOException | IllegalArgumentException e) {
             Log.e(TAG, "Failed to play speaker clean sound!", e);
+            stopPlaying();
             return false;
         }
-        return true;
     }
 
     public void stopPlaying() {
-        if (mMediaPlayer != null && mMediaPlayer.isPlaying()) {
+        mHandler.removeCallbacks(mCountdownTick);
+        if (mMediaPlayer != null) {
             try {
-                mMediaPlayer.stop();
-            } catch (IllegalStateException e) {
-                Log.e(TAG, "Failed to stop media player!", e);
-            } finally {
-                mMediaPlayer.reset();
-                mMediaPlayer.release();
-                mMediaPlayer=null;
+                if (mMediaPlayer.isPlaying()) {
+                    mMediaPlayer.stop();
+                }
+            } catch (IllegalStateException ignored) {
             }
+            mMediaPlayer.reset();
+            mMediaPlayer.release();
+            mMediaPlayer = null;
         }
-        mClearSpeakerPref.setEnabled(true);
-        mClearSpeakerPref.setChecked(false);
+        if (mAudioManager != null && mSavedVolume >= 0) {
+            mAudioManager.setStreamVolume(AudioManager.STREAM_MUSIC, mSavedVolume, 0);
+            mSavedVolume = -1;
+        }
+        mSecondsLeft = 0;
+        if (isAdded() && mClearSpeakerPref != null) {
+            mClearSpeakerPref.setChecked(false);
+            mClearSpeakerPref.setSummary(R.string.clear_speaker_summary);
+        }
     }
 }

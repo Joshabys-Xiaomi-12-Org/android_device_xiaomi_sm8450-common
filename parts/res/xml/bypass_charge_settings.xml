@@ -5,6 +5,7 @@
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/bypass_charge_title">
 
     <com.android.settingslib.widget.MainSwitchPreference
@@ -12,6 +13,33 @@
         android:title="@string/bypass_charge_title"
         android:summary="@string/bypass_charge_switch_summary"
         android:defaultValue="false" />
+
+    <PreferenceCategory
+        android:title="@string/bypass_charge_auto_category">
+
+        <SwitchPreferenceCompat
+            android:key="bypass_charge_auto_limit"
+            android:title="@string/bypass_charge_auto_limit_title"
+            android:summary="@string/bypass_charge_auto_limit_summary"
+            android:defaultValue="false" />
+
+        <org.lineageos.settings.CustomSeekBarPreference
+            android:key="bypass_charge_limit_percent"
+            android:title="@string/bypass_charge_limit_title"
+            android:min="60"
+            android:max="95"
+            android:defaultValue="80"
+            android:persistent="false"
+            app:interval="5"
+            app:units="%"
+            app:continuousUpdates="true" />
+
+        <SwitchPreferenceCompat
+            android:key="bypass_charge_auto_games"
+            android:title="@string/bypass_charge_auto_games_title"
+            android:summary="@string/bypass_charge_auto_games_summary"
+            android:defaultValue="false" />
+    </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference
         android:key="bypass_charge_footer"

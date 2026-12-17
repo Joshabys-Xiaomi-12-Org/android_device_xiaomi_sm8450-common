@@ -215,11 +215,6 @@
     <string name="thermal_disable_title">تعطيل التحكم الحراري (mi_thermald)</string>
     <string name="thermal_disable_summary">يوقف mi_thermald بالكامل حتى إعادة التشغيل التالية</string>
     <string name="thermal_disable_warning">إيقاف mi_thermald يعطل التقييد الحراري لشاومي، بما في ذلك حدود حرارة البطارية والشحن السريع. أثناء التعطيل، ستصبح الملفات الحرارية العامة والتلقائية ولكل تطبيق وبلاطة الإعدادات السريعة ومحرر الحراريات غير متاحة. قد يسخن الجهاز بشكل مفرط، ويعود التحكم تلقائياً بعد إعادة التشغيل. هل تريد المتابعة؟</string>
-    <string name="powertools_tab_ionet">I/O والشبكة</string>
-    <string name="powertools_ionet_category">التخزين والشبكة</string>
-    <string name="powertools_ionet_enable_title">تفعيل محسن التخزين والشبكة</string>
-    <string name="powertools_ionet_enable_summary">تبديل ضبط التخزين I/O وشبكة TCP</string>
-    <string name="powertools_ionet_config_category">تكوين التخزين والشبكة</string>
     <string name="powertools_io_scheduler_title">مجدول تخزين I/O</string>
     <string name="powertools_io_read_ahead_title">القراءة المسبقة للتخزين</string>
     <string name="powertools_net_tcp_title">التحكم في ازدحام TCP</string>
