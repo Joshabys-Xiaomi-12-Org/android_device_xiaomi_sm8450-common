@@ -181,7 +181,7 @@ public final class ThermalUtils {
         editor.apply();
     }
 
-    protected int getStateForPackage(String packageName) {
+    public int getStateForPackage(String packageName) {
         if (packageName == null) {
             return STATE_DEFAULT;
         }

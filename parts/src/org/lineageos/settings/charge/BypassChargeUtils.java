@@ -134,7 +134,8 @@ public final class BypassChargeUtils {
             ThermalUtils thermalUtils = new ThermalUtils(context);
             int state = thermalUtils.getStateForPackage(packageName);
             isGame = (state == ThermalUtils.STATE_GAMING
-                    || state == ThermalUtils.STATE_GAMING_PRO);
+                    || state == ThermalUtils.STATE_HEAVY_GAMING
+                    || state == ThermalUtils.STATE_EXTREME_GAMING);
         }
         if (isGame != sInGameApp) {
             sInGameApp = isGame;
