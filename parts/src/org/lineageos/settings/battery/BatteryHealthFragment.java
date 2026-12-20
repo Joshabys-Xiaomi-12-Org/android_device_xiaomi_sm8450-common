@@ -22,13 +22,9 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.ProgressBar;
-import android.widget.TextView;
 
 import androidx.preference.Preference;
 
-import com.android.settingslib.widget.LayoutPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.settings.R;
@@ -51,12 +47,6 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
     private Preference mVoltagePref;
     private Preference mTempPref;
 
-    private TextView mHeaderHealth;
-    private TextView mHeaderPower;
-    private TextView mHeaderTemp;
-    private TextView mHeaderBadge;
-    private ProgressBar mHeaderProgress;
-
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mUpdater = new Runnable() {
         @Override
@@ -69,15 +59,6 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.battery_health_settings, rootKey);
-
-        LayoutPreference header = findPreference("battery_health_header");
-        if (header != null) {
-            mHeaderHealth = header.findViewById(R.id.battery_header_health);
-            mHeaderPower = header.findViewById(R.id.battery_header_power);
-            mHeaderTemp = header.findViewById(R.id.battery_header_temp);
-            mHeaderBadge = header.findViewById(R.id.battery_header_badge);
-            mHeaderProgress = header.findViewById(R.id.battery_header_progress);
-        }
 
         mHealthPref = findPreference("battery_estimated_health");
         mCapacityPref = findPreference("battery_capacity");
@@ -121,12 +102,6 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
         if (mHealthPref != null) {
             mHealthPref.setSummary(estimatedPct >= 0 ? estimatedPct + "%" : unavailable);
         }
-        if (mHeaderHealth != null) {
-            mHeaderHealth.setText(estimatedPct >= 0 ? estimatedPct + "%" : "--%");
-        }
-        if (mHeaderProgress != null) {
-            mHeaderProgress.setProgress(Math.max(0, estimatedPct));
-        }
 
         if (mCapacityPref != null) {
             if (fullMah > 0 && designMah > 0) {
@@ -151,14 +126,6 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
         int pctLevel = (level >= 0 && scale > 0) ? (level * 100 / scale) : -1;
 
         boolean bypassActive = BypassChargeUtils.isHardwareActive();
-        if (mHeaderBadge != null) {
-            if (bypassActive) {
-                mHeaderBadge.setText(R.string.battery_health_bypass_active);
-                mHeaderBadge.setVisibility(View.VISIBLE);
-            } else {
-                mHeaderBadge.setVisibility(View.GONE);
-            }
-        }
 
         if (mStatusPref != null) {
             String statusLabel = switch (status) {
@@ -221,9 +188,6 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
         if (mPowerPref != null) {
             mPowerPref.setSummary(powerText);
         }
-        if (mHeaderPower != null) {
-            mHeaderPower.setText(powerText);
-        }
 
         if (mVoltagePref != null) {
             if (voltageV > 0.0f) {
@@ -240,9 +204,6 @@ public class BatteryHealthFragment extends SettingsBasePreferenceFragment {
                 : unavailable;
         if (mTempPref != null) {
             mTempPref.setSummary(tempText);
-        }
-        if (mHeaderTemp != null) {
-            mHeaderTemp.setText(tempText);
         }
     }
 }

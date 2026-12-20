@@ -2,11 +2,24 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <!-- Material 3 Live Monitor Card -->
-    <com.android.settingslib.widget.LayoutPreference
-        android:key="live_monitor_card"
-        android:layout="@layout/powertools_live_monitor_card"
-        android:selectable="false" />
+    <!-- Live Monitor Section -->
+    <PreferenceCategory
+        android:key="live_monitor_category"
+        android:title="@string/powertools_live_monitor_category">
+
+        <Preference
+            android:key="live_cpu_clocks"
+            android:title="@string/powertools_live_cpu_title"
+            android:summary="@string/powertools_live_reading"
+            android:selectable="false" />
+
+        <Preference
+            android:key="live_gpu_temp"
+            android:title="@string/powertools_live_gpu_temp_title"
+            android:summary="@string/powertools_live_reading"
+            android:selectable="false" />
+
+    </PreferenceCategory>
 
     <!-- General Section -->
     <PreferenceCategory

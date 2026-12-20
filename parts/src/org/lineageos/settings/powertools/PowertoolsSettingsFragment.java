@@ -17,7 +17,6 @@
 
 package org.lineageos.settings.powertools;
 
-import android.app.ActivityManager;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
@@ -30,7 +29,6 @@ import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -40,7 +38,6 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceManager;
 import androidx.preference.SwitchPreferenceCompat;
 
-import com.android.settingslib.widget.LayoutPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.settings.CustomSeekBarPreference;
@@ -159,10 +156,6 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
     // Live monitor
     private Preference mLiveCpuClocksPref;
     private Preference mLiveGpuTempPref;
-    private TextView mLiveTempText;
-    private TextView mLiveCpuText;
-    private TextView mLiveGpuText;
-    private TextView mLiveMemText;
     private final Handler mLiveHandler = new Handler(Looper.getMainLooper());
     private final Runnable mLiveUpdater = new Runnable() {
         @Override
@@ -437,13 +430,6 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
 
     private void setupGeneralTab() {
         setHasOptionsMenu(true);
-        LayoutPreference liveCard = findPreference("live_monitor_card");
-        if (liveCard != null) {
-            mLiveTempText = liveCard.findViewById(R.id.pt_live_temp);
-            mLiveCpuText = liveCard.findViewById(R.id.pt_live_cpu);
-            mLiveGpuText = liveCard.findViewById(R.id.pt_live_gpu);
-            mLiveMemText = liveCard.findViewById(R.id.pt_live_mem);
-        }
         mLiveCpuClocksPref = findPreference(KEY_LIVE_CPU_CLOCKS);
         mLiveGpuTempPref = findPreference(KEY_LIVE_GPU_TEMP);
 
@@ -850,53 +836,37 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
         if (!isAdded() || getContext() == null) {
             return;
         }
-        int little = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_LITTLE);
-        int big = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_BIG);
-        int prime = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_PRIME);
-        String lStr = little > 0 ? little + " MHz" : "--";
-        String bStr = big > 0 ? big + " MHz" : "--";
-        String pStr = CPUUtils.isPrimeCoreOnline()
-                ? (prime > 0 ? prime + " MHz" : "--") : "OFF";
-        String cpuLine = "CPU  L: " + lStr + "  •  B: " + bStr + "  •  P: " + pStr;
-
-        int gpuMhz = GPUUtils.getCurrentClockMhz();
-        int gpuBusy = GPUUtils.getBusyPercentage();
-        String gpuStr = gpuMhz > 0 ? gpuMhz + " MHz" : "--";
-        String gpuLine = "GPU  " + gpuStr + (gpuBusy >= 0 ? " (" + gpuBusy + "%)" : "");
-
-        String tempStr = "--";
-        Intent battery = requireContext().registerReceiver(
-                null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        if (battery != null) {
-            int tempTenths = battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1);
-            if (tempTenths > 0) {
-                tempStr = String.format(Locale.getDefault(), "%.1f °C", tempTenths / 10.0f);
-            }
+        if (mLiveCpuClocksPref != null) {
+            int little = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_LITTLE);
+            int big = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_BIG);
+            int prime = CPUUtils.getCurrentFrequencyMhz(CPUUtils.POLICY_PRIME);
+            String lStr = little > 0 ? little + " MHz" : "--";
+            String bStr = big > 0 ? big + " MHz" : "--";
+            String pStr = CPUUtils.isPrimeCoreOnline()
+                    ? (prime > 0 ? prime + " MHz" : "--") : "OFF";
+            mLiveCpuClocksPref.setSummary(
+                    "Little: " + lStr + "  •  Big: " + bStr + "  •  Prime: " + pStr);
         }
-
-        if (mLiveCpuText != null) mLiveCpuText.setText(cpuLine);
-        if (mLiveGpuText != null) mLiveGpuText.setText(gpuLine);
-        if (mLiveTempText != null) mLiveTempText.setText(tempStr);
-
-        if (mLiveMemText != null) {
-            ActivityManager am = requireContext().getSystemService(ActivityManager.class);
-            StringBuilder memSb = new StringBuilder();
-            if (am != null) {
-                ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
-                am.getMemoryInfo(mi);
-                long usedMb = (mi.totalMem - mi.availMem) / (1024L * 1024L);
-                long totalMb = mi.totalMem / (1024L * 1024L);
-                memSb.append("RAM  ").append(usedMb).append("/").append(totalMb).append(" MB");
+        if (mLiveGpuTempPref != null) {
+            int gpuMhz = GPUUtils.getCurrentClockMhz();
+            int gpuBusy = GPUUtils.getBusyPercentage();
+            String gpuStr = gpuMhz > 0 ? gpuMhz + " MHz" : "--";
+            if (gpuBusy >= 0) {
+                gpuStr += " (" + gpuBusy + "%)";
             }
-            ZramUtils.ZramStats zs = ZramUtils.readLiveStats();
-            if (zs != null) {
-                if (memSb.length() > 0) memSb.append("  •  ");
-                memSb.append(String.format(Locale.getDefault(),
-                        "ZRAM %d/%d MB (%.1fx)", zs.origMb, zs.diskMb, zs.ratio));
+            String tempStr = "--";
+            Intent battery = requireContext().registerReceiver(
+                    null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            if (battery != null) {
+                int tempTenths = battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1);
+                if (tempTenths > 0) {
+                    tempStr = String.format(Locale.getDefault(), "%.1f °C", tempTenths / 10.0f);
+                }
             }
-            mLiveMemText.setText(memSb.length() > 0 ? memSb.toString() : "--");
+            mLiveGpuTempPref.setSummary(
+                    "GPU: " + gpuStr + "  •  " + getString(R.string.battery_health_temp_title)
+                            + ": " + tempStr);
         }
-
         if (mZramLiveStatsPref != null) {
             ZramUtils.ZramStats zs = ZramUtils.readLiveStats();
             if (zs != null) {
@@ -906,13 +876,6 @@ public class PowertoolsSettingsFragment extends SettingsBasePreferenceFragment
             } else {
                 mZramLiveStatsPref.setSummary(R.string.battery_health_unavailable);
             }
-        }
-
-        if (mLiveCpuClocksPref != null) {
-            mLiveCpuClocksPref.setSummary(cpuLine);
-        }
-        if (mLiveGpuTempPref != null) {
-            mLiveGpuTempPref.setSummary(gpuLine + "  •  " + tempStr);
         }
     }
 

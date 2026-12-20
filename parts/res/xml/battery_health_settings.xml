@@ -1,10 +1,5 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <com.android.settingslib.widget.LayoutPreference
-        android:key="battery_health_header"
-        android:layout="@layout/battery_health_header"
-        android:selectable="false" />
-
     <PreferenceCategory
         android:key="battery_overview_category"
         android:title="@string/battery_health_overview_category">
